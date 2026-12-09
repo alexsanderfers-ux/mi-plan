@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Plan</title>
+  <meta name="description" content="Peso, comida, entrenamiento y yoga facial: todo en el teléfono, sin internet.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mi Plan">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="titulo">Mi Plan</h1>
+    <button class="icon-btn" id="btn-ajustes" aria-label="Ajustes"></button>
+  </header>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
+
+  <script>window.APP_VERSION = '0.5.0';</script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/peso.js"></script>
+  <script src="js/comida.js"></script>
+  <script src="js/planes.js"></script>
+  <script src="js/entreno.js"></script>
+  <script src="js/yoga.js"></script>
+  <script>
+    App.iniciar();
+    // Service worker: modo sin internet + aviso de nueva versión
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const nuevo = reg.installing;
+          nuevo && nuevo.addEventListener('statechange', () => {
+            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+              App.toast('Hay una versión nueva', { texto: 'Actualizar', fn: () => nuevo.postMessage('activar') });
+            }
+          });
+        });
+      }).catch(() => {});
+      // Recarga solo al actualizar (no en la primera instalación)
+      const habiaVersion = !!navigator.serviceWorker.controller;
+      let recargado = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion && !recargado) { recargado = true; location.reload(); } });
+    }
+  </script>
+</body>
+</html>

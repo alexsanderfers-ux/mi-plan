@@ -1,0 +1,3523 @@
+// Generado desde Plan_completo_2026.xlsx y Yoga_facial_rutina.xlsx
+window.DATA = {
+ "perfil": {
+  "sexo": "hombre",
+  "peso": 80.3,
+  "altura": 174,
+  "edad": 31,
+  "diasEntreno": 6,
+  "tmb": 1740,
+  "tdee": 3002,
+  "deficit": -350,
+  "objetivo": 2652,
+  "macros": {
+   "p": 161,
+   "g": 72,
+   "c": 340
+  },
+  "rangos": {
+   "kcal": [
+    2450,
+    2850
+   ],
+   "p": [
+    145,
+    175
+   ],
+   "c": [
+    300,
+    380
+   ],
+   "g": [
+    60,
+    85
+   ]
+  }
+ },
+ "alimentos": [
+  {
+   "id": "f1",
+   "nombre": "Pechuga de pollo",
+   "estado": "cocida",
+   "kcal": 165.0,
+   "p": 31.0,
+   "c": 0.0,
+   "g": 3.6,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f2",
+   "nombre": "Pechuga de pollo",
+   "estado": "cruda",
+   "kcal": 120.0,
+   "p": 22.0,
+   "c": 0.0,
+   "g": 2.6,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f3",
+   "nombre": "Atún en agua (lata)",
+   "estado": "escurrido",
+   "kcal": 116.0,
+   "p": 26.0,
+   "c": 0.0,
+   "g": 1.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f4",
+   "nombre": "Pescado tilapia",
+   "estado": "cocido",
+   "kcal": 128.0,
+   "p": 26.0,
+   "c": 0.0,
+   "g": 2.7,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f5",
+   "nombre": "Pescado corvina",
+   "estado": "cocida",
+   "kcal": 105.0,
+   "p": 22.0,
+   "c": 0.0,
+   "g": 2.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f6",
+   "nombre": "Bistec de res magro",
+   "estado": "cocido",
+   "kcal": 215.0,
+   "p": 28.0,
+   "c": 0.0,
+   "g": 11.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f7",
+   "nombre": "Carne molida magra (90%)",
+   "estado": "cocida",
+   "kcal": 218.0,
+   "p": 26.0,
+   "c": 0.0,
+   "g": 12.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f8",
+   "nombre": "Huevo entero",
+   "estado": "cocido",
+   "kcal": 155.0,
+   "p": 13.0,
+   "c": 1.1,
+   "g": 11.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f9",
+   "nombre": "Clara de huevo",
+   "estado": "cocida",
+   "kcal": 52.0,
+   "p": 11.0,
+   "c": 0.7,
+   "g": 0.2,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f10",
+   "nombre": "Queso fresco bajo grasa",
+   "estado": null,
+   "kcal": 98.0,
+   "p": 12.0,
+   "c": 2.0,
+   "g": 4.0,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f11",
+   "nombre": "Yogur natural sin azúcar",
+   "estado": null,
+   "kcal": 61.0,
+   "p": 3.5,
+   "c": 4.7,
+   "g": 3.3,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f12",
+   "nombre": "Kéfir de leche",
+   "estado": null,
+   "kcal": 52.0,
+   "p": 3.5,
+   "c": 4.8,
+   "g": 1.5,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f13",
+   "nombre": "Leche entera",
+   "estado": null,
+   "kcal": 61.0,
+   "p": 3.2,
+   "c": 4.8,
+   "g": 3.3,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f14",
+   "nombre": "Lentejas",
+   "estado": "cocidas",
+   "kcal": 116.0,
+   "p": 9.0,
+   "c": 20.0,
+   "g": 0.4,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f15",
+   "nombre": "Frejol negro",
+   "estado": "cocido",
+   "kcal": 132.0,
+   "p": 8.9,
+   "c": 24.0,
+   "g": 0.5,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f16",
+   "nombre": "Garbanzos",
+   "estado": "cocidos",
+   "kcal": 164.0,
+   "p": 8.9,
+   "c": 27.0,
+   "g": 2.6,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f17",
+   "nombre": "Chocho (tarwi)",
+   "estado": "cocido",
+   "kcal": 151.0,
+   "p": 16.0,
+   "c": 9.0,
+   "g": 7.9,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f18",
+   "nombre": "Quinoa",
+   "estado": "cocida",
+   "kcal": 120.0,
+   "p": 4.4,
+   "c": 21.0,
+   "g": 1.9,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f19",
+   "nombre": "Avena",
+   "estado": "cruda (seca)",
+   "kcal": 389.0,
+   "p": 17.0,
+   "c": 66.0,
+   "g": 7.0,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f20",
+   "nombre": "Camote",
+   "estado": "cocido",
+   "kcal": 86.0,
+   "p": 1.6,
+   "c": 20.0,
+   "g": 0.1,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f21",
+   "nombre": "Yuca",
+   "estado": "cocida",
+   "kcal": 160.0,
+   "p": 1.4,
+   "c": 38.0,
+   "g": 0.3,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f22",
+   "nombre": "Verde (plátano verde)",
+   "estado": "cocido",
+   "kcal": 122.0,
+   "p": 1.3,
+   "c": 29.0,
+   "g": 0.4,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f23",
+   "nombre": "Arroz blanco",
+   "estado": "cocido",
+   "kcal": 130.0,
+   "p": 2.7,
+   "c": 28.0,
+   "g": 0.3,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f24",
+   "nombre": "Papa",
+   "estado": "cocida sin cáscara",
+   "kcal": 77.0,
+   "p": 2.0,
+   "c": 17.0,
+   "g": 0.1,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f25",
+   "nombre": "Pan integral",
+   "estado": null,
+   "kcal": 247.0,
+   "p": 9.0,
+   "c": 41.0,
+   "g": 3.4,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f26",
+   "nombre": "Máchica (harina cebada)",
+   "estado": null,
+   "kcal": 366.0,
+   "p": 12.0,
+   "c": 73.0,
+   "g": 2.1,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f27",
+   "nombre": "Banano maduro",
+   "estado": null,
+   "kcal": 89.0,
+   "p": 1.1,
+   "c": 23.0,
+   "g": 0.3,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f28",
+   "nombre": "Manzana",
+   "estado": null,
+   "kcal": 52.0,
+   "p": 0.3,
+   "c": 14.0,
+   "g": 0.2,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f29",
+   "nombre": "Papaya",
+   "estado": null,
+   "kcal": 43.0,
+   "p": 0.5,
+   "c": 11.0,
+   "g": 0.3,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f30",
+   "nombre": "Mandarina",
+   "estado": null,
+   "kcal": 53.0,
+   "p": 0.8,
+   "c": 13.0,
+   "g": 0.3,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f31",
+   "nombre": "Mango",
+   "estado": null,
+   "kcal": 60.0,
+   "p": 0.8,
+   "c": 15.0,
+   "g": 0.4,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f32",
+   "nombre": "Naranja",
+   "estado": null,
+   "kcal": 47.0,
+   "p": 0.9,
+   "c": 12.0,
+   "g": 0.1,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f33",
+   "nombre": "Guayaba",
+   "estado": null,
+   "kcal": 68.0,
+   "p": 2.6,
+   "c": 14.0,
+   "g": 1.0,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f34",
+   "nombre": "Pepino dulce",
+   "estado": null,
+   "kcal": 36.0,
+   "p": 0.6,
+   "c": 8.0,
+   "g": 0.1,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f35",
+   "nombre": "Piña",
+   "estado": null,
+   "kcal": 50.0,
+   "p": 0.5,
+   "c": 13.0,
+   "g": 0.1,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f36",
+   "nombre": "Brócoli",
+   "estado": "cocido",
+   "kcal": 35.0,
+   "p": 2.4,
+   "c": 7.0,
+   "g": 0.4,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f37",
+   "nombre": "Zanahoria",
+   "estado": "cocida",
+   "kcal": 35.0,
+   "p": 0.8,
+   "c": 8.0,
+   "g": 0.2,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f38",
+   "nombre": "Espinaca",
+   "estado": "cocida",
+   "kcal": 23.0,
+   "p": 2.9,
+   "c": 3.6,
+   "g": 0.3,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f39",
+   "nombre": "Tomate",
+   "estado": "crudo",
+   "kcal": 18.0,
+   "p": 0.9,
+   "c": 3.9,
+   "g": 0.2,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f40",
+   "nombre": "Pepino",
+   "estado": "crudo",
+   "kcal": 16.0,
+   "p": 0.7,
+   "c": 3.6,
+   "g": 0.1,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f41",
+   "nombre": "Lechuga",
+   "estado": "cruda",
+   "kcal": 15.0,
+   "p": 1.4,
+   "c": 2.9,
+   "g": 0.2,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f42",
+   "nombre": "Cebolla",
+   "estado": "cruda",
+   "kcal": 40.0,
+   "p": 1.1,
+   "c": 9.0,
+   "g": 0.1,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f43",
+   "nombre": "Zucchini",
+   "estado": "cocido",
+   "kcal": 17.0,
+   "p": 1.2,
+   "c": 3.1,
+   "g": 0.3,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f44",
+   "nombre": "Zapallo/Sambo",
+   "estado": "cocido",
+   "kcal": 26.0,
+   "p": 1.0,
+   "c": 6.5,
+   "g": 0.1,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f45",
+   "nombre": "Coliflor",
+   "estado": "cocida",
+   "kcal": 23.0,
+   "p": 1.8,
+   "c": 4.5,
+   "g": 0.3,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f46",
+   "nombre": "Achochas",
+   "estado": "cocidas",
+   "kcal": 18.0,
+   "p": 1.2,
+   "c": 3.8,
+   "g": 0.1,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f47",
+   "nombre": "Aguacate",
+   "estado": null,
+   "kcal": 160.0,
+   "p": 2.0,
+   "c": 9.0,
+   "g": 15.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f48",
+   "nombre": "Maní sin sal",
+   "estado": null,
+   "kcal": 567.0,
+   "p": 26.0,
+   "c": 16.0,
+   "g": 49.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f49",
+   "nombre": "Mantequilla de maní nat.",
+   "estado": null,
+   "kcal": 588.0,
+   "p": 25.0,
+   "c": 20.0,
+   "g": 50.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f50",
+   "nombre": "Aceite de oliva",
+   "estado": null,
+   "kcal": 884.0,
+   "p": 0.0,
+   "c": 0.0,
+   "g": 100.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f51",
+   "nombre": "Nueces",
+   "estado": null,
+   "kcal": 654.0,
+   "p": 15.0,
+   "c": 14.0,
+   "g": 65.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f52",
+   "nombre": "Chía",
+   "estado": null,
+   "kcal": 486.0,
+   "p": 17.0,
+   "c": 42.0,
+   "g": 31.0,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f53",
+   "nombre": "Gelatina sin sabor (polvo)",
+   "estado": "seca",
+   "kcal": 335.0,
+   "p": 86.0,
+   "c": 0.0,
+   "g": 0.0,
+   "cat": "💊 Suplemento"
+  },
+  {
+   "id": "f54",
+   "nombre": "Chocolate oscuro 70%+",
+   "estado": null,
+   "kcal": 600.0,
+   "p": 7.8,
+   "c": 46.0,
+   "g": 43.0,
+   "cat": "🍫 Ocasional"
+  },
+  {
+   "id": "f55",
+   "nombre": "Agua de coco natural",
+   "estado": null,
+   "kcal": 19.0,
+   "p": 0.7,
+   "c": 3.7,
+   "g": 0.2,
+   "cat": "💧 Bebida"
+  },
+  {
+   "id": "f56",
+   "nombre": "Plátano maduro",
+   "estado": "asado sin aceite",
+   "kcal": 170.0,
+   "p": 1.5,
+   "c": 40.0,
+   "g": 0.3,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f57",
+   "nombre": "Patacón (tostón)",
+   "estado": "frito doble en aceite",
+   "kcal": 252.0,
+   "p": 1.2,
+   "c": 38.0,
+   "g": 10.0,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f58",
+   "nombre": "Chifle",
+   "estado": "frito (plátano verde fino)",
+   "kcal": 530.0,
+   "p": 3.0,
+   "c": 60.0,
+   "g": 30.0,
+   "cat": "🍫 Ocasional"
+  },
+  {
+   "id": "f59",
+   "nombre": "Avena Quaker instantánea",
+   "estado": "seca en polvo (sin sabor)",
+   "kcal": 374.0,
+   "p": 11.0,
+   "c": 60.0,
+   "g": 8.0,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f60",
+   "nombre": "Avena Quaker instantánea",
+   "estado": "preparada con agua (30g polvo)",
+   "kcal": 121.0,
+   "p": 3.3,
+   "c": 18.0,
+   "g": 2.4,
+   "cat": "🍚 Carbo"
+  }
+ ],
+ "planes": {
+  "deficit": {
+   "nombre": "Déficit",
+   "rango_excel": "2450-2850 kcal",
+   "dias": [
+    {
+     "dia": "Lunes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos enteros cocidos",
+       "gr": 150.0,
+       "kcal": 233.0,
+       "p": 19.5,
+       "c": 1.7,
+       "g": 16.5,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda (seca)",
+       "gr": 50.0,
+       "kcal": 195.0,
+       "p": 8.5,
+       "c": 33.0,
+       "g": 3.5,
+       "nota": "pesar antes de cocinar"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Camote cocido",
+       "gr": 150.0,
+       "kcal": 129.0,
+       "p": 2.4,
+       "c": 30.0,
+       "g": 0.15,
+       "nota": "pesar cocido"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Aguacate",
+       "gr": 60.0,
+       "kcal": 96.0,
+       "p": 1.2,
+       "c": 5.4,
+       "g": 9.0,
+       "nota": "aprox ¼ aguacate"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Café sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.3,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 330.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.2,
+       "nota": "pesar ya cocido"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 180.0,
+       "p": 6.6,
+       "c": 31.5,
+       "g": 2.85,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada lechuga+tomate+cebolla",
+       "gr": 150.0,
+       "kcal": 27.0,
+       "p": 1.8,
+       "c": 5.7,
+       "g": 0.3,
+       "nota": "sin límite"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 7.0,
+       "kcal": 62.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 7.0,
+       "nota": "1 cdita colmada"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Mandarina",
+       "gr": 120.0,
+       "kcal": 64.0,
+       "p": 0.96,
+       "c": 15.6,
+       "g": 0.36,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 122.0,
+       "p": 7.0,
+       "c": 9.4,
+       "g": 6.6,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Avena cruda",
+       "gr": 15.0,
+       "kcal": 58.0,
+       "p": 2.55,
+       "c": 9.9,
+       "g": 1.05,
+       "nota": "mezclar con yogur"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Banano",
+       "gr": 80.0,
+       "kcal": 71.0,
+       "p": 0.88,
+       "c": 18.4,
+       "g": 0.24,
+       "nota": "½ banano mediano"
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos cocidos + espinaca",
+       "gr": 150.0,
+       "kcal": 214.0,
+       "p": 23.0,
+       "c": 3.5,
+       "g": 13.3,
+       "nota": "poco aceite spray"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Queso fresco bajo grasa",
+       "gr": 40.0,
+       "kcal": 39.0,
+       "p": 4.8,
+       "c": 0.8,
+       "g": 1.6,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 100.0,
+       "kcal": 86.0,
+       "p": 1.6,
+       "c": 20.0,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Té sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.0,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1910.0,
+     "tot_p": 143.1,
+     "tot_c": 185.7,
+     "tot_g": 69.8
+    },
+    {
+     "dia": "Martes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 195.0,
+       "p": 8.5,
+       "c": 33.0,
+       "g": 3.5,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Banano",
+       "gr": 80.0,
+       "kcal": 71.0,
+       "p": 0.88,
+       "c": 18.4,
+       "g": 0.24,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Mantequilla de maní natural",
+       "gr": 20.0,
+       "kcal": 118.0,
+       "p": 5.0,
+       "c": 4.0,
+       "g": 10.0,
+       "nota": "1.5 cda"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "2 claras de huevo + 1 entero",
+       "gr": 110.0,
+       "kcal": 133.0,
+       "p": 18.2,
+       "c": 0.85,
+       "g": 6.1,
+       "nota": "extra proteína"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Café sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.3,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Carne molida magra 90% cocida",
+       "gr": 180.0,
+       "kcal": 392.0,
+       "p": 46.8,
+       "c": 0.0,
+       "g": 21.6,
+       "nota": "escurrir grasa"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Lentejas cocidas",
+       "gr": 200.0,
+       "kcal": 232.0,
+       "p": 18.0,
+       "c": 40.0,
+       "g": 0.8,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada zanahoria+brócoli+zucchini",
+       "gr": 150.0,
+       "kcal": 53.0,
+       "p": 3.0,
+       "c": 10.8,
+       "g": 0.9,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Mango o piña",
+       "gr": 120.0,
+       "kcal": 66.0,
+       "p": 0.84,
+       "c": 16.8,
+       "g": 0.36,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Huevo duro",
+       "gr": 110.0,
+       "kcal": 171.0,
+       "p": 14.3,
+       "c": 1.2,
+       "g": 12.1,
+       "nota": "2 huevos"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Pan integral",
+       "gr": 30.0,
+       "kcal": 74.0,
+       "p": 2.7,
+       "c": 12.3,
+       "g": 1.0,
+       "nota": "1 rebanada"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Atún en agua",
+       "gr": 130.0,
+       "kcal": 151.0,
+       "p": 33.8,
+       "c": 0.0,
+       "g": 1.3,
+       "nota": "escurrir bien"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tomate+pepino+lechuga",
+       "gr": 150.0,
+       "kcal": 25.0,
+       "p": 1.5,
+       "c": 5.3,
+       "g": 0.2,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Aguacate",
+       "gr": 40.0,
+       "kcal": 64.0,
+       "p": 0.8,
+       "c": 3.6,
+       "g": 6.0,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 100.0,
+       "kcal": 86.0,
+       "p": 1.6,
+       "c": 20.0,
+       "g": 0.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1833.0,
+     "tot_p": 156.2,
+     "tot_c": 166.7,
+     "tot_g": 64.2
+    },
+    {
+     "dia": "Miércoles",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos cocidos",
+       "gr": 165.0,
+       "kcal": 256.0,
+       "p": 21.45,
+       "c": 1.815,
+       "g": 18.15,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 195.0,
+       "p": 8.5,
+       "c": 33.0,
+       "g": 3.5,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Mandarina o naranja",
+       "gr": 130.0,
+       "kcal": 61.0,
+       "p": 1.04,
+       "c": 15.6,
+       "g": 0.13,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Tilapia o corvina cocida",
+       "gr": 200.0,
+       "kcal": 256.0,
+       "p": 52.0,
+       "c": 0.0,
+       "g": 5.4,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 180.0,
+       "p": 6.6,
+       "c": 31.5,
+       "g": 2.85,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada verde grande",
+       "gr": 120.0,
+       "kcal": 18.0,
+       "p": 1.2,
+       "c": 3.0,
+       "g": 0.24,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 52.0,
+       "p": 0.6,
+       "c": 13.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 5.0,
+       "kcal": 44.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 5.0,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 122.0,
+       "p": 7.0,
+       "c": 9.4,
+       "g": 6.6,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Chía",
+       "gr": 10.0,
+       "kcal": 49.0,
+       "p": 1.7,
+       "c": 4.2,
+       "g": 3.1,
+       "nota": "1 cda"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Fruta dulce",
+       "gr": 80.0,
+       "kcal": 42.0,
+       "p": 0.48,
+       "c": 10.4,
+       "g": 0.24,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tortilla 2 huevos + espinaca",
+       "gr": 150.0,
+       "kcal": 214.0,
+       "p": 23.0,
+       "c": 3.5,
+       "g": 13.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tomate picado",
+       "gr": 100.0,
+       "kcal": 18.0,
+       "p": 0.9,
+       "c": 3.9,
+       "g": 0.2,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 120.0,
+       "kcal": 103.0,
+       "p": 1.92,
+       "c": 24.0,
+       "g": 0.12,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1610.0,
+     "tot_p": 126.4,
+     "tot_c": 153.3,
+     "tot_g": 59.1
+    },
+    {
+     "dia": "Jueves",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "2 huevos cocidos",
+       "gr": 110.0,
+       "kcal": 171.0,
+       "p": 14.3,
+       "c": 1.2,
+       "g": 12.1,
+       "nota": "día descanso"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 40.0,
+       "kcal": 156.0,
+       "p": 6.8,
+       "c": 26.4,
+       "g": 2.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Manzana",
+       "gr": 130.0,
+       "kcal": 68.0,
+       "p": 0.39,
+       "c": 18.2,
+       "g": 0.26,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 330.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.2,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 120.0,
+       "kcal": 144.0,
+       "p": 5.28,
+       "c": 25.2,
+       "g": 2.28,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada verde grande",
+       "gr": 200.0,
+       "kcal": 30.0,
+       "p": 2.0,
+       "c": 5.8,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Zanahoria rallada+limón",
+       "gr": 80.0,
+       "kcal": 28.0,
+       "p": 0.64,
+       "c": 6.4,
+       "g": 0.16,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 52.0,
+       "p": 0.6,
+       "c": 13.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Huevo duro",
+       "gr": 55.0,
+       "kcal": 85.0,
+       "p": 7.15,
+       "c": 0.605,
+       "g": 6.05,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Nueces",
+       "gr": 20.0,
+       "kcal": 131.0,
+       "p": 3.0,
+       "c": 2.8,
+       "g": 13.0,
+       "nota": "puñado pequeño"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Sopa zapallo sin crema",
+       "gr": 300.0,
+       "kcal": 78.0,
+       "p": 3.0,
+       "c": 19.5,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos pochados",
+       "gr": 110.0,
+       "kcal": 171.0,
+       "p": 14.3,
+       "c": 1.2,
+       "g": 12.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1444.0,
+     "tot_p": 119.5,
+     "tot_c": 120.3,
+     "tot_g": 56.9
+    },
+    {
+     "dia": "Viernes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos cocidos",
+       "gr": 165.0,
+       "kcal": 256.0,
+       "p": 21.45,
+       "c": 1.815,
+       "g": 18.15,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 195.0,
+       "p": 8.5,
+       "c": 33.0,
+       "g": 3.5,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 60.0,
+       "kcal": 31.0,
+       "p": 0.36,
+       "c": 7.8,
+       "g": 0.24,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Chía o nueces",
+       "gr": 12.0,
+       "kcal": 78.0,
+       "p": 2.28,
+       "c": 3.6,
+       "g": 6.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Lentejas cocidas",
+       "gr": 220.0,
+       "kcal": 255.0,
+       "p": 19.8,
+       "c": 44.0,
+       "g": 0.88,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 150.0,
+       "kcal": 248.0,
+       "p": 46.5,
+       "c": 0.0,
+       "g": 5.4,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 120.0,
+       "kcal": 144.0,
+       "p": 5.28,
+       "c": 25.2,
+       "g": 2.28,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada cebolla+limón",
+       "gr": 60.0,
+       "kcal": 24.0,
+       "p": 0.66,
+       "c": 5.4,
+       "g": 0.06,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 52.0,
+       "p": 0.6,
+       "c": 13.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Banano",
+       "gr": 100.0,
+       "kcal": 89.0,
+       "p": 1.1,
+       "c": 23.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Agua de coco natural",
+       "gr": 200.0,
+       "kcal": 38.0,
+       "p": 1.4,
+       "c": 7.4,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos + verduras salteadas",
+       "gr": 150.0,
+       "kcal": 214.0,
+       "p": 23.0,
+       "c": 3.5,
+       "g": 13.3,
+       "nota": "brócoli, zanahoria"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 130.0,
+       "kcal": 112.0,
+       "p": 2.08,
+       "c": 26.0,
+       "g": 0.13,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Yogur natural",
+       "gr": 100.0,
+       "kcal": 61.0,
+       "p": 3.5,
+       "c": 4.7,
+       "g": 3.3,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1797.0,
+     "tot_p": 136.5,
+     "tot_c": 198.4,
+     "tot_g": 54.2
+    },
+    {
+     "dia": "Sábado",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "2 huevos cocidos",
+       "gr": 110.0,
+       "kcal": 171.0,
+       "p": 14.3,
+       "c": 1.2,
+       "g": 12.1,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 45.0,
+       "kcal": 175.0,
+       "p": 7.65,
+       "c": 29.7,
+       "g": 3.15,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Camote cocido",
+       "gr": 130.0,
+       "kcal": 112.0,
+       "p": 2.08,
+       "c": 26.0,
+       "g": 0.13,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 52.0,
+       "p": 0.6,
+       "c": 13.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Atún en agua",
+       "gr": 150.0,
+       "kcal": 174.0,
+       "p": 39.0,
+       "c": 0.0,
+       "g": 1.5,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 180.0,
+       "p": 6.6,
+       "c": 31.5,
+       "g": 2.85,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Verduras cocidas mixtas",
+       "gr": 150.0,
+       "kcal": 53.0,
+       "p": 3.0,
+       "c": 10.8,
+       "g": 0.9,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aguacate",
+       "gr": 50.0,
+       "kcal": 80.0,
+       "p": 1.0,
+       "c": 4.5,
+       "g": 7.5,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta pepino dulce",
+       "gr": 120.0,
+       "kcal": 43.0,
+       "p": 0.72,
+       "c": 9.6,
+       "g": 0.12,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 122.0,
+       "p": 7.0,
+       "c": 9.4,
+       "g": 6.6,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Manzana",
+       "gr": 120.0,
+       "kcal": 62.0,
+       "p": 0.36,
+       "c": 16.8,
+       "g": 0.24,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos duros",
+       "gr": 110.0,
+       "kcal": 171.0,
+       "p": 14.3,
+       "c": 1.2,
+       "g": 12.1,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Ensalada verde grande",
+       "gr": 150.0,
+       "kcal": 23.0,
+       "p": 1.5,
+       "c": 4.4,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 120.0,
+       "kcal": 103.0,
+       "p": 1.92,
+       "c": 24.0,
+       "g": 0.12,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1521.0,
+     "tot_p": 100.0,
+     "tot_c": 182.1,
+     "tot_g": 47.9
+    },
+    {
+     "dia": "Domingo",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "Tortilla 3 huevos+tomate+cebolla",
+       "gr": 210.0,
+       "kcal": 281.0,
+       "p": 21.45,
+       "c": 6.3,
+       "g": 17.85,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena en leche descremada",
+       "gr": 50.0,
+       "kcal": 195.0,
+       "p": 8.5,
+       "c": 33.0,
+       "g": 3.5,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 52.0,
+       "p": 0.6,
+       "c": 13.0,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 330.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.2,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 180.0,
+       "p": 6.6,
+       "c": 31.5,
+       "g": 2.85,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada cocida mixta",
+       "gr": 150.0,
+       "kcal": 53.0,
+       "p": 3.0,
+       "c": 10.8,
+       "g": 0.9,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 5.0,
+       "kcal": 44.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 5.0,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Chocolate oscuro 70%+",
+       "gr": 28.0,
+       "kcal": 168.0,
+       "p": 2.18,
+       "c": 12.9,
+       "g": 12.0,
+       "nota": "1 cuadrado"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur con fruta",
+       "gr": 180.0,
+       "kcal": 110.0,
+       "p": 4.68,
+       "c": 17.5,
+       "g": 4.4,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Sopa de vegetales (sin papa)",
+       "gr": 350.0,
+       "kcal": 70.0,
+       "p": 3.5,
+       "c": 14.0,
+       "g": 0.7,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "1 huevo pochado",
+       "gr": 55.0,
+       "kcal": 85.0,
+       "p": 7.15,
+       "c": 0.605,
+       "g": 6.05,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Té verde sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.0,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1570.0,
+     "tot_p": 119.7,
+     "tot_c": 140.0,
+     "tot_g": 60.8
+    }
+   ]
+  },
+  "mantenimiento": {
+   "nombre": "Mantenimiento",
+   "rango_excel": "2850-3150 kcal",
+   "dias": [
+    {
+     "dia": "Lunes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos enteros cocidos",
+       "gr": 150.0,
+       "kcal": 246.0,
+       "p": 19.5,
+       "c": 1.9,
+       "g": 17.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda (seca)",
+       "gr": 50.0,
+       "kcal": 216.0,
+       "p": 8.5,
+       "c": 37.0,
+       "g": 3.8,
+       "nota": "pesar antes de cocinar"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Camote cocido",
+       "gr": 150.0,
+       "kcal": 146.0,
+       "p": 2.4,
+       "c": 33.6,
+       "g": 0.2,
+       "nota": "pesar cocido"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Aguacate",
+       "gr": 60.0,
+       "kcal": 116.0,
+       "p": 1.2,
+       "c": 6.0,
+       "g": 9.7,
+       "nota": "aprox ¼ aguacate"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Café sin azúcar",
+       "gr": 240.0,
+       "kcal": 3.0,
+       "p": 0.3,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 318.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.8,
+       "nota": "pesar ya cocido"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 196.0,
+       "p": 6.6,
+       "c": 35.3,
+       "g": 3.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada lechuga+tomate+cebolla",
+       "gr": 150.0,
+       "kcal": 36.0,
+       "p": 1.8,
+       "c": 6.4,
+       "g": 0.3,
+       "nota": "sin límite"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 7.0,
+       "kcal": 68.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 7.6,
+       "nota": "1 cdita colmada"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Mandarina",
+       "gr": 120.0,
+       "kcal": 77.0,
+       "p": 0.96,
+       "c": 17.5,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 134.0,
+       "p": 7.0,
+       "c": 10.5,
+       "g": 7.1,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Avena cruda",
+       "gr": 15.0,
+       "kcal": 64.0,
+       "p": 2.55,
+       "c": 11.1,
+       "g": 1.1,
+       "nota": "mezclar con yogur"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Banano",
+       "gr": 80.0,
+       "kcal": 89.0,
+       "p": 0.88,
+       "c": 20.6,
+       "g": 0.3,
+       "nota": "½ banano mediano"
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos cocidos + espinaca",
+       "gr": 150.0,
+       "kcal": 237.0,
+       "p": 23.0,
+       "c": 3.9,
+       "g": 14.4,
+       "nota": "poco aceite spray"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Queso fresco bajo grasa",
+       "gr": 40.0,
+       "kcal": 38.0,
+       "p": 4.8,
+       "c": 0.9,
+       "g": 1.7,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 100.0,
+       "kcal": 97.0,
+       "p": 1.6,
+       "c": 22.4,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Té sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.0,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 2083.0,
+     "tot_p": 143.1,
+     "tot_c": 207.9,
+     "tot_g": 75.4
+    },
+    {
+     "dia": "Martes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 216.0,
+       "p": 8.5,
+       "c": 37.0,
+       "g": 3.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Banano",
+       "gr": 80.0,
+       "kcal": 89.0,
+       "p": 0.88,
+       "c": 20.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Mantequilla de maní natural",
+       "gr": 20.0,
+       "kcal": 135.0,
+       "p": 5.0,
+       "c": 4.5,
+       "g": 10.8,
+       "nota": "1.5 cda"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "2 claras de huevo + 1 entero",
+       "gr": 110.0,
+       "kcal": 136.0,
+       "p": 18.2,
+       "c": 1.0,
+       "g": 6.6,
+       "nota": "extra proteína"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Café sin azúcar",
+       "gr": 240.0,
+       "kcal": 3.0,
+       "p": 0.3,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Carne molida magra 90% cocida",
+       "gr": 180.0,
+       "kcal": 397.0,
+       "p": 46.8,
+       "c": 0.0,
+       "g": 23.3,
+       "nota": "escurrir grasa"
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Lentejas cocidas",
+       "gr": 200.0,
+       "kcal": 259.0,
+       "p": 18.0,
+       "c": 44.8,
+       "g": 0.9,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada zanahoria+brócoli+zucchini",
+       "gr": 150.0,
+       "kcal": 69.0,
+       "p": 3.0,
+       "c": 12.1,
+       "g": 1.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Mango o piña",
+       "gr": 120.0,
+       "kcal": 82.0,
+       "p": 0.84,
+       "c": 18.8,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Huevo duro",
+       "gr": 110.0,
+       "kcal": 180.0,
+       "p": 14.3,
+       "c": 1.3,
+       "g": 13.1,
+       "nota": "2 huevos"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Pan integral",
+       "gr": 30.0,
+       "kcal": 76.0,
+       "p": 2.7,
+       "c": 13.8,
+       "g": 1.1,
+       "nota": "1 rebanada"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Atún en agua",
+       "gr": 130.0,
+       "kcal": 148.0,
+       "p": 33.8,
+       "c": 0.0,
+       "g": 1.4,
+       "nota": "escurrir bien"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tomate+pepino+lechuga",
+       "gr": 150.0,
+       "kcal": 31.0,
+       "p": 1.5,
+       "c": 5.9,
+       "g": 0.2,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Aguacate",
+       "gr": 40.0,
+       "kcal": 78.0,
+       "p": 0.8,
+       "c": 4.0,
+       "g": 6.5,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 100.0,
+       "kcal": 97.0,
+       "p": 1.6,
+       "c": 22.4,
+       "g": 0.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1996.0,
+     "tot_p": 156.2,
+     "tot_c": 186.6,
+     "tot_g": 69.5
+    },
+    {
+     "dia": "Miércoles",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos cocidos",
+       "gr": 165.0,
+       "kcal": 270.0,
+       "p": 21.45,
+       "c": 2.0,
+       "g": 19.6,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 216.0,
+       "p": 8.5,
+       "c": 37.0,
+       "g": 3.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Mandarina o naranja",
+       "gr": 130.0,
+       "kcal": 75.0,
+       "p": 1.04,
+       "c": 17.5,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Tilapia o corvina cocida",
+       "gr": 200.0,
+       "kcal": 260.0,
+       "p": 52.0,
+       "c": 0.0,
+       "g": 5.8,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 196.0,
+       "p": 6.6,
+       "c": 35.3,
+       "g": 3.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada verde grande",
+       "gr": 120.0,
+       "kcal": 21.0,
+       "p": 1.2,
+       "c": 3.4,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 64.0,
+       "p": 0.6,
+       "c": 14.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 5.0,
+       "kcal": 49.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 5.4,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 134.0,
+       "p": 7.0,
+       "c": 10.5,
+       "g": 7.1,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Chía",
+       "gr": 10.0,
+       "kcal": 55.0,
+       "p": 1.7,
+       "c": 4.7,
+       "g": 3.3,
+       "nota": "1 cda"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Fruta dulce",
+       "gr": 80.0,
+       "kcal": 51.0,
+       "p": 0.48,
+       "c": 11.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tortilla 2 huevos + espinaca",
+       "gr": 150.0,
+       "kcal": 237.0,
+       "p": 23.0,
+       "c": 3.9,
+       "g": 14.4,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Tomate picado",
+       "gr": 100.0,
+       "kcal": 23.0,
+       "p": 0.9,
+       "c": 4.4,
+       "g": 0.2,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 120.0,
+       "kcal": 116.0,
+       "p": 1.92,
+       "c": 26.9,
+       "g": 0.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1767.0,
+     "tot_p": 126.4,
+     "tot_c": 171.8,
+     "tot_g": 63.8
+    },
+    {
+     "dia": "Jueves",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "2 huevos cocidos",
+       "gr": 110.0,
+       "kcal": 180.0,
+       "p": 14.3,
+       "c": 1.3,
+       "g": 13.1,
+       "nota": "día descanso"
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 40.0,
+       "kcal": 173.0,
+       "p": 6.8,
+       "c": 29.6,
+       "g": 3.0,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Manzana",
+       "gr": 130.0,
+       "kcal": 86.0,
+       "p": 0.39,
+       "c": 20.4,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 318.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.8,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 120.0,
+       "kcal": 156.0,
+       "p": 5.28,
+       "c": 28.2,
+       "g": 2.5,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada verde grande",
+       "gr": 200.0,
+       "kcal": 38.0,
+       "p": 2.0,
+       "c": 6.5,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Zanahoria rallada+limón",
+       "gr": 80.0,
+       "kcal": 33.0,
+       "p": 0.64,
+       "c": 7.2,
+       "g": 0.2,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 64.0,
+       "p": 0.6,
+       "c": 14.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Huevo duro",
+       "gr": 55.0,
+       "kcal": 90.0,
+       "p": 7.15,
+       "c": 0.7,
+       "g": 6.5,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Nueces",
+       "gr": 20.0,
+       "kcal": 150.0,
+       "p": 3.0,
+       "c": 3.1,
+       "g": 14.0,
+       "nota": "puñado pequeño"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Sopa zapallo sin crema",
+       "gr": 300.0,
+       "kcal": 102.0,
+       "p": 3.0,
+       "c": 21.8,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos pochados",
+       "gr": 110.0,
+       "kcal": 180.0,
+       "p": 14.3,
+       "c": 1.3,
+       "g": 13.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1570.0,
+     "tot_p": 119.5,
+     "tot_c": 134.7,
+     "tot_g": 61.5
+    },
+    {
+     "dia": "Viernes",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "3 huevos cocidos",
+       "gr": 165.0,
+       "kcal": 270.0,
+       "p": 21.45,
+       "c": 2.0,
+       "g": 19.6,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 50.0,
+       "kcal": 216.0,
+       "p": 8.5,
+       "c": 37.0,
+       "g": 3.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 60.0,
+       "kcal": 39.0,
+       "p": 0.36,
+       "c": 8.7,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Chía o nueces",
+       "gr": 12.0,
+       "kcal": 84.0,
+       "p": 2.28,
+       "c": 4.0,
+       "g": 6.5,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Lentejas cocidas",
+       "gr": 220.0,
+       "kcal": 285.0,
+       "p": 19.8,
+       "c": 49.3,
+       "g": 1.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 150.0,
+       "kcal": 238.0,
+       "p": 46.5,
+       "c": 0.0,
+       "g": 5.8,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 120.0,
+       "kcal": 156.0,
+       "p": 5.28,
+       "c": 28.2,
+       "g": 2.5,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada cebolla+limón",
+       "gr": 60.0,
+       "kcal": 28.0,
+       "p": 0.66,
+       "c": 6.0,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 64.0,
+       "p": 0.6,
+       "c": 14.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Banano",
+       "gr": 100.0,
+       "kcal": 110.0,
+       "p": 1.1,
+       "c": 25.8,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Agua de coco natural",
+       "gr": 200.0,
+       "kcal": 42.0,
+       "p": 1.4,
+       "c": 8.3,
+       "g": 0.4,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos + verduras salteadas",
+       "gr": 150.0,
+       "kcal": 237.0,
+       "p": 23.0,
+       "c": 3.9,
+       "g": 14.4,
+       "nota": "brócoli, zanahoria"
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 130.0,
+       "kcal": 126.0,
+       "p": 2.08,
+       "c": 29.1,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Yogur natural",
+       "gr": 100.0,
+       "kcal": 68.0,
+       "p": 3.5,
+       "c": 5.3,
+       "g": 3.6,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1963.0,
+     "tot_p": 136.5,
+     "tot_c": 222.2,
+     "tot_g": 58.7
+    },
+    {
+     "dia": "Sábado",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "2 huevos cocidos",
+       "gr": 110.0,
+       "kcal": 180.0,
+       "p": 14.3,
+       "c": 1.3,
+       "g": 13.1,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena cruda",
+       "gr": 45.0,
+       "kcal": 194.0,
+       "p": 7.65,
+       "c": 33.3,
+       "g": 3.4,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Camote cocido",
+       "gr": 130.0,
+       "kcal": 126.0,
+       "p": 2.08,
+       "c": 29.1,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 64.0,
+       "p": 0.6,
+       "c": 14.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Atún en agua",
+       "gr": 150.0,
+       "kcal": 170.0,
+       "p": 39.0,
+       "c": 0.0,
+       "g": 1.6,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 196.0,
+       "p": 6.6,
+       "c": 35.3,
+       "g": 3.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Verduras cocidas mixtas",
+       "gr": 150.0,
+       "kcal": 69.0,
+       "p": 3.0,
+       "c": 12.1,
+       "g": 1.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aguacate",
+       "gr": 50.0,
+       "kcal": 97.0,
+       "p": 1.0,
+       "c": 5.0,
+       "g": 8.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Fruta pepino dulce",
+       "gr": 120.0,
+       "kcal": 47.0,
+       "p": 0.72,
+       "c": 10.8,
+       "g": 0.1,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur natural sin azúcar",
+       "gr": 200.0,
+       "kcal": 134.0,
+       "p": 7.0,
+       "c": 10.5,
+       "g": 7.1,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Manzana",
+       "gr": 120.0,
+       "kcal": 79.0,
+       "p": 0.36,
+       "c": 18.8,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "2 huevos duros",
+       "gr": 110.0,
+       "kcal": 180.0,
+       "p": 14.3,
+       "c": 1.3,
+       "g": 13.1,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Ensalada verde grande",
+       "gr": 150.0,
+       "kcal": 28.0,
+       "p": 1.5,
+       "c": 4.9,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Camote cocido",
+       "gr": 120.0,
+       "kcal": 116.0,
+       "p": 1.92,
+       "c": 26.9,
+       "g": 0.1,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1680.0,
+     "tot_p": 100.0,
+     "tot_c": 203.9,
+     "tot_g": 51.7
+    },
+    {
+     "dia": "Domingo",
+     "items": [
+      {
+       "comida": "desayuno",
+       "nombre": "Tortilla 3 huevos+tomate+cebolla",
+       "gr": 210.0,
+       "kcal": 288.0,
+       "p": 21.45,
+       "c": 7.1,
+       "g": 19.3,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Avena en leche descremada",
+       "gr": 50.0,
+       "kcal": 216.0,
+       "p": 8.5,
+       "c": 37.0,
+       "g": 3.8,
+       "nota": null
+      },
+      {
+       "comida": "desayuno",
+       "nombre": "Fruta variada",
+       "gr": 100.0,
+       "kcal": 64.0,
+       "p": 0.6,
+       "c": 14.6,
+       "g": 0.3,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Pechuga de pollo cocida",
+       "gr": 200.0,
+       "kcal": 318.0,
+       "p": 62.0,
+       "c": 0.0,
+       "g": 7.8,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Quinoa cocida",
+       "gr": 150.0,
+       "kcal": 196.0,
+       "p": 6.6,
+       "c": 35.3,
+       "g": 3.1,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Ensalada cocida mixta",
+       "gr": 150.0,
+       "kcal": 69.0,
+       "p": 3.0,
+       "c": 12.1,
+       "g": 1.0,
+       "nota": null
+      },
+      {
+       "comida": "almuerzo",
+       "nombre": "Aceite de oliva",
+       "gr": 5.0,
+       "kcal": 49.0,
+       "p": 0.0,
+       "c": 0.0,
+       "g": 5.4,
+       "nota": null
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Chocolate oscuro 70%+",
+       "gr": 28.0,
+       "kcal": 183.0,
+       "p": 2.18,
+       "c": 14.4,
+       "g": 13.0,
+       "nota": "1 cuadrado"
+      },
+      {
+       "comida": "merienda",
+       "nombre": "Yogur con fruta",
+       "gr": 180.0,
+       "kcal": 140.0,
+       "p": 4.68,
+       "c": 19.6,
+       "g": 4.8,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Sopa de vegetales (sin papa)",
+       "gr": 350.0,
+       "kcal": 84.0,
+       "p": 3.5,
+       "c": 15.7,
+       "g": 0.8,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "1 huevo pochado",
+       "gr": 55.0,
+       "kcal": 90.0,
+       "p": 7.15,
+       "c": 0.7,
+       "g": 6.5,
+       "nota": null
+      },
+      {
+       "comida": "cena",
+       "nombre": "Té verde sin azúcar",
+       "gr": 240.0,
+       "kcal": 2.0,
+       "p": 0.0,
+       "c": 0.4,
+       "g": 0.0,
+       "nota": null
+      }
+     ],
+     "tot_kcal": 1699.0,
+     "tot_p": 119.7,
+     "tot_c": 156.9,
+     "tot_g": 65.8
+    }
+   ]
+  }
+ },
+ "rutina": [
+  {
+   "dia": "Lunes",
+   "grupo": "GLÚTEOS – FUERZA",
+   "ejercicios": [
+    {
+     "nombre": "Hip Thrust Smith",
+     "series": "4×10/8/6/12",
+     "clave": "Pausa 1s arriba. SEM4: 3×12",
+     "historial": [
+      250.0,
+      260.0,
+      270.0,
+      240
+     ]
+    },
+    {
+     "nombre": "Prensa unilateral",
+     "series": "4×10/8/6/12",
+     "clave": "Pies altos activan glúteo",
+     "historial": [
+      90.0,
+      100.0,
+      122.0,
+      90
+     ]
+    },
+    {
+     "nombre": "Step up",
+     "series": "4×12/10/10/12",
+     "clave": "Excéntrico lento",
+     "historial": [
+      20.0,
+      22.0,
+      33.0,
+      20
+     ]
+    },
+    {
+     "nombre": "Abducción máquina de pie",
+     "series": "3×10/8/8/10",
+     "clave": "Aprieta en el pico",
+     "historial": [
+      142.0,
+      154.0,
+      176.0,
+      null
+     ]
+    },
+    {
+     "nombre": "Pantorrilla de pie",
+     "series": "3×15/12/10/15",
+     "clave": "Núcleo activo",
+     "historial": [
+      123.0,
+      230.0,
+      240.0,
+      null
+     ]
+    },
+    {
+     "nombre": "Cardio HIIT",
+     "series": "8 min 40s/10s",
+     "clave": "Bici o elíptica",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Máquina abdominal",
+     "series": "3×15/12/12/10",
+     "clave": "Exhala en contracción",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Martes",
+   "grupo": "PECHO Y TRÍCEPS",
+   "ejercicios": [
+    {
+     "nombre": "Press inclinado Hammer",
+     "series": "4×10/8/6/12",
+     "clave": "Codos 45°, no flares",
+     "historial": [
+      110.0,
+      110.0,
+      122.0,
+      100.0
+     ]
+    },
+    {
+     "nombre": "Peck Deck",
+     "series": "4×10/8/6/15",
+     "clave": "Rango completo",
+     "historial": [
+      110.0,
+      110.0,
+      121.0,
+      88.0
+     ]
+    },
+    {
+     "nombre": "Press declinado",
+     "series": "3×10/8/6/12",
+     "clave": "Agarre neutro",
+     "historial": [
+      144.0,
+      150.0,
+      160.0,
+      120.0
+     ]
+    },
+    {
+     "nombre": "Face Pulls",
+     "series": "3×12/12/12/12",
+     "clave": "Rotación externa, salud hombros",
+     "historial": [
+      27.5,
+      33.0,
+      "33-38.5-38.5",
+      22.0
+     ]
+    },
+    {
+     "nombre": "extensión tríceps francés",
+     "series": "3x12x12x12x15",
+     "clave": "Codos fijos",
+     "historial": [
+      22.0,
+      null,
+      33.0,
+      "20-15-15"
+     ]
+    },
+    {
+     "nombre": "Extensión tríceps máquina",
+     "series": "3x12x12x12X15",
+     "clave": "torso recto",
+     "historial": [
+      null,
+      null,
+      110.0,
+      null
+     ]
+    },
+    {
+     "nombre": "Pallof Press",
+     "series": "3×12 c/lado",
+     "clave": "Anti-rotación núcleo",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Miércoles",
+   "grupo": "ESPALDA Y BÍCEPS",
+   "ejercicios": [
+    {
+     "nombre": "Jalón al pecho agarre neutro",
+     "series": "4×10/8/6/12",
+     "clave": "Escápulas abajo",
+     "historial": [
+      110.0,
+      120.0,
+      null,
+      130.0
+     ]
+    },
+    {
+     "nombre": "Remo T pecho apoyado",
+     "series": "4×10/8/6/12",
+     "clave": "Pecho apoyado = lumbar protegida",
+     "historial": [
+      90.0,
+      100.0,
+      null,
+      88.0
+     ]
+    },
+    {
+     "nombre": "Jalón cerrado polea alta",
+     "series": "4×10/8/6/12",
+     "clave": "Excelente para espalda",
+     "historial": [
+      "110??",
+      99.0,
+      null,
+      130.0
+     ]
+    },
+    {
+     "nombre": "Pec Deck inverso",
+     "series": "3×15/12/10/12",
+     "clave": "Deltoides posterior",
+     "historial": [
+      66.0,
+      77.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Curl Bayesian (Polea) / libre",
+     "series": "3×15/12/10/12",
+     "clave": "Estiramiento máximo",
+     "historial": [
+      16.5,
+      "/22",
+      null,
+      16.5
+     ]
+    },
+    {
+     "nombre": "Curl Predicador",
+     "series": "3×15/12/10/12",
+     "clave": "No bajar con impulso",
+     "historial": [
+      22.0,
+      30.0,
+      null,
+      15.0
+     ]
+    },
+    {
+     "nombre": "Plancha lateral alternada",
+     "series": "3×30-40s c/lado",
+     "clave": "ESENCIAL para columna",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Jueves",
+   "grupo": "DESCANSO ACTIVO",
+   "ejercicios": [
+    {
+     "nombre": "Caminata 20-30 min",
+     "series": "—",
+     "clave": "Ritmo tranquilo",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Child's pose",
+     "series": "3×60s",
+     "clave": "Espalda baja",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Estiramiento isquiotibiales",
+     "series": "3×45s c/lado",
+     "clave": "Reduce tensión lumbar",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Cat-Cow",
+     "series": "3×10 reps",
+     "clave": "Movilidad vertebral suave",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Bird-Dog",
+     "series": "3×10 c/lado",
+     "clave": "Estabilidad lumbar sin carga",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Foam roller zona torácica",
+     "series": "5 min",
+     "clave": "No en lumbar directo",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Viernes",
+   "grupo": "PIERNAS COMPLETAS",
+   "ejercicios": [
+    {
+     "nombre": "Sentadilla Hack",
+     "series": "4×10/8/6/12",
+     "clave": "Sin carga axial",
+     "historial": [
+      null,
+      180.0,
+      190.0,
+      150.0
+     ]
+    },
+    {
+     "nombre": "Extension cuádriceps máquina",
+     "series": "4×10/8/6/12",
+     "clave": "Rodilla sobre tobillo",
+     "historial": [
+      null,
+      75.0,
+      90.0,
+      65.0
+     ]
+    },
+    {
+     "nombre": "Curl Femoral acostado",
+     "series": "4×10/8/6/15",
+     "clave": "Caderas pegadas al banco",
+     "historial": [
+      null,
+      99.0,
+      110.0,
+      88.0
+     ]
+    },
+    {
+     "nombre": "Curl Femoral unilateral máquina",
+     "series": "3×10/8/6/15",
+     "clave": "Mejor control",
+     "historial": [
+      null,
+      33.0,
+      44.0,
+      33.0
+     ]
+    },
+    {
+     "nombre": "Aducción máquina",
+     "series": "4×10/8/6/12",
+     "clave": "Contracción sostenida",
+     "historial": [
+      99.0,
+      null,
+      121.0,
+      99.0
+     ]
+    },
+    {
+     "nombre": "Elevación talones",
+     "series": "4×15/12/10/12",
+     "clave": "Sóleo, pausa arriba",
+     "historial": [
+      null,
+      230.0,
+      250.0,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Sábado",
+   "grupo": "GLÚTEO BOMBEO + BÍCEPS/TRÍCEPS",
+   "ejercicios": [
+    {
+     "nombre": "Hiperextensión",
+     "series": "4×15/12/12/15",
+     "clave": "Peso moderado, máx contracción",
+     "historial": [
+      null,
+      22.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Abducción máquina de pie",
+     "series": "3×15/12/12/10",
+     "clave": "Glúteo medio",
+     "historial": [
+      160.0,
+      170.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Curl Spider",
+     "series": "3×15/12/12/12",
+     "clave": "Pico de bíceps",
+     "historial": [
+      20.0,
+      20.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Curl Martillo predicador",
+     "series": "3×12/12/12/10",
+     "clave": "Braquial + braquiorradial",
+     "historial": [
+      20.0,
+      20.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Extensión francés",
+     "series": "3×15/12/12/12",
+     "clave": "Codos fijos",
+     "historial": [
+      30.0,
+      20.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Fondos tríceps máquina",
+     "series": "3×15/12/12/12",
+     "clave": "No hundir hombros",
+     "historial": [
+      110.0,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Dead Bug",
+     "series": "3×8 c/lado",
+     "clave": "Estabilidad lumbar activa",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "dia": "Domingo",
+   "grupo": "HOMBROS + ESPALDA",
+   "ejercicios": [
+    {
+     "nombre": "Press hombros polea baja",
+     "series": "4×10/8/6/10",
+     "clave": "Sin carga axial, lumbar seguro",
+     "historial": [
+      16.5,
+      22.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Dominadas",
+     "series": "4×10/8/6/10",
+     "clave": "Reduce asistencia progresivo",
+     "historial": [
+      5.0,
+      6.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Remo máquina pecho apoyado",
+     "series": "4×10/8/6/10",
+     "clave": "Lumbar protegida",
+     "historial": [
+      "110",
+      140.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Dorsal Máquina",
+     "series": "4×10/8/6/10",
+     "clave": "Rango completo con agarre en la curva del mango",
+     "historial": [
+      "110",
+      120.0,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Elevaciones laterales polea",
+     "series": "4×12/12/12/10",
+     "clave": "Deltoides medio",
+     "historial": [
+      2.0,
+      "2-2-1-1",
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Curl bíceps polea baja",
+     "series": "2×15/12/12/10",
+     "clave": "Estiramiento completo",
+     "historial": [
+      15.0,
+      16.5,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Plancha frontal",
+     "series": "3×60",
+     "clave": "Progresiva cada semana",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "nombre": "Stretching cadena posterior",
+     "series": "5 min",
+     "clave": "Obligatorio post sesión",
+     "historial": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  }
+ ],
+ "yoga": [
+  {
+   "dia": "Lunes",
+   "zona": "Ojos y párpados",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "mantén la boca abierta en forma de \"O\" cubriendo los dientes con los labios y abre bien los ojos sin arrugar la frente durante 20 segundos; descansa y repite la secuencia 3 veces.",
+     "min": 3,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7149866537770405125?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "coloca los dedos índices sobre los pómulos ejerciendo una leve presión hacia arriba mientras subes el párpado inferior; parpadea 10 veces rápido, sostén la postura 10 segundos y repite 3 veces.",
+     "min": 3,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7349114748602010913?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "aplica resistencia hacia abajo con los dedos sobre las cejas mientras las levantas durante 5 segundos, parpadea lentamente 10 veces sin usar las manos y cierra los ojos con fuerza sin arrugar la frente por 3 segundos a lo largo de 5 repeticiones.",
+     "min": 4,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7403386494297083169?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 4,
+     "texto": "forma un círculo con los dedos índice y pulgar alrededor de cada ojo aplicando presión firme sin arrugar la piel, parpadea despacio 10 veces y mueve la mirada hacia las 4 direcciones realizando 5 repeticiones por cada lado.",
+     "min": 4,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7288795075130281249?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 5,
+     "texto": "desliza suavemente los dedos anulares desde el lagrimal hacia las sienes, haz un masaje circular de 3 segundos allí y desciende por las orejas hasta el cuello por 5 repeticiones, finalizando con 3 ciclos de respiración (4 segundos para inhalar, 4 para retener y 6 para exhalar).",
+     "min": 4,
+     "videos": [
+      "https://www.tiktok.com/@formassaludables/video/7595751096350477575?q=DESINFLAMAR%20LAS%20OJERAS%20MASAJES&t=1785699452228"
+     ]
+    }
+   ],
+   "videos_extra": [],
+   "min_total": 18
+  },
+  {
+   "dia": "Martes",
+   "zona": "Frente y entrecejo",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "masajea el cuero cabelludo de manera anteroposterior y lateralmente.",
+     "min": 4,
+     "videos": [
+      "https://www.tiktok.com/@uya.academy/video/7191263727721729286?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "coloca las palmas planas sobre la frente con los dedos hacia el centro y empuja hacia abajo mientras intentas levantar las cejas, manteniendo 10 segundos; luego desliza los dedos del centro hacia las sienes exhalando y termina masajeando esa zona, repitiendo 5 veces; finalmente pellizca el entrecejo con índice y pulgar y continúa el pellizco a lo largo de las cejas.",
+     "min": 6,
+     "videos": [
+      "https://www.tiktok.com/@yogalo.mx/video/7379721108922076422?q=calentamiento%20frente%20arrugas&t=1785699774167"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "masajea en direcciones horizontales por encima de las cejas con el nudillo interno de los dedos índices; realiza un movimiento helicoidal ascendente y descendente con los índices en el centro de la frente, presiona ligeramente con los cuatro dedos desde el centro hacia las sienes y termina con masajes circulares con las yemas desde el centro hacia la periferia.",
+     "min": 6,
+     "videos": [
+      "https://www.tiktok.com/@uya.academy/video/7191263727721729286?is_from_webapp=1&sender_device=pc"
+     ]
+    }
+   ],
+   "videos_extra": [],
+   "min_total": 16
+  },
+  {
+   "dia": "Miércoles",
+   "zona": "Mejillas y pómulos",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "presiona con una mano la cabeza mientras con la otra trabajas el músculo masetero abriendo y cerrando la boca; luego, con la mandíbula relajada, muévela de lado a lado 10 veces; por último, masajea el masetero (delante de la oreja) en círculos durante 30 segundos por lado.",
+     "min": 4,
+     "videos": [
+      "https://www.tiktok.com/@body_heals/video/7602572224616221970?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "infla las mejillas, golpea suavemente los pómulos y mueve el aire de un lado a otro 10 veces; luego succiona las mejillas hacia adentro (cara de pez) durante 10 segundos, 5 repeticiones; y finalmente circula el aire por toda la boca, 5 vueltas en cada dirección.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@gimnasiofacial/video/7464649094335345990?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "coloca la cabeza ligeramente hacia adelante con los labios juntos firmemente, y lleva la lengua hacia el paladar mientras elevas las comisuras con un lápiz sostenido firmemente por los labios.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@aprende.yogafacial5/video/7361837409950237?is_from_webapp=1&sender_device=pc"
+     ]
+    }
+   ],
+   "videos_extra": [
+    "https://www.tiktok.com/@gemmyoga/video/7609247435562536214?is_from_webapp=1&sender_device=pc"
+   ],
+   "min_total": 14
+  },
+  {
+   "dia": "Jueves",
+   "zona": "Labios y boca",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "junta los labios y presiona hacia afuera como beso exagerado, sosteniendo 5 segundos; forma una \"O\" firme mientras sostienes toda la lengua en el paladar, 5 repeticiones; y alterna \"eee\" a \"ooo\" rápidamente, 20 veces.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@clipsyogafacial/video/7391156678482209?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "presiona con los dedos índices y medios las comisuras mientras sonríes, sosteniendo 20 segundos, y luego eleva los dedos hacia los pómulos venciendo la resistencia de la sonrisa, 5 veces de 10 segundos; después sonríe discretamente y exagera el gesto poco a poco hasta llegar a la sonrisa máxima, 5 repeticiones de 5 segundos.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7483178459849906518?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "forma una \"O\" con los labios enrollados hacia adentro contra los dientes y, sosteniendo un objeto cilíndrico con los labios, eleva y desciende los pómulos.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@tuyogafacialcl/video/7665848445667757320?is_from_webapp=1"
+     ]
+    }
+   ],
+   "videos_extra": [],
+   "min_total": 15
+  },
+  {
+   "dia": "Viernes",
+   "zona": "Cuello, papada y mewing",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "realiza 5 círculos de hombros hacia atrás y 5 hacia adelante; entrelaza las manos detrás y abre el pecho durante 20 segundos; inclina la oreja hacia el hombro con presión suave, 20 segundos por lado; y lleva los codos hacia atrás juntando los omóplatos, 10 veces.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@trinhgeorg/video/7489170727908707606?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "moviliza el cuello en el filo de la cama en todas las direcciones, 4 variantes.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@melkisfitcoach/video/7613117952589794583?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "con la espalda recta, coloca una mano en la base del cuello y la barbilla apuntando hacia arriba mientras presionas la lengua con fuerza contra el paladar superior, sosteniendo 30 segundos y descansando 10, durante 4 repeticiones; como variante, mueve la lengua de izquierda a derecha usando un corcho de vino, 10 veces en esa posición por cada lado.",
+     "min": 7,
+     "videos": [
+      "https://www.tiktok.com/@faceyogaexpert/video/6971743523359984901?q=neck%20facial%20yoga%20looking%20up&t=1785703117738"
+     ]
+    }
+   ],
+   "videos_extra": [],
+   "min_total": 17
+  },
+  {
+   "dia": "Sábado",
+   "zona": "Mandíbula y postura",
+   "ejercicios": [
+    {
+     "n": 1,
+     "texto": "con los nudillos, masajea desde la barbilla hacia las orejas en 10 pasadas lentas; aprieta los dientes levemente durante 5 segundos sintiendo el masetero, 10 repeticiones; con los pulgares bajo la mandíbula empujando hacia arriba, abre la boca venciendo la resistencia, 10 repeticiones de 3 segundos; y mueve la mandíbula a la derecha 10 veces, luego a la izquierda 10 veces.",
+     "min": 6,
+     "videos": [
+      "https://www.tiktok.com/@sweet_stella000/video/7591050078441191495?is_from_webapp=1&sender_device=pc"
+     ]
+    },
+    {
+     "n": 2,
+     "texto": "con la barbilla hacia el techo y presionar con el índice y el pulgar de arriba a abajo el esternocleidomastoideo de cada lado 5 veces, y luego, manteniendo la barbilla arriba, abre y cierra la boca lentamente 10 veces.",
+     "min": 5,
+     "videos": [
+      "https://www.tiktok.com/@maymirrorstyle/video/7486716779146857758?q=neck%20yoga&t=1785703491332"
+     ]
+    },
+    {
+     "n": 3,
+     "texto": "realiza el chin tuck metiendo la barbilla ligeramente, 5 repeticiones de 10 segundos; adopta la postura de pared con talones, glúteos, hombros y cabeza tocando la pared durante 30 segundos, imaginando un hilo que tira de la coronilla hacia el techo como postura objetivo para todo el día; y realiza una rotación de la cintura escapular en sentido anteroposterior, ubicando la caja torácica contra la pared.",
+     "min": 7,
+     "videos": [
+      "https://www.tiktok.com/@taichishare/video/7593538272232574228?is_from_webapp=1&sender_device=pc"
+     ]
+    }
+   ],
+   "videos_extra": [],
+   "min_total": 18
+  }
+ ]
+};

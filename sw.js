@@ -1,0 +1,26 @@
+/* Service worker: guarda la app en el teléfono para que funcione sin internet.
+   Cada vez que publiques cambios, sube el número de VERSION. */
+const VERSION = 'mi-plan-v0.5.0';
+const ARCHIVOS = [
+  './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
+  'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)));
+});
+self.addEventListener('message', e => { if (e.data === 'activar') self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+// Primero caché (rápido y sin internet); si no está, red.
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
+      if (res.ok) { const copia = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
+      return res;
+    }).catch(() => caches.match('index.html')))
+  );
+});
