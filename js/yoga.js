@@ -124,6 +124,7 @@
   async function mantenerPantalla() { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
   function soltarPantalla() { try { wake && wake.release(); } catch (e) {} wake = null; }
 
+  App.yogaCompleto = completo;
   App.yogaFilas = () => {
     const all = log(), filas = [['Fecha', 'Zona', 'Ejercicios hechos', 'Total', 'Completa']];
     Object.keys(all).sort().forEach(f => { const i = idxDe(f); if (i == null) return; const s = Y()[i]; filas.push([f, s.zona, all[f].hechos.length, s.ejercicios.length, completo(f) ? 'sí' : 'no']); });

@@ -9,11 +9,11 @@
   function rutina() {
     let r = Store.get('rutina', null);
     if (!r) {
-      r = window.DATA.rutina.map((d, di) => ({ dia: d.dia, grupo: d.grupo, ejercicios: d.ejercicios.map((e, ei) => ({ id: `x${di}_${ei}`, ...e })) }));
+      r = window.DATA.rutina.map((d, di) => ({ dia: d.dia, grupo: d.grupo, ejercicios: d.ejercicios.map((e, ei) => ({ ...e, id: e.id || `x${di}_${ei}` })) }));
     }
     return r;
   }
-  const guardarRutina = r => Store.set('rutina', r);
+  const guardarRutina = r => { Store.set('rutina', r); Store.set('rutinaVersion', window.DATA.rutinaVersion || 1); };
   const registros = () => Store.get('entreno', {});
   function registro(f, id) { return (registros()[f] || {})[id] || { hecho: false, sets: [] }; }
   function setRegistro(f, id, val) {
@@ -26,9 +26,11 @@
   // "4×10/8/6/12" = 4 series; reps por SEMANA del ciclo: sem1 10, sem2 8, sem3 6, sem4 12 (descarga)
   function parseSeries(s, semana) {
     const m = String(s || '').match(/^\s*(\d+)\s*[×x]\s*(.+)$/i);
+    if (/3\s*\/\s*7/.test(String(s))) return { n: 2, reps: ['3→7', '3→7'], porSemana: [], m37: true }; // método 3/7: 2 bloques
     if (!m) return { n: 0, reps: [], porSemana: [] };
     const n = +m[1];
-    const partes = m[2].split(/[\/x×]/i).map(t => t.trim()).filter(Boolean);
+    let partes = m[2].split(/[\/x×]/i).map(t => t.trim()).filter(Boolean);
+    if (!partes.every(p => /^\d/.test(p))) partes = [m[2].trim()]; // "12 c/lado" no son semanas
     const rep = partes[Math.min(semana || 1, partes.length) - 1] || partes[0];
     return { n, reps: Array(n).fill(rep), porSemana: partes };
   }
@@ -60,6 +62,9 @@
         <input type="date" id="fecha" value="${fecha}" max="${hoy()}" class="grow" aria-label="Fecha del entrenamiento">
         <button class="btn ${editando ? '' : 'ghost'} small" id="editar">${editando ? 'Listo' : 'Editar rutina'}</button>
       </div>
+      ${!editando && Store.get('rutina', null) && Store.get('rutinaVersion', 1) < (window.DATA.rutinaVersion || 1) ? `<div class="card aviso">
+        <b>Hay una rutina nueva</b><p class="small" style="margin:4px 0 10px">Tienes una rutina editada por ti. ¿Quieres usar la nueva versión? Tus registros se conservan.</p>
+        <div class="row"><button class="btn small grow" id="usar-nueva">Usar la nueva</button><button class="btn ghost small grow" id="mantener">Mantener la mía</button></div></div>` : ''}
       <div class="cats" style="margin-bottom:8px">${r.map((x, i) => `<button class="chip ${i === dia ? 'on' : ''}" data-d="${i}">${x.dia.slice(0, 3)}</button>`).join('')}</div>
 
       <div class="card">
@@ -79,6 +84,8 @@
       ${!editando && d.ejercicios.length && hechos === d.ejercicios.length ? '<div class="kind-note">Sesión completa. Buen trabajo.</div>' : ''}`;
 
     $('#fecha', main).onchange = e => { fecha = e.target.value || hoy(); dia = (parse(fecha).getDay() + 6) % 7; App.ir('entreno'); };
+    const un = $('#usar-nueva', main); if (un) un.onclick = () => { Store.set('rutina', null); Store.set('rutinaVersion', window.DATA.rutinaVersion); App.toast('Rutina nueva activada'); App.ir('entreno'); };
+    const mt = $('#mantener', main); if (mt) mt.onclick = () => { Store.set('rutinaVersion', window.DATA.rutinaVersion); App.ir('entreno'); };
     $('#editar', main).onclick = () => { editando = !editando; App.ir('entreno'); };
     main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dia = +b.dataset.d; App.ir('entreno'); });
     main.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fijarSemana(fecha, +b.dataset.sem); App.ir('entreno'); App.toast(`Ciclo ajustado: esta es la semana ${b.dataset.sem}`); });
@@ -135,7 +142,7 @@
 
   function tarjeta(e, sem) {
     const reg = registro(fecha, e.id);
-    const { n, reps, porSemana } = parseSeries(e.series, sem);
+    const { n, reps, porSemana, m37 } = parseSeries(e.series, sem);
     const prev = ultimo(e.id, fecha);
     const hx = (e.historial || [])[sem - 1];
     const excel = hx != null && hx !== '' ? `Excel semana ${sem}: <b>${h(hx)} ${App.unidadCarga()}</b>` : '';
@@ -144,7 +151,7 @@
         <button class="check ${reg.hecho ? 'on' : ''}" data-hecho="${e.id}" aria-label="Marcar hecho">${reg.hecho ? '✓' : ''}</button>
         <div class="grow">
           <div style="font-weight:700;font-size:17px">${h(e.nombre)}</div>
-          <div class="small">${n ? `<b>${n} series × ${h(reps[0])}</b> <span class="muted">(semana ${sem})</span>` : `<b>${h(e.series || '')}</b>`}${e.clave ? ' · <span class="muted">' + h(e.clave) + '</span>' : ''}</div>
+          <div class="small">${m37 ? '<b>Método 3/7 · 2 bloques</b>' : n ? `<b>${n} series × ${h(reps[0])}</b>${porSemana.length > 1 ? ` <span class="muted">(semana ${sem})</span>` : ''}` : `<b>${h(e.series || '')}</b>`}${e.clave ? ' · <span class="muted">' + h(e.clave) + '</span>' : ''}</div>
           ${porSemana.length > 1 ? `<div class="semanas">${porSemana.slice(0, 4).map((r, i) => `<span class="${i + 1 === sem ? 'on' : ''}">S${i + 1}: ${h(r)}</span>`).join('')}</div>` : ''}
         </div>
         <button class="btn ghost small" data-hist="${e.id}" aria-label="Historial">Historial</button>
@@ -152,9 +159,9 @@
       ${prev || excel ? `<div class="small muted" style="margin:8px 0 0">${prev ? `Última vez (${fechaCorta(prev.fecha)}): <b class="num">${h(setsTxt(prev.sets))}</b>` : ''}${prev && excel ? '<br>' : ''}${excel}</div>` : ''}
       ${n ? `<div class="sets">${reps.map((rep, k) => {
         const s = reg.sets[k] || {}, ps = prev && prev.sets[k] || {};
-        return `<div class="set"><span class="sn">${k + 1}<small>${h(rep)}</small></span>
+        return `<div class="set"><span class="sn">${m37 ? 'B' : ''}${k + 1}<small>${h(rep)}</small></span>
           <input type="number" inputmode="decimal" step="0.5" placeholder="${h(ps.kg || App.unidadCarga())}" value="${h(s.kg || '')}" data-set="${e.id}:${k}:kg" aria-label="Peso serie ${k + 1}"><span class="u">${App.unidadCarga()}</span>
-          <input type="number" inputmode="numeric" placeholder="${h(String(parseInt(rep) || 'reps'))}" value="${h(s.reps || '')}" data-set="${e.id}:${k}:reps" aria-label="Reps serie ${k + 1}"><span class="u">reps</span></div>`;
+          <input type="number" inputmode="numeric" placeholder="${m37 ? 'hasta' : h(String(parseInt(rep) || 'reps'))}" value="${h(s.reps || '')}" data-set="${e.id}:${k}:reps" aria-label="Reps serie ${k + 1}"><span class="u">${m37 ? 'rep' : 'reps'}</span></div>`;
       }).join('')}</div>` : `<input type="text" style="margin-top:10px" placeholder="Nota (opcional): tiempo, sensación…" value="${h(reg.nota || '')}" data-nota="${e.id}">`}
     </section>`;
   }
@@ -190,6 +197,8 @@
   }
 
   // Para exportar a Excel
+  App.rutinaActual = rutina;
+  App.semanaCiclo = f => semanaDe(f);
   App.entrenoFilas = () => {
     const r = rutina(), idx = {};
     r.forEach(d => d.ejercicios.forEach(e => { idx[e.id] = { dia: d.dia, nombre: e.nombre }; }));

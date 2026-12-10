@@ -175,7 +175,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 
 /* ===== Navegación inferior ===== */
 .tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr);
   background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
 }
 .tabbar button {
@@ -229,53 +229,71 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 input[type=range] { accent-color: var(--accent); min-height: 32px; }
 .fotos > div { grid-column: 1 / -1; }
 
-/* ===== Un color por sección ===== */
-body[data-sec=peso]    { --accent: #2563eb; --accent-soft: #eaf1ff; }
-body[data-sec=comida]  { --accent: #ea580c; --accent-soft: #fff0e5; }
-body[data-sec=planes]  { --accent: #0d9488; --accent-soft: #e0f5f2; }
-body[data-sec=entreno] { --accent: #7c3aed; --accent-soft: #f1eaff; }
-body[data-sec=yoga]    { --accent: #db2777; --accent-soft: #fde7f1; }
-body[data-sec=notas]   { --accent: #a16207; --accent-soft: #fdf5d8; }
-body[data-sec=ajustes] { --accent: #374151; --accent-soft: #f3f4f6; }
-.topbar h1 { color: var(--accent); }
-.topbar { border-bottom: 3px solid var(--accent-soft); }
-.tabbar button[data-id=peso]    { --c: #2563eb; }
-.tabbar button[data-id=comida]  { --c: #ea580c; }
-.tabbar button[data-id=planes]  { --c: #0d9488; }
-.tabbar button[data-id=entreno] { --c: #7c3aed; }
-.tabbar button[data-id=yoga]    { --c: #db2777; }
-.tabbar button[data-id=notas]   { --c: #a16207; }
-.tabbar button svg { color: var(--c); opacity: .55; }
-.tabbar button.on { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
-.tabbar button.on svg { opacity: 1; }
-.card h2 { color: var(--accent); }
-.meal-head { background: var(--accent-soft); }
-.meal-head h3 { color: var(--accent); }
-.stat { background: var(--accent-soft); }
-.stat.hero { background: var(--accent); color: var(--accent-ink); }
-.stat.hero .label, .stat.hero .value small, .stat.hero .muted { color: inherit; opacity: .85; }
-.stat.hero .delta { background: rgba(255,255,255,.92); padding: 1px 8px; border-radius: 999px; }
-.chip.on, .seg button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.sheet { background: var(--surface); }
-.btn.ghost { background: var(--accent-soft); color: var(--accent); }
-.datebar .label { color: var(--accent); }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-sec=peso]    { --accent: #7aa7ff; --accent-soft: #1b2741; }
-  :root:not([data-theme="light"]) body[data-sec=comida]  { --accent: #ffa15c; --accent-soft: #3a2616; }
-  :root:not([data-theme="light"]) body[data-sec=planes]  { --accent: #4fd1c5; --accent-soft: #14312e; }
-  :root:not([data-theme="light"]) body[data-sec=entreno] { --accent: #b49bff; --accent-soft: #261f3d; }
-  :root:not([data-theme="light"]) body[data-sec=yoga]    { --accent: #ff8cc0; --accent-soft: #3a1c2b; }
-  :root:not([data-theme="light"]) body[data-sec=notas]   { --accent: #f2c94c; --accent-soft: #332b12; }
-  :root:not([data-theme="light"]) body[data-sec=ajustes] { --accent: #d1d5db; --accent-soft: #424854; }
+/* ===== Un color por sección (paleta sobria) =====
+   Cada sección tiene un tono principal, uno suave y un fondo apenas teñido. */
+body { --c-peso: #3b5bdb; --c-comida: #e8590c; --c-planes: #0c8599; --c-entreno: #7048e8; --c-yoga: #d6336c; --c-revision: #b7791f; }
+body[data-sec=peso]     { --accent: #3b5bdb; --accent-2: #5c7cfa; }
+body[data-sec=comida]   { --accent: #d9480f; --accent-2: #f76707; }
+body[data-sec=planes]   { --accent: #0c8599; --accent-2: #15aabf; }
+body[data-sec=entreno]  { --accent: #6741d9; --accent-2: #845ef7; }
+body[data-sec=yoga]     { --accent: #c2255c; --accent-2: #e64980; }
+body[data-sec=revision] { --accent: #a6670c; --accent-2: #d4972b; }
+body[data-sec=ajustes]  { --accent: #495057; --accent-2: #868e96; }
+body[data-sec] {
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, #fff);
+  --tint: color-mix(in srgb, var(--accent) 4%, #fff);
+  background: linear-gradient(180deg, var(--tint) 0, var(--bg) 420px) no-repeat, var(--bg);
 }
-:root[data-theme="dark"] body[data-sec=peso]    { --accent: #7aa7ff; --accent-soft: #1b2741; }
-:root[data-theme="dark"] body[data-sec=comida]  { --accent: #ffa15c; --accent-soft: #3a2616; }
-:root[data-theme="dark"] body[data-sec=planes]  { --accent: #4fd1c5; --accent-soft: #14312e; }
-:root[data-theme="dark"] body[data-sec=entreno] { --accent: #b49bff; --accent-soft: #261f3d; }
-:root[data-theme="dark"] body[data-sec=yoga]    { --accent: #ff8cc0; --accent-soft: #3a1c2b; }
-:root[data-theme="dark"] body[data-sec=notas]   { --accent: #f2c94c; --accent-soft: #332b12; }
-:root[data-theme="dark"] body[data-sec=ajustes] { --accent: #d1d5db; --accent-soft: #424854; }
+.topbar { background: transparent; border-bottom: 0; backdrop-filter: saturate(1.2) blur(10px); background-color: color-mix(in srgb, var(--tint) 85%, transparent); }
+.topbar h1 { color: var(--accent); }
+.topbar h1::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: middle;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 0 0 4px var(--accent-soft); }
+.card { border-color: color-mix(in srgb, var(--accent) 12%, var(--line)); }
+.card h2 { color: var(--accent); }
+.btn { background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 22%, transparent); }
+.btn.ghost { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+.sos { background: var(--bad); }
+.chip.on, .seg button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.seg { background: color-mix(in srgb, var(--accent) 7%, var(--surface-2)); }
+.meal-head { background: var(--accent-soft); }
+.meal-head h3, .datebar .label { color: var(--accent); }
+.stat { background: var(--accent-soft); }
+.stat.hero { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
+.stat.hero .label, .stat.hero .value small, .stat.hero .muted { color: inherit; opacity: .88; }
+.stat.hero .delta { background: rgba(255,255,255,.94); padding: 1px 8px; border-radius: 999px; }
+.check.on { box-shadow: 0 0 0 4px var(--ok-soft); }
+.aviso { background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.sheet { background: var(--surface); }
+.sheet h3 { color: var(--accent); }
+/* Barra inferior: cada ícono con su color */
+.tabbar { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); }
+.tabbar button[data-id=peso]     { --c: var(--c-peso); }
+.tabbar button[data-id=comida]   { --c: var(--c-comida); }
+.tabbar button[data-id=planes]   { --c: var(--c-planes); }
+.tabbar button[data-id=entreno]  { --c: var(--c-entreno); }
+.tabbar button[data-id=yoga]     { --c: var(--c-yoga); }
+.tabbar button[data-id=revision] { --c: var(--c-revision); }
+.tabbar button { position: relative; color: var(--muted); }
+.tabbar button svg { color: var(--c); opacity: .6; transition: transform .2s, opacity .2s; }
+.tabbar button.on { color: var(--c); background: none; }
+.tabbar button.on svg { opacity: 1; transform: translateY(-1px); }
+.tabbar button.on::before { content: ""; position: absolute; top: 8px; width: 46px; height: 32px; border-radius: 12px;
+  background: color-mix(in srgb, var(--c) 12%, transparent); z-index: -1; }
+.tabbar button { isolation: isolate; }
+/* Revisión */
+.escala { margin-bottom: 14px; }
+.escala input[type=range] { width: 100%; }
+.resumen { min-height: 260px; font-size: 13px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); border-color: transparent; }
+
+/* Modo oscuro: mismos tonos, más luminosos */
+:root[data-theme="dark"] body[data-sec] { --tint: color-mix(in srgb, var(--accent) 10%, var(--bg)); --accent-soft: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+:root[data-theme="dark"] body[data-sec=peso]     { --accent: #91a7ff; --accent-2: #748ffc; }
+:root[data-theme="dark"] body[data-sec=comida]   { --accent: #ffa94d; --accent-2: #ff922b; }
+:root[data-theme="dark"] body[data-sec=planes]   { --accent: #66d9e8; --accent-2: #3bc9db; }
+:root[data-theme="dark"] body[data-sec=entreno]  { --accent: #b197fc; --accent-2: #9775fa; }
+:root[data-theme="dark"] body[data-sec=yoga]     { --accent: #faa2c1; --accent-2: #f783ac; }
+:root[data-theme="dark"] body[data-sec=revision] { --accent: #ffd43b; --accent-2: #fcc419; }
+:root[data-theme="dark"] body[data-sec=ajustes]  { --accent: #ced4da; --accent-2: #adb5bd; }
 
 /* ===== Ciclo semanal (Entreno) ===== */
 .semanas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -306,3 +324,6 @@ body[data-sec=ajustes] { --accent: #374151; --accent-soft: #f3f4f6; }
 .t100 td:nth-child(2) { font-weight: 700; color: var(--accent); }
 .t100 tr { cursor: pointer; }
 .t100 tbody tr:active { background: var(--accent-soft); }
+
+:root[data-theme="dark"] .stat.hero { color: var(--accent-ink); }
+:root[data-theme="dark"] .stat.hero .delta { background: rgba(0,0,0,.25); }

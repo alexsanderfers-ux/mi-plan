@@ -44,8 +44,8 @@
   }
   function aplicarTema() {
     const t = Store.get('tema', 'light');
-    if (t === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const efectivo = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+    document.documentElement.setAttribute('data-theme', efectivo);
     const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     const meta = document.querySelector('meta[name=theme-color]');
     if (meta) meta.content = dark ? '#2b2f36' : '#ffffff';
@@ -87,6 +87,7 @@
     planes: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/>',
     entreno: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',
     yoga: '<circle cx="12" cy="10" r="7"/><path d="M9 9h.01M15 9h.01M9.5 13.5c1.4 1.2 3.6 1.2 5 0M12 17v4"/>',
+    revision: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   };
   const icono = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -94,7 +95,7 @@
   /* ---------- Navegación ---------- */
   const SECCIONES = [
     { id: 'peso', titulo: 'Peso' }, { id: 'comida', titulo: 'Comida' }, { id: 'planes', titulo: 'Planes' },
-    { id: 'entreno', titulo: 'Entreno' }, { id: 'yoga', titulo: 'Yoga' },
+    { id: 'entreno', titulo: 'Entreno' }, { id: 'yoga', titulo: 'Yoga' }, { id: 'revision', titulo: 'Revisión' },
   ];
   const vistas = {};
   function registrar(id, fn) { vistas[id] = fn; }

@@ -22,7 +22,7 @@
   }
 
   /* ---------- Respaldo completo (JSON) ---------- */
-  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio'];
+  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio', 'checkins', 'rutinaVersion'];
   function respaldo() {
     const out = { app: 'mi-plan', version: 1, fecha: new Date().toISOString() };
     KEYS.forEach(k => { out[k] = get(k, null); });
@@ -138,6 +138,7 @@
       { name: 'Planes (ajustes)', rows: App.planesFilas ? App.planesFilas() : [] },
       { name: 'Entreno', rows: App.entrenoFilas ? App.entrenoFilas() : [] },
       { name: 'Yoga', rows: App.yogaFilas ? App.yogaFilas() : [] },
+      { name: 'Revisión', rows: App.revisionFilas ? App.revisionFilas() : [] },
     ]);
     descargar(blob, `mi-plan-${App.hoy()}.xlsx`);
   }
