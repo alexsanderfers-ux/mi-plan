@@ -22,14 +22,14 @@
   }
 
   /* ---------- Respaldo completo (JSON) ---------- */
-  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio', 'checkins', 'rutinaVersion'];
+  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio', 'checkins', 'rutinaVersion', 'mewing', 'mewingLinks', 'bienestar', 'bienestarTengo', 'simetria', 'planInicio'];
   function respaldo() {
     const out = { app: 'mi-plan', version: 1, fecha: new Date().toISOString() };
     KEYS.forEach(k => { out[k] = get(k, null); });
     return out;
   }
   function restaurar(obj) {
-    if (!obj || obj.app !== 'mi-plan') throw new Error('El archivo no es un respaldo de esta app');
+    if (!obj || (obj.app !== 'mi-plan' && obj.app !== 'evolucion')) throw new Error('El archivo no es un respaldo de esta app');
     KEYS.forEach(k => { if (obj[k] != null) set(k, obj[k]); });
   }
 
@@ -138,9 +138,12 @@
       { name: 'Planes (ajustes)', rows: App.planesFilas ? App.planesFilas() : [] },
       { name: 'Entreno', rows: App.entrenoFilas ? App.entrenoFilas() : [] },
       { name: 'Yoga', rows: App.yogaFilas ? App.yogaFilas() : [] },
+      { name: 'Mewing', rows: App.mewingFilas ? App.mewingFilas() : [] },
+      { name: 'Recuperación', rows: App.bienestarFilas ? App.bienestarFilas() : [] },
+      { name: 'Simetría', rows: App.simetriaFilas ? App.simetriaFilas() : [] },
       { name: 'Revisión', rows: App.revisionFilas ? App.revisionFilas() : [] },
     ]);
-    descargar(blob, `mi-plan-${App.hoy()}.xlsx`);
+    descargar(blob, `evolucion-${App.hoy()}.xlsx`);
   }
   const r1 = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 
@@ -153,7 +156,7 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   function exportarRespaldo() {
-    descargar(new Blob([JSON.stringify(respaldo(), null, 1)], { type: 'application/json' }), `mi-plan-respaldo-${App.hoy()}.json`);
+    descargar(new Blob([JSON.stringify(respaldo(), null, 1)], { type: 'application/json' }), `evolucion-respaldo-${App.hoy()}.json`);
     set('ultimoRespaldo', App.hoy());
   }
 

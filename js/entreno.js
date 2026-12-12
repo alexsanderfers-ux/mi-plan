@@ -49,7 +49,10 @@
   }
   const setsTxt = sets => sets.filter(s => s.kg || s.reps).map(s => `${s.kg || '–'}${s.reps ? '×' + s.reps : ''}`).join(' · ');
 
+  const UNI = /una mano|un brazo|unilateral|a una pierna|c\/lado|alternad/i;
   App.registrar('entreno', main => {
+    const vista = App.vistaEntreno ? App.vistaEntreno() : 'rutina';
+    if (vista !== 'rutina' && !editando && App.cuerpo) return App.cuerpo(main, vista);
     const r = rutina();
     if (dia == null) dia = (parse(fecha).getDay() + 6) % 7;
     const d = r[dia];
@@ -57,7 +60,7 @@
     const esHoy = fecha === hoy();
     const sem = semanaDe(fecha);
 
-    main.innerHTML = `
+    main.innerHTML = (editando || !App.segEntreno ? '' : App.segEntreno()) + `
       <div class="row" style="margin-bottom:10px">
         <input type="date" id="fecha" value="${fecha}" max="${hoy()}" class="grow" aria-label="Fecha del entrenamiento">
         <button class="btn ${editando ? '' : 'ghost'} small" id="editar">${editando ? 'Listo' : 'Editar rutina'}</button>
@@ -78,11 +81,13 @@
              <div class="bar" style="margin-top:10px"><div class="fill" style="width:${d.ejercicios.length ? hechos / d.ejercicios.length * 100 : 0}%;background:var(--ok)"></div></div>`}
       </div>
 
+      ${!editando && d.ejercicios.some(e => UNI.test(e.nombre + ' ' + (e.series || ''))) ? '<div class="kind-note" style="margin-bottom:12px"><b>Simetría:</b> en los ejercicios a una mano o una pierna, empieza por el izquierdo e iguala las repeticiones con el derecho.</div>' : ''}
       ${d.ejercicios.map((e, i) => editando ? tarjetaEditar(e, i, d.ejercicios.length) : tarjeta(e, sem)).join('')}
       ${editando ? `<button class="btn block" id="nuevo">＋ Agregar ejercicio</button>
         <button class="btn ghost block small" id="restaurar" style="margin-top:10px">Restaurar la rutina del Excel</button>` : ''}
       ${!editando && d.ejercicios.length && hechos === d.ejercicios.length ? '<div class="kind-note">Sesión completa. Buen trabajo.</div>' : ''}`;
 
+    if (App.bindSegEntreno && !editando) App.bindSegEntreno(main);
     $('#fecha', main).onchange = e => { fecha = e.target.value || hoy(); dia = (parse(fecha).getDay() + 6) % 7; App.ir('entreno'); };
     const un = $('#usar-nueva', main); if (un) un.onclick = () => { Store.set('rutina', null); Store.set('rutinaVersion', window.DATA.rutinaVersion); App.toast('Rutina nueva activada'); App.ir('entreno'); };
     const mt = $('#mantener', main); if (mt) mt.onclick = () => { Store.set('rutinaVersion', window.DATA.rutinaVersion); App.ir('entreno'); };

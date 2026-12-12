@@ -48,7 +48,7 @@
     document.documentElement.setAttribute('data-theme', efectivo);
     const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = dark ? '#2b2f36' : '#ffffff';
+    if (meta) meta.content = dark ? '#262624' : '#faf9f5';
   }
 
   /* ---------- UI: toast y hoja inferior ---------- */
@@ -87,6 +87,7 @@
     planes: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/>',
     entreno: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',
     yoga: '<circle cx="12" cy="10" r="7"/><path d="M9 9h.01M15 9h.01M9.5 13.5c1.4 1.2 3.6 1.2 5 0M12 17v4"/>',
+    mewing: '<path d="M6 9c0 5 2.7 9 6 9s6-4 6-9"/><path d="M6 9c2-3 10-3 12 0"/><path d="M9 11.5c1.8-1 4.2-1 6 0"/>',
     revision: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   };
@@ -95,7 +96,7 @@
   /* ---------- Navegación ---------- */
   const SECCIONES = [
     { id: 'peso', titulo: 'Peso' }, { id: 'comida', titulo: 'Comida' }, { id: 'planes', titulo: 'Planes' },
-    { id: 'entreno', titulo: 'Entreno' }, { id: 'yoga', titulo: 'Yoga' }, { id: 'revision', titulo: 'Revisión' },
+    { id: 'entreno', titulo: 'Entreno' }, { id: 'yoga', titulo: 'Yoga' }, { id: 'mewing', titulo: 'Mewing' }, { id: 'revision', titulo: 'Revisión' },
   ];
   const vistas = {};
   function registrar(id, fn) { vistas[id] = fn; }
@@ -109,6 +110,7 @@
     document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
     const titulo = id === 'ajustes' ? 'Ajustes' : SECCIONES.find(s => s.id === id).titulo;
     $('#titulo').textContent = titulo;
+    pintarSubtitulo();
     const main = $('#main');
     main.innerHTML = '';
     (vistas[id] || proximamente)(main);
@@ -169,8 +171,13 @@
         <button class="btn ghost block" id="b-json">Descargar respaldo completo</button><div style="height:8px"></div>
         <label class="btn ghost block" style="display:grid;place-items:center">Importar respaldo o CSV de peso<input type="file" id="b-imp" accept=".json,.csv,text/csv,application/json" hidden></label>
       </div>
-      <p class="small muted" style="text-align:center">Mi Plan · v${window.APP_VERSION || ''}</p>`;
+      <div class="card"><h2>Plan de tres meses</h2>
+        <label class="field"><span>Lunes en que empiezan tus 12 semanas</span><input type="date" id="plan-inicio" value="${planInicio()}"></label>
+        <p class="small muted" style="margin:0">Arriba de cada sección verás en qué semana y fase vas.</p>
+      </div>
+      <p class="small muted" style="text-align:center">Evolución · v${window.APP_VERSION || ''}</p>`;
 
+    $('#plan-inicio', main).onchange = e => { if (e.target.value) { Store.set('planInicio', lunesDe(e.target.value)); pintarSubtitulo(); toast('Inicio del plan: ' + fechaLarga(lunesDe(e.target.value))); } };
     main.querySelectorAll('#tema button').forEach(b => b.onclick = () => { Store.set('tema', b.dataset.t); aplicarTema(); ir('ajustes'); });
     main.querySelectorAll('#u-peso button').forEach(b => b.onclick = () => { Store.set('unidadPeso', b.dataset.u); ir('ajustes'); });
     main.querySelectorAll('#u-carga button').forEach(b => b.onclick = () => {
@@ -216,6 +223,23 @@
     };
   });
 
+  /* ---------- Plan de 12 semanas (como el plan de tres meses) ---------- */
+  const planInicio = () => Store.get('planInicio', '2027-01-04');
+  function planSemana(f = hoy()) {
+    const d = Math.floor((parse(f) - parse(planInicio())) / (7 * 864e5));
+    if (d < 0) return { antes: true, dias: Math.round((parse(planInicio()) - parse(f)) / 864e5) };
+    if (d > 11) return { despues: true };
+    const n = d + 1;
+    const fase = n <= 4 ? 'Readaptación' : n <= 8 ? (n === 8 ? 'Hipertrofia · descarga' : 'Hipertrofia') : 'Fuerza e hipertrofia';
+    return { n, fase };
+  }
+  function pintarSubtitulo() {
+    const el = $('#subtitulo'); if (!el) return;
+    const p = planSemana();
+    const extra = p.n ? ` · <b>Semana ${p.n} de 12</b> · ${p.fase}` : p.antes ? ` · tu plan empieza el ${fechaCorta(planInicio())}` : '';
+    el.innerHTML = fechaLarga(hoy()) + extra;
+  }
+
   /* ---------- Arranque ---------- */
   function iniciar() {
     aplicarTema();
@@ -237,5 +261,5 @@
     }
   }
 
-  window.App = { LB, unidadPeso, unidadCarga, aPeso, desdePeso, $, h, iso, hoy, parse, sumarDias, lunesDe, fechaLarga, fechaCorta, fmt, macros, totalDia, semanas, ajustes, toast, hoja, cerrarHoja, registrar, ir, iniciar };
+  window.App = { LB, unidadPeso, unidadCarga, aPeso, desdePeso, $, h, iso, hoy, parse, sumarDias, lunesDe, fechaLarga, fechaCorta, fmt, macros, totalDia, semanas, ajustes, toast, hoja, cerrarHoja, registrar, ir, iniciar, planInicio, planSemana, icono };
 })();

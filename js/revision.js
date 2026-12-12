@@ -72,7 +72,7 @@
       catch (err) { ta.select(); try { document.execCommand('copy'); App.toast('Resumen copiado'); } catch (e2) { App.toast('Selecciónalo y cópialo manualmente'); } }
     };
     const cp = $('#compartir', main);
-    if (cp) cp.onclick = () => navigator.share({ title: 'Resumen Mi Plan', text: $('#resumen', main).value }).catch(() => {});
+    if (cp) cp.onclick = () => navigator.share({ title: 'Resumen Evolución', text: $('#resumen', main).value }).catch(() => {});
   });
 
   function historial() {
@@ -89,7 +89,7 @@
     const fin = sumarDias(ini, 6);
     const dias = Array.from({ length: 7 }, (_, i) => sumarDias(ini, i)).filter(f => f <= hoy());
     const a = App.ajustes(), U = App.unidadPeso(), UC = App.unidadCarga();
-    const L = [`Resumen Mi Plan · semana del ${fechaCorta(ini)} al ${fechaCorta(fin)} ${parse(fin).getFullYear()}`, ''];
+    const L = [`Resumen Evolución · semana del ${fechaCorta(ini)} al ${fechaCorta(fin)} ${parse(fin).getFullYear()}`, ''];
 
     // Peso
     const sem = App.semanas(Store.get('peso', []));

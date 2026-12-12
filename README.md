@@ -1,6 +1,6 @@
-# Mi Plan (PWA)
+# Evolución (PWA)
 
-App personal de peso, comida, planes, entrenamiento y yoga facial. Funciona sin internet y guarda todo en el teléfono.
+App personal de peso, comida, planes, entrenamiento, yoga facial, mewing y recuperación, al estilo del plan de tres meses. Funciona sin internet y guarda todo en el teléfono.
 
 ## Estructura
 
@@ -16,6 +16,8 @@ js/app.js               ← navegación, ajustes, utilidades
 js/peso.js              ← sección Peso
 js/comida.js            ← sección Comida
 js/planes.js · js/entreno.js · js/yoga.js
+js/mewing.js            ← sección Mewing (chequeos del día, práctica guiada, tus videos)
+js/cuerpo.js            ← dentro de Entreno: Simetría (variantes de pectoral, piernas) y Recuperación (tapete, arena, sandalias)
 icons/                  ← íconos de la app
 ```
 
