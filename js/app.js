@@ -53,7 +53,7 @@
 
   /* ---------- UI: toast y hoja inferior ---------- */
   let toastTimer;
-  function toast(msg, accion) {
+  function toast(msg, accion, duracion) {
     document.querySelectorAll('.toast').forEach(t => t.remove());
     const t = document.createElement('div');
     t.className = 'toast';
@@ -61,7 +61,7 @@
     if (accion) t.querySelector('button').onclick = () => { accion.fn(); t.remove(); };
     document.body.appendChild(t);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.remove(), accion ? 8000 : 2600);
+    toastTimer = setTimeout(() => t.remove(), duracion || (accion ? 8000 : 2600));
   }
   function hoja(html, onMount) {
     cerrarHoja();
@@ -175,6 +175,9 @@
         <label class="field"><span>Lunes en que empiezan tus 12 semanas</span><input type="date" id="plan-inicio" value="${planInicio()}"></label>
         <p class="small muted" style="margin:0">Arriba de cada sección verás en qué semana y fase vas.</p>
       </div>
+      <div class="card"><h2>Actualización</h2>
+        <p class="small muted" style="margin:0 0 10px">Versión instalada: <b>v${window.APP_VERSION || ''}</b></p>
+        <button class="btn ghost block" id="b-update">Buscar actualización</button></div>
       <p class="small muted" style="text-align:center">Evolución · v${window.APP_VERSION || ''}</p>`;
 
     $('#plan-inicio', main).onchange = e => { if (e.target.value) { Store.set('planInicio', lunesDe(e.target.value)); pintarSubtitulo(); toast('Inicio del plan: ' + fechaLarga(lunesDe(e.target.value))); } };
@@ -211,6 +214,17 @@
       toast('Ajustes guardados');
     };
     $('#reset', main).onclick = () => { Store.set('ajustes', {}); ir('ajustes'); toast('Valores del Excel restaurados'); };
+    $('#b-update', main).onclick = async () => {
+      const reg = App.swReg;
+      if (!reg) return toast('Abre la app desde internet para buscar actualizaciones');
+      toast('Buscando…');
+      try { await reg.update(); } catch (e) { return toast('Sin conexión. Inténtalo con internet.'); }
+      setTimeout(() => {
+        const sw = reg.waiting || reg.installing;
+        if (sw) { toast('Instalando la versión nueva…'); const go = () => sw.postMessage('activar'); if (sw.state === 'installed') go(); else sw.addEventListener('statechange', () => { if (sw.state === 'installed') go(); }); }
+        else toast('Ya tienes la última versión');
+      }, 1500);
+    };
     $('#b-xlsx', main).onclick = () => Store.exportarExcel();
     $('#b-json', main).onclick = () => { Store.exportarRespaldo(); ir('ajustes'); };
     $('#b-imp', main).onchange = async e => {

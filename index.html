@@ -23,7 +23,7 @@
   <main id="main"></main>
   <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
 
-  <script>window.APP_VERSION = '0.7.0';</script>
+  <script>window.APP_VERSION = '0.7.1';</script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
@@ -39,20 +39,24 @@
     App.iniciar();
     // Service worker: modo sin internet + aviso de nueva versión
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').then(reg => {
-        reg.addEventListener('updatefound', () => {
-          const nuevo = reg.installing;
-          nuevo && nuevo.addEventListener('statechange', () => {
-            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
-              App.toast('Hay una versión nueva', { texto: 'Actualizar', fn: () => nuevo.postMessage('activar') });
-            }
-          });
-        });
-      }).catch(() => {});
-      // Recarga solo al actualizar (no en la primera instalación)
       const habiaVersion = !!navigator.serviceWorker.controller;
       let recargado = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion && !recargado) { recargado = true; location.reload(); } });
+      const avisar = sw => App.toast('Hay una versión nueva', { texto: 'Actualizar', fn: () => sw.postMessage('activar') }, 60000);
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        App.swReg = reg;
+        // Versión descargada mientras la app estaba cerrada: avisar al abrir
+        if (reg.waiting && navigator.serviceWorker.controller) avisar(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const nuevo = reg.installing;
+          nuevo && nuevo.addEventListener('statechange', () => {
+            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) avisar(nuevo);
+          });
+        });
+        // Buscar actualizaciones al abrir y cada vez que vuelves a la app
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      }).catch(() => {});
     }
   </script>
 </body>
