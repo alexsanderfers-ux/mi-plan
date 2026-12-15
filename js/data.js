@@ -2739,421 +2739,7 @@ window.DATA = {
  "rutina": [
   {
    "dia": "Lunes",
-   "grupo": "Glúteo fuerza + femoral",
-   "ejercicios": [
-    {
-     "id": "v2-lun-hip-thrust-smith",
-     "nombre": "Hip Thrust Smith",
-     "series": "4×10/8/6/12",
-     "clave": "Pausa 1 s arriba",
-     "historial": [
-      250.0,
-      260.0,
-      270.0,
-      240
-     ]
-    },
-    {
-     "id": "v2-lun-prensa-unilateral-pies-altos",
-     "nombre": "Prensa unilateral pies altos",
-     "series": "3×10/8/8/12",
-     "clave": "Pies altos activan glúteo",
-     "historial": [
-      90.0,
-      100.0,
-      122.0,
-      90
-     ]
-    },
-    {
-     "id": "v2-lun-step-up",
-     "nombre": "Step up",
-     "series": "3×10-12",
-     "clave": "Bajada lenta",
-     "historial": [
-      20.0,
-      22.0,
-      33.0,
-      20
-     ]
-    },
-    {
-     "id": "v2-lun-curl-femoral-acostado",
-     "nombre": "Curl femoral acostado",
-     "series": "3×10-15",
-     "clave": "Caderas pegadas al banco",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-lun-abduccion-maquina",
-     "nombre": "Abducción máquina",
-     "series": "3×12-20",
-     "clave": "Torso inclinado adelante",
-     "historial": [
-      142.0,
-      154.0,
-      176.0,
-      null
-     ]
-    },
-    {
-     "id": "v2-lun-pantorrilla-de-pie",
-     "nombre": "Pantorrilla de pie",
-     "series": "3×10-15",
-     "clave": "Pausa abajo, estirado",
-     "historial": [
-      123.0,
-      230.0,
-      240.0,
-      null
-     ]
-    },
-    {
-     "id": "v2-lun-maquina-abdominal",
-     "nombre": "Máquina abdominal",
-     "series": "3×10-15",
-     "clave": "Exhala al contraer",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Martes",
-   "grupo": "Pecho + tríceps",
-   "ejercicios": [
-    {
-     "id": "v2-mar-press-inclinado-hammer",
-     "nombre": "Press inclinado Hammer",
-     "series": "4×10/8/6/12",
-     "clave": "Codos a 45°",
-     "historial": [
-      110.0,
-      110.0,
-      122.0,
-      100.0
-     ]
-    },
-    {
-     "id": "v2-mar-press-declinado",
-     "nombre": "Press declinado",
-     "series": "3×10/8/6/12",
-     "clave": "Agarre neutro",
-     "historial": [
-      144.0,
-      150.0,
-      160.0,
-      120.0
-     ]
-    },
-    {
-     "id": "v2-mar-peck-deck",
-     "nombre": "Peck Deck",
-     "series": "3×12-15",
-     "clave": "Última serie con parciales en estiramiento",
-     "historial": [
-      110.0,
-      110.0,
-      121.0,
-      88.0
-     ]
-    },
-    {
-     "id": "v2-mar-extension-triceps-sobre-cabeza-en-polea",
-     "nombre": "Extensión tríceps sobre cabeza en polea",
-     "series": "3×10-15",
-     "clave": "Brazos junto a la cabeza, baja profundo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-mar-extension-triceps-maquina",
-     "nombre": "Extensión tríceps máquina",
-     "series": "3×10-15",
-     "clave": "Torso recto",
-     "historial": [
-      null,
-      null,
-      110.0,
-      null
-     ]
-    },
-    {
-     "id": "v2-mar-elevaciones-laterales-polea",
-     "nombre": "Elevaciones laterales polea",
-     "series": "3×12-20",
-     "clave": "Cable por detrás del cuerpo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-mar-pallof-press",
-     "nombre": "Pallof Press",
-     "series": "3×12 c/lado",
-     "clave": "Sin rotar el torso",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Miércoles",
-   "grupo": "Espalda + bíceps",
-   "ejercicios": [
-    {
-     "id": "v2-mie-jalon-al-pecho-agarre-neutro",
-     "nombre": "Jalón al pecho agarre neutro",
-     "series": "4×10/8/6/12",
-     "clave": "Escápulas abajo",
-     "historial": [
-      110.0,
-      120.0,
-      null,
-      130.0
-     ]
-    },
-    {
-     "id": "v2-mie-remo-t-pecho-apoyado",
-     "nombre": "Remo T pecho apoyado",
-     "series": "4×10/8/6/12",
-     "clave": "Pecho siempre apoyado",
-     "historial": [
-      90.0,
-      100.0,
-      null,
-      88.0
-     ]
-    },
-    {
-     "id": "v2-mie-remo-unilateral-polea-maquina",
-     "nombre": "Remo unilateral polea/máquina",
-     "series": "3×10-12",
-     "clave": "Estira bien adelante",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-mie-pec-deck-inverso",
-     "nombre": "Pec Deck inverso",
-     "series": "3×12-20",
-     "clave": "Deltoides posterior",
-     "historial": [
-      66.0,
-      77.0,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-mie-curl-bayesian-polea",
-     "nombre": "Curl Bayesian polea",
-     "series": "3×10-15",
-     "clave": "Brazo atrás del cuerpo",
-     "historial": [
-      16.5,
-      22,
-      null,
-      16.5
-     ]
-    },
-    {
-     "id": "v2-mie-curl-predicador-maquina-metodo-3-7",
-     "nombre": "Curl predicador máquina · método 3/7",
-     "series": "2 bloques 3/7",
-     "clave": "3·4·5·6·7 reps con 15 s de descanso; 2,5 min entre bloques. Peso ≈ el de 12 reps",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-mie-plancha-lateral",
-     "nombre": "Plancha lateral",
-     "series": "3×30-40 s c/lado",
-     "clave": "Cadera alineada",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Jueves",
-   "grupo": "Descanso activo",
-   "ejercicios": [
-    {
-     "id": "v2-jue-caminata",
-     "nombre": "Caminata",
-     "series": "20-30 min",
-     "clave": "Ritmo tranquilo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-jue-child-s-pose",
-     "nombre": "Child's pose",
-     "series": "3×60 s",
-     "clave": "Espalda baja",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-jue-estiramiento-isquiotibiales",
-     "nombre": "Estiramiento isquiotibiales",
-     "series": "3×45 s c/lado",
-     "clave": "Reduce tensión lumbar",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-jue-cat-cow",
-     "nombre": "Cat-Cow",
-     "series": "3×10",
-     "clave": "Movilidad vertebral suave",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-jue-bird-dog",
-     "nombre": "Bird-Dog",
-     "series": "3×10 c/lado",
-     "clave": "Estabilidad lumbar sin carga",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-jue-foam-roller-toracico",
-     "nombre": "Foam roller torácico",
-     "series": "5 min",
-     "clave": "No en lumbar directo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Viernes",
-   "grupo": "Piernas",
-   "ejercicios": [
-    {
-     "id": "v2-vie-power-squat",
-     "nombre": "Power Squat",
-     "series": "4×10/8/6/12",
-     "clave": "Muslos paralelos o más abajo; torso firme",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-vie-extension-cuadriceps",
-     "nombre": "Extensión cuádriceps",
-     "series": "3×10-15",
-     "clave": "Última serie al fallo",
-     "historial": [
-      null,
-      75.0,
-      90.0,
-      65.0
-     ]
-    },
-    {
-     "id": "v2-vie-curl-femoral-sentado",
-     "nombre": "Curl femoral sentado",
-     "series": "4×10-15",
-     "clave": "Cadera bien atrás",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-vie-aduccion-maquina",
-     "nombre": "Aducción máquina",
-     "series": "3×12-15",
-     "clave": "Sin rebotar",
-     "historial": [
-      99.0,
-      null,
-      121.0,
-      99.0
-     ]
-    },
-    {
-     "id": "v2-vie-pantorrilla-de-pie-o-en-prensa",
-     "nombre": "Pantorrilla de pie o en prensa",
-     "series": "4×10-15",
-     "clave": "Pausa 1-2 s abajo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Sábado",
-   "grupo": "Glúteo bombeo + brazos + pecho",
+   "grupo": "Empuje: pecho, hombro, tríceps",
    "ejercicios": [
     {
      "id": "v2-sab-press-plano-con-mancuernas",
@@ -3163,120 +2749,6 @@ window.DATA = {
      "historial": [
       null,
       null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-hiperextension-enfocada-en-gluteo",
-     "nombre": "Hiperextensión enfocada en glúteo",
-     "series": "3×12-15",
-     "clave": "Espalda alta redondeada, aprieta glúteo",
-     "historial": [
-      null,
-      22.0,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-abduccion-maquina",
-     "nombre": "Abducción máquina",
-     "series": "3×15-20",
-     "clave": "Glúteo medio",
-     "historial": [
-      160.0,
-      170.0,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-curl-inclinado-mancuernas",
-     "nombre": "Curl inclinado mancuernas",
-     "series": "3×10-15",
-     "clave": "Bíceps estirado",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-curl-martillo",
-     "nombre": "Curl martillo",
-     "series": "3×10-15",
-     "clave": "Codos fijos",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-fondos-triceps-maquina",
-     "nombre": "Fondos tríceps máquina",
-     "series": "3×8-12",
-     "clave": "No hundir hombros",
-     "historial": [
-      110.0,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-jalon-triceps-polea-cuerda",
-     "nombre": "Jalón tríceps polea (cuerda)",
-     "series": "3×12-15",
-     "clave": "Separa la cuerda abajo",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-sab-dead-bug",
-     "nombre": "Dead Bug",
-     "series": "3×8 c/lado",
-     "clave": "Lumbar pegada al piso",
-     "historial": [
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   ]
-  },
-  {
-   "dia": "Domingo",
-   "grupo": "Espalda + hombros + pecho",
-   "ejercicios": [
-    {
-     "id": "v2-dom-dominadas-asistidas",
-     "nombre": "Dominadas asistidas",
-     "series": "4×10/8/6/10",
-     "clave": "Anota la asistencia (menos = mejor)",
-     "historial": [
-      5.0,
-      6.0,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-dom-remo-maquina-pecho-apoyado",
-     "nombre": "Remo máquina pecho apoyado",
-     "series": "3×10/8/6/12",
-     "clave": "Lumbar protegida",
-     "historial": [
-      "110",
-      140.0,
       null,
       null
      ]
@@ -3294,54 +2766,236 @@ window.DATA = {
      ]
     },
     {
-     "id": "v2-dom-press-hombros-polea-baja",
-     "nombre": "Press hombros polea baja",
-     "series": "3×10/8/6/10",
-     "clave": "Sin cargar la espalda baja",
+     "id": "v3-lun-press-declinado-mancuernas",
+     "nombre": "Press declinado con mancuernas",
+     "series": "3×8-12",
+     "clave": "Bajada lenta, codos a 45°",
+     "historial": []
+    },
+    {
+     "id": "v3-lun-fondos-inclinados",
+     "nombre": "Fondos inclinados al frente",
+     "series": "3×8-12",
+     "clave": "Torso adelante, sin bajar de más",
+     "historial": []
+    },
+    {
+     "id": "v3-lun-cruce-poleas-un-brazo",
+     "nombre": "Cruce de poleas de arriba hacia abajo a un brazo",
+     "series": "3×8-12 c/lado",
+     "clave": "Empieza por el izquierdo",
+     "historial": []
+    },
+    {
+     "id": "v3-lun-cardio",
+     "nombre": "Cardio: caminata inclinada o bici suave",
+     "series": "20-30 min",
+     "clave": "Al final de la sesión, ritmo cómodo",
+     "historial": []
+    }
+   ]
+  },
+  {
+   "dia": "Martes",
+   "grupo": "Tirón: espalda, bíceps, hombro posterior",
+   "ejercicios": [
+    {
+     "id": "v3-mar-remo-una-mano",
+     "nombre": "Remo a una mano",
+     "series": "3×8-12 c/lado",
+     "clave": "Empieza por el izquierdo; estira bien adelante",
+     "historial": []
+    },
+    {
+     "id": "v2-mie-jalon-al-pecho-agarre-neutro",
+     "nombre": "Jalón al pecho",
+     "series": "3×8-12",
+     "clave": "Escápulas abajo",
      "historial": [
-      16.5,
-      22.0,
+      110,
+      120,
+      null,
+      130
+     ]
+    },
+    {
+     "id": "v3-pajaros-una-mano",
+     "nombre": "Pájaros a una mano",
+     "series": "3×8-12 c/lado",
+     "clave": "Hombro posterior; empieza por el izquierdo",
+     "historial": []
+    },
+    {
+     "id": "v3-mar-face-pull",
+     "nombre": "Face pull",
+     "series": "3×8-12",
+     "clave": "Codos altos, tira hacia la frente",
+     "historial": []
+    },
+    {
+     "id": "v3-mar-curl-arana-polea",
+     "nombre": "Curl araña con polea",
+     "series": "3×8-12",
+     "clave": "Codos fijos, sin balanceo",
+     "historial": []
+    },
+    {
+     "id": "v3-mar-cardio",
+     "nombre": "Cardio: caminata inclinada o bici suave",
+     "series": "20-30 min",
+     "clave": "Al final de la sesión, ritmo cómodo",
+     "historial": []
+    }
+   ]
+  },
+  {
+   "dia": "Miércoles",
+   "grupo": "Pierna y glúteo",
+   "ejercicios": [
+    {
+     "id": "v2-vie-power-squat",
+     "nombre": "Power Squat",
+     "series": "3×8-12",
+     "clave": "Muslos paralelos o más abajo; torso firme",
+     "historial": [
+      null,
+      null,
       null,
       null
      ]
     },
     {
-     "id": "v2-dom-elevaciones-laterales-polea",
-     "nombre": "Elevaciones laterales polea",
-     "series": "3×12-20",
-     "clave": "Cable por detrás del cuerpo",
+     "id": "v2-lun-hip-thrust-smith",
+     "nombre": "Hip thrust",
+     "series": "3×8-12",
+     "clave": "Pausa 1 s arriba",
      "historial": [
-      null,
-      null,
-      null,
-      null
+      250,
+      260,
+      270,
+      240
      ]
     },
     {
-     "id": "v2-dom-plancha-frontal",
-     "nombre": "Plancha frontal",
-     "series": "3×45-60 s",
-     "clave": "Sube el tiempo cada semana",
+     "id": "v2-vie-extension-cuadriceps",
+     "nombre": "Extensión de rodilla en máquina",
+     "series": "3×8-12",
+     "clave": "Sube controlado, pausa arriba",
      "historial": [
       null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "id": "v2-dom-stretching-cadena-posterior",
-     "nombre": "Stretching cadena posterior",
-     "series": "5 min",
-     "clave": "Al final de la sesión",
-     "historial": [
-      null,
-      null,
-      null,
-      null
+      75,
+      90,
+      65
      ]
     }
    ]
+  },
+  {
+   "dia": "Jueves",
+   "grupo": "Empuje",
+   "ejercicios": [
+    {
+     "id": "v3-jue-press-mancuernas-pesado",
+     "nombre": "Press con mancuernas pesado",
+     "series": "3×8-12",
+     "clave": "El peso más alto que domines con buena técnica",
+     "historial": []
+    },
+    {
+     "id": "v3-jue-elevacion-lateral",
+     "nombre": "Elevación lateral",
+     "series": "3×8-12",
+     "clave": "Hasta la altura del hombro, sin impulso",
+     "historial": []
+    },
+    {
+     "id": "v3-jue-triceps-polea",
+     "nombre": "Extensión de tríceps en polea",
+     "series": "3×8-12",
+     "clave": "Codos pegados al cuerpo",
+     "historial": []
+    },
+    {
+     "id": "v3-jue-cardio",
+     "nombre": "Cardio: caminata inclinada o bici suave",
+     "series": "20-30 min",
+     "clave": "Al final de la sesión, ritmo cómodo",
+     "historial": []
+    }
+   ]
+  },
+  {
+   "dia": "Viernes",
+   "grupo": "Tirón",
+   "ejercicios": [
+    {
+     "id": "v3-vie-dominadas",
+     "nombre": "Dominadas",
+     "series": "3×8-12",
+     "clave": "Con tu peso: deja el peso vacío. Con lastre: anótalo",
+     "historial": []
+    },
+    {
+     "id": "v3-vie-remo",
+     "nombre": "Remo",
+     "series": "3×8-12",
+     "clave": "Pecho apoyado si la espalda baja se queja",
+     "historial": []
+    },
+    {
+     "id": "v3-pajaros-una-mano-vie",
+     "nombre": "Pájaros a una mano",
+     "series": "3×8-12 c/lado",
+     "clave": "Hombro posterior; empieza por el izquierdo",
+     "historial": []
+    },
+    {
+     "id": "v3-vie-curl",
+     "nombre": "Curl",
+     "series": "3×8-12",
+     "clave": "Codos fijos",
+     "historial": []
+    },
+    {
+     "id": "v3-vie-cardio",
+     "nombre": "Cardio: caminata inclinada o bici suave",
+     "series": "20-30 min",
+     "clave": "Al final de la sesión, ritmo cómodo",
+     "historial": []
+    }
+   ]
+  },
+  {
+   "dia": "Sábado",
+   "grupo": "Pierna y glúteo",
+   "ejercicios": [
+    {
+     "id": "v3-sab-peso-muerto",
+     "nombre": "Peso muerto",
+     "series": "3×8-12",
+     "clave": "Espalda neutra; siente estirar los isquios",
+     "historial": []
+    },
+    {
+     "id": "v3-sab-goblet-talones-elevados",
+     "nombre": "Goblet con talones elevados",
+     "series": "3×8-12",
+     "clave": "Rodillas adelante, torso recto",
+     "historial": []
+    },
+    {
+     "id": "v3-sab-elevacion-rodilla-polea",
+     "nombre": "Elevación de rodilla en polea",
+     "series": "3×8-12 c/lado",
+     "clave": "Parte delantera de la cadera; empieza por el izquierdo",
+     "historial": []
+    }
+   ]
+  },
+  {
+   "dia": "Domingo",
+   "grupo": "Descanso",
+   "ejercicios": []
   }
  ],
  "yoga": [
@@ -3556,5 +3210,5 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 2
+ "rutinaVersion": 3
 };
