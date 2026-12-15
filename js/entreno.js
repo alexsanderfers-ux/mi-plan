@@ -24,8 +24,29 @@
   const VERSION_PLAN = () => window.DATA.rutinaVersion || 1;
   const delPlan = id => { for (const d of window.DATA.rutina) for (const e of d.ejercicios) if (e.id === id) return { ...e }; return null; };
   const cambiarEj = (r, deId, aId) => { const nuevo = delPlan(aId); return nuevo ? r.map(d => ({ ...d, ejercicios: d.ejercicios.map(e => e.id === deId ? nuevo : e) })) : r; };
+  // Agrega un ejercicio del plan a tu rutina editada, después de otro (o antes del cardio si ese ya no está)
+  const insertarEj = (r, dia, nuevoId, trasId) => {
+    const nuevo = delPlan(nuevoId);
+    if (!nuevo) return r;
+    return r.map(d => {
+      if (d.dia !== dia || d.ejercicios.some(e => e.id === nuevoId)) return d;
+      const ej = [...d.ejercicios];
+      let i = ej.findIndex(e => e.id === trasId);
+      if (i < 0) { const c = ej.findIndex(e => /cardio/i.test(e.nombre)); i = c >= 0 ? c - 1 : ej.length - 1; }
+      ej.splice(i + 1, 0, nuevo);
+      return { ...d, ejercicios: ej };
+    });
+  };
   const MIGRACIONES = {
     4: r => cambiarEj(r, 'v3-vie-curl', 'v2-mie-curl-predicador-maquina-metodo-3-7'), // viernes: curl con método 3/7
+    // v0.9: cintura escapular (deltoide lateral, dorsal, trapecio inferior) y tríceps sobre la cabeza
+    5: r => [
+      ['Lunes', 'v5-lun-lateral-polea-un-brazo', 'v3-lun-cruce-poleas-un-brazo'],
+      ['Martes', 'v5-mar-pullover-maquina', 'v2-mie-jalon-al-pecho-agarre-neutro'],
+      ['Jueves', 'v5-jue-y-inclinado', 'v3-jue-elevacion-lateral'],
+      ['Jueves', 'v5-jue-triceps-sobre-cabeza-rodillas', 'v3-jue-triceps-polea'],
+      ['Viernes', 'v5-vie-jalon-un-brazo', 'v3-vie-remo'],
+    ].reduce((x, [dia, id, tras]) => insertarEj(x, dia, id, tras), r),
   };
   // Versión de la rutina del plan de la que salió tu rutina editada.
   // Antes solo se guardaba la versión en que la editaste, y eso escondía el aviso de rutina nueva.
@@ -69,6 +90,14 @@
     const rep = partes[Math.min(semana || 1, partes.length) - 1] || partes[0];
     return { n, reps: Array(n).fill(rep), porSemana: partes };
   }
+  // Series del día: las del plan más las que agregues con "+ Serie"
+  function seriesDia(e, reg, sem) {
+    const p = parseSeries(e.series, sem), extra = Math.max(0, +(reg && reg.extra) || 0);
+    if (!p.n || !extra) return p;
+    const ult = p.reps[p.reps.length - 1];
+    return { ...p, n: p.n + extra, reps: p.reps.concat(Array(extra).fill(ult)), base: p.n };
+  }
+  const nDe = (e, reg) => seriesDia(e, reg, semanaDe(fecha)).n;
   /* ---------- Ciclo de 4 semanas ---------- */
   const cicloInicio = () => Store.get('cicloInicio', App.lunesDe(hoy()));
   function semanaDe(f) {
@@ -186,7 +215,8 @@
              ${conCiclo ? `<div class="row between" style="margin-top:12px"><span class="small muted">Semana del ciclo</span>
                <div class="seg" style="width:200px">${[1, 2, 3, 4].map(w => `<button data-sem="${w}" class="${w === sem ? 'on' : ''}">${w}</button>`).join('')}</div></div>
              ${sem === 4 ? '<div class="small muted" style="margin-top:6px">Semana 4 = descarga: menos peso, más reps.</div>' : ''}` : ''}
-             ${d.ejercicios.length ? `<div class="bar" style="margin-top:10px"><div class="fill" style="width:${hechos / d.ejercicios.length * 100}%;background:var(--ok)"></div></div>`
+             ${d.ejercicios.length ? `<div class="bar" style="margin-top:10px"><div class="fill" style="width:${hechos / d.ejercicios.length * 100}%;background:var(--ok)"></div></div>
+               <div class="resumen-dia" id="resumen-dia">${resumenDia(d)}</div>`
                : '<p class="small" style="margin:10px 0 0">Día de descanso. Caminar o estirar suma, pero no hace falta registrar nada.</p>'}`}
       </div>
 
@@ -237,8 +267,7 @@
     });
     main.querySelectorAll('[data-set]').forEach(inp => inp.onchange = () => {
       const [id, k, campo] = inp.dataset.set.split(':');
-      const ej = d.ejercicios.find(e => e.id === id), n = parseSeries(ej.series, semanaDe(fecha)).n;
-      const reg = registro(fecha, id);
+      const ej = d.ejercicios.find(e => e.id === id), reg = registro(fecha, id), n = nDe(ej, reg);
       while (reg.sets.length < Math.max(n, +k + 1)) reg.sets.push({ kg: '', reps: '' });
       const antes = marcasRP(ej, reg.sets);
       reg.sets[+k][campo] = inp.value.trim();
@@ -259,14 +288,13 @@
     let tAuto;
     main.querySelectorAll('[data-set]').forEach(inp => inp.addEventListener('input', () => {
       clearTimeout(tAuto);
-      const id = inp.dataset.set.split(':')[0], ej = d.ejercicios.find(e => e.id === id), n = parseSeries(ej.series, semanaDe(fecha)).n;
+      const id = inp.dataset.set.split(':')[0], ej = d.ejercicios.find(e => e.id === id), n = nDe(ej, registro(fecha, id));
       const val = (k, c) => { const x = main.querySelector(`[data-set="${id}:${k}:${c}"]`); return x ? x.value.trim() : ''; };
       const sets = Array.from({ length: n }, (_, k) => ({ reps: val(k, 'reps'), der: val(k, 'der') }));
       if (!registro(fecha, id).hecho && tablaLlena(ej, sets, n)) tAuto = setTimeout(() => { if (document.activeElement === inp) inp.blur(); }, 1200);
     }));
     main.querySelectorAll('[data-usar]').forEach(b => b.onclick = () => {
-      const id = b.dataset.usar, ej = d.ejercicios.find(e => e.id === id), n = parseSeries(ej.series, semanaDe(fecha)).n;
-      const reg = registro(fecha, id), kg = b.dataset.kg;
+      const id = b.dataset.usar, ej = d.ejercicios.find(e => e.id === id), reg = registro(fecha, id), n = nDe(ej, reg), kg = b.dataset.kg;
       while (reg.sets.length < n) reg.sets.push({ kg: '', reps: '' });
       const antes = marcasRP(ej, reg.sets);
       reg.sets.forEach((s, j) => { if (!s.kg && j < n) { s.kg = kg; const x = main.querySelector(`[data-set="${id}:${j}:kg"]`); if (x) x.value = kg; } });
@@ -285,13 +313,56 @@
       setRegistro(fecha, ej.id, reg);
       marcas.forEach((m, j) => { const c = main.querySelector(`[data-rp="${ej.id}:${j}"]`); if (c) { c.textContent = m ? 'RP' : ''; c.title = m ? (m === 'peso' ? 'Récord de peso' : m === 'fuerza' ? 'Récord de fuerza (peso × reps)' : 'Récord de reps') : ''; } });
       const lad = main.querySelector(`[data-lados="${ej.id}"]`); if (lad) lad.textContent = txtLados(difLados(reg.sets));
+      const pg = main.querySelector(`[data-prog="${ej.id}"]`); if (pg) { const t = progresoTxt(ej, reg.sets); pg.textContent = t.txt; pg.className = 'prog ' + t.cls; }
+      const rs = main.querySelector('#resumen-dia'); if (rs) rs.innerHTML = resumenDia(d);
       if (nuevo >= 0) { const s = reg.sets[nuevo]; App.toast(`Récord personal: ${s.kg ? fmtKg(num(s.kg)) + ' × ' : ''}${repsDe(s)} reps`); }
     }
+    main.querySelectorAll('[data-mas]').forEach(b => b.onclick = () => {
+      const id = b.dataset.mas, reg = registro(fecha, id);
+      reg.extra = (+reg.extra || 0) + 1; setRegistro(fecha, id, reg); App.ir('entreno');
+      setTimeout(() => { const ej = d.ejercicios.find(e => e.id === id), k = nDe(ej, reg) - 1, x = main.querySelector(`[data-set="${id}:${k}:reps"]`); x && x.focus(); }, 50);
+    });
+    main.querySelectorAll('[data-menos]').forEach(b => b.onclick = () => {
+      const id = b.dataset.menos, ej = d.ejercicios.find(e => e.id === id), reg = registro(fecha, id);
+      if (!(+reg.extra > 0)) return;
+      const previo = JSON.parse(JSON.stringify(reg)), k = nDe(ej, reg) - 1, quitada = reg.sets[k];
+      reg.extra = +reg.extra - 1; reg.sets = reg.sets.slice(0, k); setRegistro(fecha, id, reg); App.ir('entreno');
+      if (conDatos(quitada)) App.toast('Serie quitada', { texto: 'Deshacer', fn: () => { setRegistro(fecha, id, previo); App.ir('entreno'); } });
+    });
     main.querySelectorAll('[data-nota]').forEach(inp => inp.onchange = () => {
       const id = inp.dataset.nota, reg = registro(fecha, id); reg.nota = inp.value.trim(); setRegistro(fecha, id, reg);
     });
     main.querySelectorAll('[data-hist]').forEach(b => b.onclick = () => historial(d.ejercicios.find(e => e.id === b.dataset.hist)));
   });
+
+  // Volumen = peso × reps (en ejercicios a un lado se suman los dos lados)
+  const volumen = sets => (sets || []).reduce((a, s) => a + num(s.kg) * (num(s.reps) + num(s.der)), 0);
+  function resumenDia(d) {
+    let series = 0, vol = 0, ejs = 0;
+    d.ejercicios.forEach(e => {
+      const sets = (registro(fecha, e.id).sets || []).filter(s => s.reps || s.der);
+      if (sets.length) ejs++;
+      series += sets.length; vol += volumen(sets);
+    });
+    if (!series) return `<span class="muted">${fecha === hoy() ? 'Hoy' : 'Este día'} aún no hay series anotadas.</span>`;
+    return `<span><b class="mono">${series}</b> serie${series === 1 ? '' : 's'}</span><span><b class="mono">${ejs}</b> ejercicio${ejs === 1 ? '' : 's'}</span>`
+      + (vol ? `<span>Volumen <b class="mono">${App.fmt(Math.round(vol), 0)}</b> ${App.unidadCarga()}</span>` : '');
+  }
+  // Cómo va hoy frente a la sesión anterior del mismo ejercicio
+  function progresoTxt(e, sets) {
+    const prev = sesiones(idsDe(e), fecha).pop(), hoySets = (sets || []).filter(s => repsDe(s));
+    if (!prev || !hoySets.length) return { txt: '', cls: '' };
+    const top = ss => Math.max(0, ...ss.map(s => num(s.kg))), pa = prev.sets.filter(s => repsDe(s));
+    const kh = top(hoySets), kp = top(pa);
+    if (kh && kp && kh !== kp) {
+      const dlt = +(kh - kp).toFixed(1);
+      return { txt: `${dlt > 0 ? '+' : ''}${fmtKg(dlt)} frente a la sesión anterior`, cls: dlt > 0 ? 'sube' : 'baja' };
+    }
+    const rh = hoySets.reduce((a, s) => a + repsDe(s), 0), rp = pa.slice(0, hoySets.length).reduce((a, s) => a + repsDe(s), 0);
+    if (rh > rp) return { txt: `+${rh - rp} rep${rh - rp === 1 ? '' : 's'} frente a la sesión anterior`, cls: 'sube' };
+    if (rh === rp) return { txt: 'Igual que la sesión anterior', cls: '' };
+    return { txt: `${rh - rp} reps frente a la sesión anterior`, cls: 'baja' };
+  }
 
   // Solo cuenta como récord la serie que supera todo lo anterior, incluidas las series previas de hoy
   function marcasRP(e, sets) {
@@ -305,7 +376,8 @@
 
   function tarjeta(e, sem) {
     const reg = registro(fecha, e.id);
-    const { n, reps, porSemana, m37 } = parseSeries(e.series, sem);
+    const { n, reps, porSemana, m37, base } = seriesDia(e, reg, sem);
+    const prog = n ? progresoTxt(e, reg.sets) : { txt: '', cls: '' };
     const uni = esUni(e), prev = sesiones(idsDe(e), fecha).pop();
     const sug = n && !m37 ? sugerencia(e, reps[0]) : null;
     const marcas = marcasRP(e, reg.sets || []);
@@ -331,7 +403,7 @@
           const s = reg.sets[k] || {}, ps = prev && prev.sets[k] || {}, m = marcas[k];
           return `<div class="tr">
             <span class="sn mono">${m37 ? 'B' : ''}${k + 1}</span>
-            <span class="meta mono">${h(String(rep).replace(/\s*c\/lado/i, ''))}</span>
+            <span class="meta mono">${base && k >= base ? 'extra' : h(String(rep).replace(/\s*c\/lado/i, ''))}</span>
             <input type="number" inputmode="decimal" step="0.5" placeholder="${h(ps.kg || (sug && sug.kg) || '—')}" value="${h(s.kg || '')}" data-set="${e.id}:${k}:kg" aria-label="Peso serie ${k + 1} en ${u}">
             <input type="number" inputmode="numeric" placeholder="${h(String(ps.reps || (sug && sug.reps) || parseInt(rep) || ''))}" value="${h(s.reps || '')}" data-set="${e.id}:${k}:reps" aria-label="Reps serie ${k + 1}${uni ? ' lado izquierdo' : ''}">
             ${uni ? `<input type="number" inputmode="numeric" placeholder="${h(String(ps.der || (sug && sug.reps) || parseInt(rep) || ''))}" value="${h(s.der || '')}" data-set="${e.id}:${k}:der" aria-label="Reps serie ${k + 1} lado derecho">` : ''}
@@ -339,6 +411,11 @@
           </div>`;
         }).join('')}
         ${uni ? `<div class="lados mono" data-lados="${e.id}">${h(txtLados(difLados(reg.sets || [])))}</div>` : ''}
+      </div>
+      <div class="row ej-pie">
+        <span class="prog ${prog.cls} grow" data-prog="${e.id}">${h(prog.txt)}</span>
+        ${base ? `<button class="btn ghost small" data-menos="${e.id}" aria-label="Quitar la última serie extra">− Serie</button>` : ''}
+        <button class="btn ghost small" data-mas="${e.id}" aria-label="Agregar una serie">＋ Serie</button>
       </div>` : `<input type="text" style="margin-top:10px" placeholder="Nota (opcional): tiempo, sensación…" value="${h(reg.nota || '')}" data-nota="${e.id}">`}
     </section>`;
   }
@@ -374,18 +451,43 @@
       return { ...x, rp, top: Math.max(0, ...x.sets.map(st => num(st.kg))), lados: uni ? difLados(x.sets) : null };
     }).reverse();
     const mej = mejores(ids);
+    const graf = grafica(ses);
     const excel = (e.historial || []).map((x, i) => x == null || x === '' ? '' : `<li><span class="grow">Semana ${i + 1} (Excel)</span><b class="num mono">${h(x)} ${u}</b></li>`).join('');
     App.hoja(`<div class="bru"><h3>${h(e.nombre)}</h3>
       <p class="small muted mono" style="margin-top:-6px">${h(e.series || '')}</p>
       ${mej.top ? `<div class="marca"><div class="mono small">MEJOR MARCA</div>
         <div class="mono marca-v">${mej.top.kg ? h(fmtKg(mej.top.kg)) + ' × ' : ''}${mej.top.r} reps</div>
         <div class="small muted">${h(fechaLarga(mej.top.fecha))}${mej.kg && mej.kg !== mej.top.kg ? ` · peso más alto: ${h(fmtKg(mej.kg))}` : ''}</div></div>` : ''}
+      ${graf}
       ${filas.length ? `<ul class="list">${filas.map(x => `<li><span class="grow">${fechaLarga(x.fecha)}${x.rp ? ' <span class="rp-tag mono">RP</span>' : ''}<br>
           <span class="small muted mono">${h(setsTxt(x.sets))}</span>${x.lados != null ? `<br><span class="small mono">${h(txtLados(x.lados))}</span>` : ''}</span>
           ${x.top ? `<b class="num mono">${h(fmtKg(x.top))}</b>` : ''}</li>`).join('')}</ul>` : '<div class="empty">Aún no hay registros en la app.</div>'}
       ${uni ? '<p class="small muted">En los ejercicios a un lado, las reps se anotan izquierdo/derecho y el récord cuenta el lado más flojo.</p>' : ''}
       ${excel ? `<h3 style="margin-top:18px;font-size:16px">Del Excel</h3><ul class="list">${excel}</ul>` : ''}
       <button class="btn ghost block" style="margin-top:14px" onclick="App.cerrarHoja()">Cerrar</button></div>`);
+  }
+
+  // Línea de progreso: peso más alto de cada sesión (o reps si es con tu peso)
+  function grafica(ses) {
+    const pts = ses.map(x => {
+      const ss = x.sets.filter(s => repsDe(s));
+      const kg = Math.max(0, ...ss.map(s => num(s.kg)));
+      return { f: x.fecha, v: kg || Math.max(0, ...ss.map(repsDe)), kg: !!kg };
+    }).filter(p => p.v);
+    if (pts.length < 2) return '';
+    const conKg = pts.some(p => p.kg), datos = conKg ? pts.filter(p => p.kg) : pts;
+    if (datos.length < 2) return '';
+    const W = 320, H = 120, P = 14, vs = datos.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
+    const x = i => P + i * (W - 2 * P) / (datos.length - 1), y = v => H - P - (v - lo) / rg * (H - 2 * P);
+    const linea = datos.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+    const u = conKg ? App.unidadCarga() : 'reps', ini = datos[0], fin = datos[datos.length - 1], dlt = +(fin.v - ini.v).toFixed(1);
+    return `<div class="graf"><div class="row between small"><span class="muted">Progreso (${conKg ? 'peso más alto' : 'reps'} por sesión)</span>
+      <b class="mono ${dlt > 0 ? 'txt-sube' : ''}">${dlt > 0 ? '+' : ''}${App.fmt(dlt, dlt % 1 ? 1 : 0)} ${u}</b></div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progreso de ${ini.v} a ${fin.v} ${u}">
+        <polyline points="${linea}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        ${datos.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`).join('')}
+      </svg>
+      <div class="row between small muted mono"><span>${h(fechaCorta(ini.f))} · ${App.fmt(ini.v, ini.v % 1 ? 1 : 0)}</span><span>${h(fechaCorta(fin.f))} · ${App.fmt(fin.v, fin.v % 1 ? 1 : 0)}</span></div></div>`;
   }
 
   // Para exportar a Excel

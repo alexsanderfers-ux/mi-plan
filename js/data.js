@@ -2787,6 +2787,13 @@ window.DATA = {
      "historial": []
     },
     {
+     "id": "v5-lun-lateral-polea-un-brazo",
+     "nombre": "Elevación lateral en polea a un brazo",
+     "series": "3×12-15 c/lado",
+     "clave": "Empieza por el izquierdo; cable por detrás del cuerpo, sube hasta la altura del hombro",
+     "historial": []
+    },
+    {
      "id": "v3-lun-cardio",
      "nombre": "Cardio: caminata inclinada o bici suave",
      "series": "20-30 min",
@@ -2817,6 +2824,13 @@ window.DATA = {
       null,
       130
      ]
+    },
+    {
+     "id": "v5-mar-pullover-maquina",
+     "nombre": "Pullover en máquina (dorsal)",
+     "series": "3×8-12",
+     "clave": "Codos en las almohadillas; baja la barra en arco hasta los muslos y aprieta el dorsal 1 s",
+     "historial": []
     },
     {
      "id": "v3-pajaros-una-mano",
@@ -2909,10 +2923,24 @@ window.DATA = {
      "historial": []
     },
     {
+     "id": "v5-jue-y-inclinado",
+     "nombre": "Elevación en Y en banco inclinado",
+     "series": "3×12-15",
+     "clave": "Pecho apoyado y pulgares arriba; sube en Y sin encoger los hombros",
+     "historial": []
+    },
+    {
      "id": "v3-jue-triceps-polea",
      "nombre": "Extensión de tríceps en polea",
      "series": "3×8-12",
      "clave": "Codos pegados al cuerpo",
+     "historial": []
+    },
+    {
+     "id": "v5-jue-triceps-sobre-cabeza-rodillas",
+     "nombre": "Extensión de tríceps sobre la cabeza en polea, de rodillas",
+     "series": "3×10-12",
+     "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos",
      "historial": []
     },
     {
@@ -2940,6 +2968,13 @@ window.DATA = {
      "nombre": "Remo",
      "series": "3×8-12",
      "clave": "Pecho apoyado si la espalda baja se queja",
+     "historial": []
+    },
+    {
+     "id": "v5-vie-jalon-un-brazo",
+     "nombre": "Jalón a un brazo en polea alta",
+     "series": "3×10-12 c/lado",
+     "clave": "Empieza por el izquierdo; deja subir el brazo para estirar y lleva el codo hacia la cadera",
      "historial": []
     },
     {
@@ -3210,5 +3245,5 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 4
+ "rutinaVersion": 5
 };
