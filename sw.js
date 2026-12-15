@@ -1,6 +1,6 @@
 /* Service worker: guarda la app en el teléfono para que funcione sin internet.
    Cada vez que publiques cambios, sube el número de VERSION. */
-const VERSION = 'evolucion-v0.8.1';
+const VERSION = 'evolucion-v0.8.2';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js', 'js/mewing.js', 'js/cuerpo.js', 'js/revision.js',
@@ -8,7 +8,8 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)));
+  // cache: 'reload' evita que el navegador entregue archivos viejos guardados en su propia caché
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))));
 });
 self.addEventListener('message', e => { if (e.data === 'activar') self.skipWaiting(); });
 self.addEventListener('activate', e => {
