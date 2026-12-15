@@ -156,7 +156,7 @@
       ${!editando && d.ejercicios.some(esUni) ? '<div class="kind-note" style="margin-bottom:12px"><b>Simetría:</b> en los ejercicios a un lado, empieza por el izquierdo e iguala las repeticiones con el derecho. Anota las reps de cada lado.</div>' : ''}
       ${d.ejercicios.map((e, i) => editando ? tarjetaEditar(e, i, d.ejercicios.length) : tarjeta(e, sem)).join('')}
       ${editando ? `<button class="btn block" id="nuevo">＋ Agregar ejercicio</button>
-        <button class="btn ghost block small" id="restaurar" style="margin-top:10px">Restaurar la rutina del Excel</button>` : ''}
+        <button class="btn ghost block small" id="restaurar" style="margin-top:10px">Usar la rutina del plan de tres meses</button>` : ''}
       ${!editando && d.ejercicios.length && hechos === d.ejercicios.length ? '<div class="kind-note">Sesión completa. Buen trabajo.</div>' : ''}</div>`;
 
     if (App.bindSegEntreno && !editando) App.bindSegEntreno(main);
@@ -192,7 +192,7 @@
       $('#restaurar', main).onclick = () => {
         const previa = Store.get('rutina', null);
         Store.set('rutina', null); App.ir('entreno');
-        App.toast('Rutina del Excel restaurada', { texto: 'Deshacer', fn: () => { Store.set('rutina', previa); App.ir('entreno'); } });
+        App.toast('Rutina del plan de tres meses activada', { texto: 'Deshacer', fn: () => { Store.set('rutina', previa); App.ir('entreno'); } });
       };
       return;
     }
