@@ -113,6 +113,8 @@
       const planes = tots.filter(x => x.pl);
       if (planes.length) L.push(`  Planes seguidos: ${planes.map(x => `${DIAS[(parse(x.f).getDay() + 6) % 7]} ${x.pl.titulo}${x.pl.cambios ? ` (${x.pl.cambios} ajustes)` : ''}`).join('; ')}.`);
     } else L.push('COMIDA: sin registros esta semana.');
+    const desc = dias.flatMap(f => (comida[f] || []).filter(i => i.tipo === 'texto').map(i => `  ${DIAS[(parse(f).getDay() + 6) % 7]} ${i.comida}: ${i.texto}`));
+    if (desc.length) { L.push('COMIDAS DESCRITAS (sin gramos):'); desc.forEach(x => L.push(x)); }
 
     // Entreno
     const ent = Store.get('entreno', {});

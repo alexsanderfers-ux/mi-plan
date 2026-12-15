@@ -17,7 +17,8 @@
 
   /* ---------- Nutrición ---------- */
   // Fórmula del Excel: gramos × valor ÷ 100
-  const macros = it => ({ kcal: it.gr * it.kcal100 / 100, p: it.gr * it.p100 / 100, c: it.gr * it.c100 / 100, g: it.gr * it.g100 / 100 });
+  // Las comidas descritas sin gramos (tipo "texto") no suman kcal ni macros
+  const macros = it => it.tipo === 'texto' ? { kcal: 0, p: 0, c: 0, g: 0 } : ({ kcal: it.gr * it.kcal100 / 100, p: it.gr * it.p100 / 100, c: it.gr * it.c100 / 100, g: it.gr * it.g100 / 100 });
   const totalDia = items => (items || []).reduce((t, it) => {
     const v = macros(it); t.kcal += v.kcal; t.p += v.p; t.c += v.c; t.g += v.g; return t;
   }, { kcal: 0, p: 0, c: 0, g: 0 });

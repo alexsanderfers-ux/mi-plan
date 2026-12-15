@@ -121,7 +121,8 @@
     const filasComida = [['Fecha', 'Comida', 'Alimento', 'Estado', 'Gramos', 'Kcal', 'Proteína g', 'Carbos g', 'Grasa g']];
     Object.keys(comida).sort().forEach(f => comida[f].forEach(it => {
       const v = App.macros(it);
-      filasComida.push([f, it.comida, it.nombre, it.estado || '', it.gr, r1(v.kcal), r1(v.p), r1(v.c), r1(v.g)]);
+      if (it.tipo === 'texto') filasComida.push([f, it.comida, it.texto, 'descrito, sin gramos', '', '', '', '', '']);
+      else filasComida.push([f, it.comida, it.nombre, it.estado || '', it.gr, r1(v.kcal), r1(v.p), r1(v.c), r1(v.g)]);
     }));
     const filasDia = [['Fecha', 'Kcal', 'Proteína g', 'Carbos g', 'Grasa g']];
     const fechas = [...new Set(Object.keys(comida).concat(Object.keys(get('planDia', {}))))].sort();

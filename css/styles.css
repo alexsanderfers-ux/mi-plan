@@ -143,6 +143,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .meal li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
 .meal li .info { flex: 1; min-width: 0; }
 .meal li .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meal li .name.desc { white-space: normal; font-weight: 500; }
 .meal li .macros { font-size: 12px; color: var(--muted); }
 .meal li .grams { width: 76px; min-height: 40px; text-align: center; padding: 0 6px; font-size: 16px; border-radius: 10px; }
 .meal .add { width: 100%; border: 0; border-top: 1px dashed var(--line); background: none; min-height: 52px; color: var(--accent); font-weight: 700; font-size: 16px; }

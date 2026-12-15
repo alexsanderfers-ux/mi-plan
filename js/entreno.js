@@ -8,12 +8,25 @@
   // Rutina editable: se copia de tus datos del Excel la primera vez
   function rutina() {
     let r = Store.get('rutina', null);
+    // Rutina editada sobre el plan de tres meses: se le aplican los cambios nuevos del plan sin perder los tuyos
+    if (r) {
+      const b = rutinaBase();
+      if (b >= 3 && b < VERSION_PLAN()) {
+        for (let v = b + 1; v <= VERSION_PLAN(); v++) if (MIGRACIONES[v]) r = MIGRACIONES[v](r);
+        Store.set('rutina', r); Store.set('rutinaBase', VERSION_PLAN());
+      }
+    }
     if (!r) {
       r = window.DATA.rutina.map((d, di) => ({ dia: d.dia, grupo: d.grupo, ejercicios: d.ejercicios.map((e, ei) => ({ ...e, id: e.id || `x${di}_${ei}` })) }));
     }
     return r;
   }
   const VERSION_PLAN = () => window.DATA.rutinaVersion || 1;
+  const delPlan = id => { for (const d of window.DATA.rutina) for (const e of d.ejercicios) if (e.id === id) return { ...e }; return null; };
+  const cambiarEj = (r, deId, aId) => { const nuevo = delPlan(aId); return nuevo ? r.map(d => ({ ...d, ejercicios: d.ejercicios.map(e => e.id === deId ? nuevo : e) })) : r; };
+  const MIGRACIONES = {
+    4: r => cambiarEj(r, 'v3-vie-curl', 'v2-mie-curl-predicador-maquina-metodo-3-7'), // viernes: curl con método 3/7
+  };
   // Versión de la rutina del plan de la que salió tu rutina editada.
   // Antes solo se guardaba la versión en que la editaste, y eso escondía el aviso de rutina nueva.
   function rutinaBase() {
@@ -66,6 +79,8 @@
   const UNI = /una mano|un brazo|unilateral|a una pierna|c\/lado|alternad/i;
   const esUni = e => UNI.test(e.nombre + ' ' + (e.series || ''));
   const conDatos = s => s && (s.kg || s.reps || s.der);
+  // La tabla está llena cuando cada serie tiene reps (izquierdo y derecho en ejercicios a un lado)
+  const tablaLlena = (e, sets, n) => n > 0 && Array.from({ length: n }, (_, k) => sets[k] || {}).every(s => s.reps && (!esUni(e) || s.der));
   // Series con reps; un peso copiado sin reps no se muestra como serie hecha
   const setsTxt = sets => (sets.some(s => s.reps || s.der) ? sets.filter(s => s.reps || s.der) : sets.filter(conDatos)).map(s => `${s.kg || 'PC'}${s.reps || s.der ? '×' + (s.reps || '–') + (s.der ? '/' + s.der : '') : ''}`).join(' · ');
 
@@ -175,6 +190,7 @@
                : '<p class="small" style="margin:10px 0 0">Día de descanso. Caminar o estirar suma, pero no hace falta registrar nada.</p>'}`}
       </div>
 
+      ${!editando && d.ejercicios.some(e => parseSeries(e.series, sem).n) ? '<div class="small muted" style="margin:0 4px 10px">Al llenar las reps de todas las series, el ejercicio se marca solo. Si no escribes peso, se usa el de la serie de arriba.</div>' : ''}
       ${!editando && d.ejercicios.some(esUni) ? '<div class="kind-note" style="margin-bottom:12px"><b>Simetría:</b> en los ejercicios a un lado, empieza por el izquierdo e iguala las repeticiones con el derecho. Anota las reps de cada lado.</div>' : ''}
       ${d.ejercicios.map((e, i) => editando ? tarjetaEditar(e, i, d.ejercicios.length) : tarjeta(e, sem)).join('')}
       ${editando ? `<button class="btn block" id="nuevo">＋ Agregar ejercicio</button>
@@ -226,6 +242,12 @@
       while (reg.sets.length < Math.max(n, +k + 1)) reg.sets.push({ kg: '', reps: '' });
       const antes = marcasRP(ej, reg.sets);
       reg.sets[+k][campo] = inp.value.trim();
+      // Reps sin peso: toma el de la serie de arriba o, en la primera, el que muestra la casilla
+      if (campo !== 'kg' && inp.value.trim() && !reg.sets[+k].kg) {
+        const cas = main.querySelector(`[data-set="${id}:${k}:kg"]`);
+        const kg = +k > 0 ? reg.sets[+k - 1].kg : (cas && /^\d/.test(cas.placeholder) ? cas.placeholder : '');
+        if (kg) { reg.sets[+k].kg = kg; if (cas) cas.value = kg; }
+      }
       // Un peso escrito se copia a las series siguientes que siguen vacías
       if (campo === 'kg' && inp.value.trim()) for (let j = +k + 1; j < n; j++) {
         if (reg.sets[j].kg) continue;
@@ -234,6 +256,14 @@
       }
       guardarSets(ej, reg, n, antes);
     });
+    let tAuto;
+    main.querySelectorAll('[data-set]').forEach(inp => inp.addEventListener('input', () => {
+      clearTimeout(tAuto);
+      const id = inp.dataset.set.split(':')[0], ej = d.ejercicios.find(e => e.id === id), n = parseSeries(ej.series, semanaDe(fecha)).n;
+      const val = (k, c) => { const x = main.querySelector(`[data-set="${id}:${k}:${c}"]`); return x ? x.value.trim() : ''; };
+      const sets = Array.from({ length: n }, (_, k) => ({ reps: val(k, 'reps'), der: val(k, 'der') }));
+      if (!registro(fecha, id).hecho && tablaLlena(ej, sets, n)) tAuto = setTimeout(() => { if (document.activeElement === inp) inp.blur(); }, 1200);
+    }));
     main.querySelectorAll('[data-usar]').forEach(b => b.onclick = () => {
       const id = b.dataset.usar, ej = d.ejercicios.find(e => e.id === id), n = parseSeries(ej.series, semanaDe(fecha)).n;
       const reg = registro(fecha, id), kg = b.dataset.kg;
@@ -248,7 +278,7 @@
       reg.semana = semanaDe(fecha);
       const marcas = marcasRP(ej, reg.sets);
       const nuevo = marcas.findIndex((m, j) => m && !antes[j]);
-      if (!reg.hecho && n && reg.sets.filter(x => x.reps || x.der).length >= n) {
+      if (!reg.hecho && tablaLlena(ej, reg.sets, n)) {
         reg.hecho = true; setRegistro(fecha, ej.id, reg);
         App.toast(nuevo >= 0 ? `Récord personal en ${ej.nombre}` : `${ej.nombre} completado`); App.ir('entreno'); return;
       }

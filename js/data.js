@@ -2950,10 +2950,10 @@ window.DATA = {
      "historial": []
     },
     {
-     "id": "v3-vie-curl",
-     "nombre": "Curl",
-     "series": "3×8-12",
-     "clave": "Codos fijos",
+     "id": "v2-mie-curl-predicador-maquina-metodo-3-7",
+     "nombre": "Curl predicador máquina · método 3/7",
+     "series": "2 bloques 3/7",
+     "clave": "3·4·5·6·7 reps con 15 s de descanso; 2,5 min entre bloques. Peso ≈ el de 12 reps",
      "historial": []
     },
     {
@@ -3210,5 +3210,5 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 3
+ "rutinaVersion": 4
 };

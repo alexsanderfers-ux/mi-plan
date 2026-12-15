@@ -31,6 +31,7 @@
     const items = getDia(fecha);
     const plan = App.planEfectivo ? App.planEfectivo(fecha) : null; // plan seguido ese día (con ajustes)
     const t = totalDia(items.concat(plan ? plan.items : []));
+    const descritas = items.filter(i => i.tipo === 'texto').length;
     const esHoy = fecha === hoy();
     const r = a.rangos;
     let nota = '';
@@ -49,6 +50,7 @@
         ${barra('Carbos', 'g', t.c, r.c, a.macros.c, esHoy)}
         ${barra('Grasa', 'g', t.g, r.g, a.macros.g, esHoy)}
         ${nota ? `<div class="kind-note">${nota}</div>` : ''}
+        ${descritas ? `<div class="small muted" style="margin-top:8px">${descritas} ${descritas === 1 ? 'comida descrita' : 'comidas descritas'} sin gramos: no suman en las barras.</div>` : ''}
       </div>
       ${plan ? `<section class="card plan-link"><div class="row between"><div><div class="small muted">Plan seguido</div>
           <div style="font-weight:750">${h(plan.titulo)}</div><div class="small muted num">${fmt(plan.tot.kcal)} kcal · P ${fmt(plan.tot.p)} g${plan.cambios ? ' · ' + plan.cambios + ' ajustes' : ''}</div></div>
@@ -63,6 +65,8 @@
     const bh = $('#d-hoy', main); if (bh) bh.onclick = () => { fecha = hoy(); App.ir('comida'); };
 
     main.querySelectorAll('[data-add]').forEach(b => b.onclick = () => abrirBuscador(b.dataset.add));
+    main.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => describir(b.dataset.desc));
+    main.querySelectorAll('[data-desc-editar]').forEach(b => b.onclick = () => { const it = getDia(fecha).find(i => i.id === b.dataset.descEditar); if (it) describir(it.comida, it); });
     main.querySelectorAll('[data-repetir]').forEach(b => b.onclick = () => {
       const c = b.dataset.repetir;
       const ayer = getDia(sumarDias(fecha, -1)).filter(i => i.comida === c);
@@ -80,7 +84,7 @@
       const dia = getDia(fecha), idx = dia.findIndex(i => i.id === b.dataset.quitar), item = dia[idx], f = fecha;
       setDia(f, dia.filter(i => i.id !== item.id));
       App.ir('comida');
-      App.toast(`${item.nombre} quitado`, { texto: 'Deshacer', fn: () => { const d = getDia(f); d.splice(idx, 0, item); setDia(f, d); App.ir('comida'); } });
+      App.toast(`${item.tipo === 'texto' ? 'Descripción' : item.nombre} quitado`, { texto: 'Deshacer', fn: () => { const d = getDia(f); d.splice(idx, 0, item); setDia(f, d); App.ir('comida'); } });
     });
   });
 
@@ -90,6 +94,9 @@
     return `<section class="card meal">
       <div class="meal-head"><h3>${nombre}</h3><span class="kc num">${items.length ? fmt(t.kcal) + ' kcal · P ' + fmt(t.p) + ' g' : ''}</span></div>
       ${items.length ? `<ul>${items.map(i => {
+        if (i.tipo === 'texto') return `<li><div class="info"><div class="name desc">${h(i.texto)}</div><div class="macros">Descrito, sin gramos</div></div>
+          <button class="btn ghost small" data-desc-editar="${i.id}">Editar</button>
+          <button class="del" data-quitar="${i.id}" aria-label="Quitar">×</button></li>`;
         const v = macros(i);
         return `<li><div class="info"><div class="name">${h(i.nombre)}${i.estado ? ` <span class="muted small">${h(i.estado)}</span>` : ''}</div>
           <div class="macros num">${fmt(v.kcal)} kcal · P ${fmt(v.p, 1)} · C ${fmt(v.c, 1)} · G ${fmt(v.g, 1)}</div></div>
@@ -98,7 +105,27 @@
       }).join('')}</ul>` : ''}
       ${!items.length && ayer.length ? `<button class="add" data-repetir="${id}" style="color:var(--muted);border-top:1px solid var(--line)">↻ Repetir ${nombre.toLowerCase()} de ayer (${ayer.length})</button>` : ''}
       <button class="add" data-add="${id}">＋ Agregar alimento</button>
+      <button class="add" data-desc="${id}" style="border-top:1px solid var(--line)">✎ Describir lo que comí (sin gramos)</button>
     </section>`;
+  }
+
+  /* ---------- Describir la comida sin pesarla ---------- */
+  function describir(comida, item) {
+    const nombreComida = COMIDAS.find(c => c[0] === comida)[1];
+    const sh = App.hoja(`
+      <h3>${item ? 'Editar' : 'Describir'} ${nombreComida.toLowerCase()}</h3>
+      <p class="small muted" style="margin:-6px 0 10px">Cuenta qué comiste y cómo se cocinó, como te salga. No suma kcal; queda anotado para tu revisión.</p>
+      <textarea id="desc" rows="5" style="width:100%" placeholder="Ej.: arroz con menestra de lenteja y medio pollo asado; ensalada de tomate con limón. Todo hecho en casa, poco aceite.">${h(item ? item.texto : '')}</textarea>
+      <button class="btn block" id="ok" style="margin-top:10px">Guardar</button>`);
+    const ta = $('#desc', sh); setTimeout(() => ta.focus(), 50);
+    $('#ok', sh).onclick = () => {
+      const texto = ta.value.trim();
+      if (!texto) return App.toast('Escribe qué comiste');
+      const dia = getDia(fecha);
+      if (item) setDia(fecha, dia.map(i => i.id === item.id ? { ...i, texto, nombre: texto } : i));
+      else setDia(fecha, dia.concat({ id: uid(), comida, tipo: 'texto', texto, nombre: texto, gr: 0, kcal100: 0, p100: 0, c100: 0, g100: 0 }));
+      App.cerrarHoja(); App.ir('comida'); App.toast(item ? 'Descripción actualizada' : 'Comida anotada');
+    };
   }
 
   // Selector de alimentos reutilizable (Planes lo usa para agregar extras)
