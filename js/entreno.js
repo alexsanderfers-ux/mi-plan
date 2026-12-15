@@ -13,7 +13,29 @@
     }
     return r;
   }
-  const guardarRutina = r => { Store.set('rutina', r); Store.set('rutinaVersion', window.DATA.rutinaVersion || 1); };
+  const VERSION_PLAN = () => window.DATA.rutinaVersion || 1;
+  // Versión de la rutina del plan de la que salió tu rutina editada.
+  // Antes solo se guardaba la versión en que la editaste, y eso escondía el aviso de rutina nueva.
+  function rutinaBase() {
+    const guardada = Store.get('rutina', null);
+    if (!guardada) return VERSION_PLAN();
+    const b = Store.get('rutinaBase', null);
+    if (b != null) return b;
+    // Rutinas editadas antes de la v0.8.3: si no tiene ningún ejercicio del plan de tres meses, viene del Excel
+    return guardada.some(d => (d.ejercicios || []).some(e => String(e.id || '').startsWith('v3-'))) ? 3 : 2;
+  }
+  const guardarRutina = r => {
+    if (Store.get('rutinaBase', null) == null) Store.set('rutinaBase', rutinaBase());
+    Store.set('rutina', r); Store.set('rutinaVersion', VERSION_PLAN());
+  };
+  const hayRutinaNueva = () => !!Store.get('rutina', null) && rutinaBase() < VERSION_PLAN() && Store.get('rutinaMantener', 0) < VERSION_PLAN();
+  // Cambiar a la rutina del plan sin tocar tus registros (se guardan por ejercicio y fecha)
+  function usarRutinaPlan(msg) {
+    const previa = Store.get('rutina', null), base = Store.get('rutinaBase', null);
+    Store.set('rutina', null); Store.set('rutinaBase', null); Store.set('rutinaVersion', VERSION_PLAN());
+    App.ir('entreno');
+    App.toast(msg, { texto: 'Deshacer', fn: () => { Store.set('rutina', previa); Store.set('rutinaBase', base); App.ir('entreno'); } });
+  }
   const registros = () => Store.get('entreno', {});
   function registro(f, id) { return (registros()[f] || {})[id] || { hecho: false, sets: [] }; }
   function setRegistro(f, id, val) {
@@ -136,7 +158,7 @@
         <input type="date" id="fecha" value="${fecha}" max="${hoy()}" class="grow" aria-label="Fecha del entrenamiento">
         <button class="btn ${editando ? '' : 'ghost'} small" id="editar">${editando ? 'Listo' : 'Editar rutina'}</button>
       </div>
-      ${!editando && Store.get('rutina', null) && Store.get('rutinaVersion', 1) < (window.DATA.rutinaVersion || 1) ? `<div class="card aviso">
+      ${!editando && hayRutinaNueva() ? `<div class="card aviso">
         <b>Hay una rutina nueva</b><p class="small" style="margin:4px 0 10px">Tienes una rutina editada por ti. ¿Quieres usar la nueva versión? Tus registros se conservan.</p>
         <div class="row"><button class="btn small grow" id="usar-nueva">Usar la nueva</button><button class="btn ghost small grow" id="mantener">Mantener la mía</button></div></div>` : ''}
       <div class="cats" style="margin-bottom:8px">${r.map((x, i) => `<button class="chip ${i === dia ? 'on' : ''}" data-d="${i}">${x.dia.slice(0, 3)}</button>`).join('')}</div>
@@ -161,8 +183,8 @@
 
     if (App.bindSegEntreno && !editando) App.bindSegEntreno(main);
     $('#fecha', main).onchange = e => { fecha = e.target.value || hoy(); dia = (parse(fecha).getDay() + 6) % 7; App.ir('entreno'); };
-    const un = $('#usar-nueva', main); if (un) un.onclick = () => { Store.set('rutina', null); Store.set('rutinaVersion', window.DATA.rutinaVersion); App.toast('Rutina nueva activada'); App.ir('entreno'); };
-    const mt = $('#mantener', main); if (mt) mt.onclick = () => { Store.set('rutinaVersion', window.DATA.rutinaVersion); App.ir('entreno'); };
+    const un = $('#usar-nueva', main); if (un) un.onclick = () => usarRutinaPlan('Rutina nueva activada');
+    const mt = $('#mantener', main); if (mt) mt.onclick = () => { Store.set('rutinaMantener', VERSION_PLAN()); App.ir('entreno'); };
     $('#editar', main).onclick = () => { editando = !editando; App.ir('entreno'); };
     main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dia = +b.dataset.d; App.ir('entreno'); });
     main.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fijarSemana(fecha, +b.dataset.sem); App.ir('entreno'); App.toast(`Ciclo ajustado: esta es la semana ${b.dataset.sem}`); });
@@ -189,11 +211,7 @@
         guardarRutina(rr); App.ir('entreno');
         setTimeout(() => { const ins = main.querySelectorAll('[data-campo$=":nombre"]'); const last = ins[ins.length - 1]; last && (last.focus(), last.select()); }, 50);
       };
-      $('#restaurar', main).onclick = () => {
-        const previa = Store.get('rutina', null);
-        Store.set('rutina', null); App.ir('entreno');
-        App.toast('Rutina del plan de tres meses activada', { texto: 'Deshacer', fn: () => { Store.set('rutina', previa); App.ir('entreno'); } });
-      };
+      $('#restaurar', main).onclick = () => { editando = false; usarRutinaPlan('Rutina del plan de tres meses activada'); };
       return;
     }
 
@@ -342,6 +360,9 @@
 
   // Para exportar a Excel
   App.rutinaActual = rutina;
+  App.guardarRutina = guardarRutina;
+  App.rutinaEstado = () => !Store.get('rutina', null) ? 'la del plan de tres meses'
+    : rutinaBase() < VERSION_PLAN() ? 'editada por ti, basada en la del Excel' : 'la del plan de tres meses, con tus cambios';
   App.semanaCiclo = f => semanaDe(f);
   App.entrenoFilas = () => {
     const r = rutina(), idx = {};

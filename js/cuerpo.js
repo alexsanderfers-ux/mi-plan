@@ -90,7 +90,7 @@
       sh.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => {
         const rr = App.rutinaActual(), i = +b.dataset.dia;
         rr[i].ejercicios.push({ id: 'e' + Date.now().toString(36), nombre: v.nombre, series: v.series, clave: v.clave, historial: [] });
-        Store.set('rutina', rr); Store.set('rutinaVersion', window.DATA.rutinaVersion || 1);
+        App.guardarRutina(rr);
         App.cerrarHoja(); App.toast(`${v.nombre} agregado al ${rr[i].dia.toLowerCase()}`);
       });
     });

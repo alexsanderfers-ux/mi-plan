@@ -22,7 +22,7 @@
   }
 
   /* ---------- Respaldo completo (JSON) ---------- */
-  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio', 'checkins', 'rutinaVersion', 'mewing', 'mewingLinks', 'bienestar', 'bienestarTengo', 'simetria', 'planInicio'];
+  const KEYS = ['peso', 'comida', 'alimentosPropios', 'ajustes', 'recientes', 'rutina', 'entreno', 'yoga', 'notas', 'tema', 'unidadPeso', 'unidadCarga', 'planDia', 'cicloInicio', 'checkins', 'rutinaVersion', 'mewing', 'mewingLinks', 'bienestar', 'bienestarTengo', 'simetria', 'planInicio', 'rutinaBase', 'rutinaMantener'];
   function respaldo() {
     const out = { app: 'mi-plan', version: 1, fecha: new Date().toISOString() };
     KEYS.forEach(k => { out[k] = get(k, null); });

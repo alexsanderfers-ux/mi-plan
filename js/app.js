@@ -176,7 +176,7 @@
         <p class="small muted" style="margin:0">Arriba de cada sección verás en qué semana y fase vas.</p>
       </div>
       <div class="card"><h2>Actualización</h2>
-        <p class="small muted" style="margin:0 0 10px">Versión instalada: <b>v${window.APP_VERSION || ''}</b></p>
+        <p class="small muted" style="margin:0 0 10px">Versión instalada: <b>v${window.APP_VERSION || ''}</b>${App.rutinaEstado ? '<br>Rutina de entreno: <b>' + App.rutinaEstado() + '</b>' : ''}</p>
         <button class="btn ghost block" id="b-update">Buscar actualización</button></div>
       <p class="small muted" style="text-align:center">Evolución · v${window.APP_VERSION || ''}</p>`;
 
