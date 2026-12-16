@@ -1,42 +1,44 @@
-/* ===== Tema terroso (v0.9.1) =====
-   Crema, arena, terracota, ocre y oliva. Fondo casi blanco con un toque de lino,
-   texto tierra oscura y esquinas suaves. Contraste AA en textos y botones. */
+/* ===== Tema hojas de otoño (v0.9.2) =====
+   Paleta de Fernando: café oscuro #33150F, dorado #EEB031, azul petróleo #104756,
+   óxido #9E550D y verde grisáceo #64766C. Fondo crema, botones en azul petróleo,
+   detalles dorados. En modo oscuro el café es el fondo y el dorado el acento.
+   Contraste AA en textos y botones. */
 :root {
-  --bg: #fbf7f1;
+  --bg: #faf5ec;
   --surface: #ffffff;
-  --surface-2: #f2eadf;
-  --text: #3a2d22;
-  --muted: #6e5d4c;
-  --line: #e7dccd;
-  --accent: #9a4d2c;
-  --accent-2: #c2874f;
+  --surface-2: #f2ebdf;
+  --text: #33150f;
+  --muted: #6b5850;
+  --line: #e6dccb;
+  --accent: #104756;
+  --accent-2: #eeb031;
   --accent-ink: #ffffff;
-  --accent-soft: #f3e3d4;
-  --ok: #5b6a36;
-  --ok-soft: #e9ebda;
-  --bad: #9b3a2b;
-  --bad-soft: #f4dcd4;
-  --warn: #84560f;
+  --accent-soft: #fbefd0;
+  --ok: #5b6d63;
+  --ok-soft: #f0f3f0;
+  --bad: #9e550d;
+  --bad-soft: #fbeee2;
+  --warn: #7a5a0c;
   --radius: 20px;
-  --shadow: 0 2px 6px rgba(92, 64, 40, .07), 0 8px 24px rgba(92, 64, 40, .07);
+  --shadow: 0 2px 6px rgba(51, 21, 15, .07), 0 8px 24px rgba(51, 21, 15, .07);
   --nav-h: 66px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1e1913; --surface: #28211b; --surface-2: #322a22; --text: #efe5d8; --muted: #b5a38f;
-    --line: #453a2e; --accent: #d68d61; --accent-2: #d9ad74; --accent-ink: #231b15; --accent-soft: #46301f;
-    --ok: #aab77d; --ok-soft: #2f3322; --bad: #e28c78; --bad-soft: #48271f; --warn: #e0b064;
-    --shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    --bg: #22120d; --surface: #33150f; --surface-2: #3e2219; --text: #f6ebdd; --muted: #c4ae9c;
+    --line: #52332a; --accent: #eeb031; --accent-2: #f3c65e; --accent-ink: #33150f; --accent-soft: #104756;
+    --ok: #9db0a4; --ok-soft: #2c302a; --bad: #e39a5c; --bad-soft: #4a2614; --warn: #f0c36a;
+    --shadow: 0 2px 10px rgba(0, 0, 0, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1e1913; --surface: #28211b; --surface-2: #322a22; --text: #efe5d8; --muted: #b5a38f;
-  --line: #453a2e; --accent: #d68d61; --accent-2: #d9ad74; --accent-ink: #231b15; --accent-soft: #46301f;
-  --ok: #aab77d; --ok-soft: #2f3322; --bad: #e28c78; --bad-soft: #48271f; --warn: #e0b064;
-  --shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  --bg: #22120d; --surface: #33150f; --surface-2: #3e2219; --text: #f6ebdd; --muted: #c4ae9c;
+  --line: #52332a; --accent: #eeb031; --accent-2: #f3c65e; --accent-ink: #33150f; --accent-soft: #104756;
+  --ok: #9db0a4; --ok-soft: #2c302a; --bad: #e39a5c; --bad-soft: #4a2614; --warn: #f0c36a;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .3);
   color-scheme: dark;
 }
 
@@ -229,7 +231,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 
 /* ===== Notas ===== */
 .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-.sos { background: var(--bad); color: #fff; min-height: 60px; font-size: 18px; }
+.sos { background: var(--bad); color: var(--accent-ink); min-height: 60px; font-size: 18px; }
 .timer-big { font-size: 56px; font-weight: 800; text-align: center; letter-spacing: -.02em; margin: 4px 0 12px; }
 .pasos { list-style: none; padding: 0; margin: 16px 0; }
 .pasos li { display: flex; gap: 12px; align-items: center; padding: 8px 0; }

@@ -49,7 +49,7 @@
     document.documentElement.setAttribute('data-theme', efectivo);
     const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = dark ? '#1e1913' : '#fbf7f1';
+    if (meta) meta.content = dark ? '#22120d' : '#faf5ec';
   }
 
   /* ---------- UI: toast y hoja inferior ---------- */
