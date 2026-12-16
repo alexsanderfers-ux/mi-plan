@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mediterráneo en casa</title>
+<meta name="claude:search" content="App sencilla sobre dieta mediterránea: qué comer cada día y tres recetas paso a paso. Tiene dos modos con el mismo contenido: Clásico, con letra grande para adultos de 55 años o más, y Peques, con textos y colores más juguetones para niños de 5 a 7 años. Estilo moderno, como una app de bienestar o de recetas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f110c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mediterráneo">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf5ec;--card:#fff;--ink:#33150f;--muted:#6e5a4f;--line:#eadfcc;--olive:#56685e;--terra:#9e550d;--sun:#eeb031;--sea:#104756;--olive-on:#fff;--terra-on:#fff;--sun-on:#33150f;--sea-on:#fff;--r:18px;--fs:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f110c;--card:#33150f;--ink:#f6ecdc;--muted:#c9b8a6;--line:#4a2a20;--olive:#a3b5a9;--terra:#e39a5a;--sun:#eeb031;--sea:#7fb8c4;--olive-on:#1f110c;--terra-on:#1f110c;--sun-on:#1f110c;--sea-on:#1f110c}}
+:root[data-theme="dark"]{--bg:#1f110c;--card:#33150f;--ink:#f6ecdc;--muted:#c9b8a6;--line:#4a2a20;--olive:#a3b5a9;--terra:#e39a5a;--sun:#eeb031;--sea:#7fb8c4;--olive-on:#1f110c;--terra-on:#1f110c;--sun-on:#1f110c;--sea-on:#1f110c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-mode="kid"]{--r:28px;--fs:21px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 16px 110px;max-width:640px;margin-inline:auto}
+[data-mode="kid"] body,[data-mode="kid"] button{font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+h1{font-size:1.55em;margin:6px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seg{display:flex;gap:6px;background:var(--line);padding:5px;border-radius:999px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:transparent;padding:11px 8px;border-radius:999px;font-weight:600;color:var(--muted);transition:all .2s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.prog{font-weight:600;color:var(--olive);margin:0 0 10px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--olive);border-radius:99px;transition:width .35s ease}
+.grid{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s,border-color .2s}
+.card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.card:focus-visible,.nav button:focus-visible,.seg button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.em{flex:none;width:60px;height:60px;border-radius:calc(var(--r) - 4px);display:grid;place-items:center;font-size:32px;background:color-mix(in srgb,var(--c) 20%,var(--card))}
+[data-mode="kid"] .em{width:70px;height:70px;font-size:38px}
+.card b{display:block;margin-bottom:2px}
+.card span.d{color:var(--muted);font-size:.9em}
+.tick{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--on,#fff);transition:all .2s}
+.on{border-color:var(--c)}
+.on .tick{background:var(--c);border-color:var(--c);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.back{border:0;background:transparent;color:var(--sea);font-weight:600;padding:8px 0;margin-bottom:6px}
+.ing{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0 16px}
+.ing h3{margin:0 0 4px;font-size:1em}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,var(--card));display:grid;place-items:center;font-weight:700;font-size:.9em}
+.done .num{background:var(--c);color:var(--on,#fff)}
+.done b{text-decoration:line-through;opacity:.6}
+.fin{text-align:center;font-size:1.2em;font-weight:700;color:var(--olive);padding:14px;animation:pop .5s}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.nav button{flex:1;max-width:240px;border:0;border-radius:999px;padding:14px 8px;font-size:.8em;font-weight:700;background:var(--line);color:var(--muted);transition:transform .12s,background .2s}
+.nav button:active{transform:scale(.96)}
+.nav button[aria-current="page"]{background:var(--olive);color:var(--olive-on);box-shadow:0 3px 0 color-mix(in srgb,var(--olive) 60%,#000)}
+.inp{width:100%;font:inherit;padding:16px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0 18px}
+.lbl{font-weight:700;display:block}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--c);border-radius:var(--r);padding:20px;margin-bottom:14px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--c) 22%,var(--card));box-shadow:0 4px 0 var(--c);transition:transform .12s,box-shadow .12s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+.loc{display:block;margin-top:4px;font-size:.82em;color:var(--sea)}
+.tile{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:2px solid var(--line);background:color-mix(in srgb,var(--c) 22%,var(--card));cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .2s}
+.tile.on{border-color:var(--c)}
+.tile:hover{transform:translateY(-3px)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big-e{position:absolute;inset:0;display:grid;place-items:center;font-size:72px}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff}
+.ov{position:absolute;inset:0;padding:14px;overflow:auto;background:color-mix(in srgb,var(--card) 95%,transparent);font-size:.8em;line-height:1.35;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;pointer-events:none}
+.tile:hover .ov,.tile.open .ov,.tile:focus-visible .ov{opacity:1;transform:none;pointer-events:auto}
+.tile:hover .ov>*,.tile.open .ov>*,.tile:focus-visible .ov>*{animation:rise .4s both}
+.ov>:nth-child(2){animation-delay:.08s!important}.ov>:nth-child(3){animation-delay:.16s!important}.ov>:nth-child(4){animation-delay:.24s!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.opt{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:2px solid var(--c);background:transparent;font-weight:700;color:var(--ink)}
+.note{color:var(--muted);font-size:.85em;text-align:center;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const FOODS=[
+{e:'🥬',t:'Verduras y frutas',c:'--olive',a:'La base de cada comida. Cuanto más color, mejor, y de temporada.',k:'¡Come colores! Rojo, verde, naranja… un arcoíris en tu plato.'},
+{e:'🫒',t:'Aceite de oliva',c:'--sun',a:'La grasa de cada día, para cocinar y aliñar.',k:'El jugo dorado de las aceitunas. ¡Un chorrito y listo!'},
+{e:'🫘',t:'Legumbres e integrales',c:'--terra',a:'Lentejas, garbanzos, pan y pasta integral varias veces por semana.',k:'Semillitas que dan energía para correr y jugar.'},
+{e:'🐟',t:'Pescado',c:'--sea',a:'Dos o más veces por semana, mejor si es pescado azul.',k:'Los peces nadan rápido y nos ayudan a crecer fuertes.'},
+{e:'🥜',t:'Frutos secos y yogur',c:'--olive',a:'Un puñado de frutos secos al día y lácteos con moderación.',k:'Un puñadito de nueces y un yogur. ¡Crunch!'},
+{e:'🍰',t:'Dulces y carnes rojas',c:'--terra',a:'Solo de vez en cuando y en poca cantidad.',k:'Son de premio: de vez en cuando, no todos los días.'}
+];
+const RECS=[
+{e:'🍅',t:'Caprese en vasitos',m:'10 min',c:'--terra',ing:'Tomates cherry, bolitas de mozzarella, albahaca fresca, aceite de oliva, una pizca de sal.',s:[
+['Pon los tomates cherry enteros en un vaso o un bol.','Pon los tomatitos en un vasito. ¡Enteros, así de fácil!'],
+['Añade las bolitas de mozzarella.','Agrega las bolitas blancas de queso.'],
+['Rompe unas hojas de albahaca con los dedos y espárcelas.','Rompe hojitas de albahaca con los dedos. ¡Huelen rico!'],
+['Termina con un chorrito de aceite de oliva y una pizca de sal.','Echa un chorrito de aceite de oliva y una pizca de sal.']]},
+{e:'🫘',t:'Hummus con verduras',m:'15 min',c:'--sun',ing:'Garbanzos cocidos de bote, zumo de 1 limón, aceite de oliva, sal, palitos de zanahoria y pepino ya cortados (o pan de pita).',s:[
+['Escurre los garbanzos en un colador y ponlos en un bol.','Escurre los garbanzos en un colador y ponlos en un bol.'],
+['Aplástalos con un tenedor o un prensapuré hasta hacer una pasta.','Aplasta los garbanzos con un tenedor. ¡Como si fuera plastilina!'],
+['Añade el zumo de limón, el aceite y la sal, y mezcla bien.','Echa el limón, un chorrito de aceite y sal. ¡Mezcla!'],
+['Sirve con palitos de verdura o pan de pita.','Moja palitos de zanahoria o pan. ¡A mojar!']]},
+{e:'🥣',t:'Yogur con frutas y nueces',m:'5 min',c:'--olive',ing:'Yogur natural, frutos rojos (frambuesas, arándanos o fresas pequeñas), nueces troceadas, miel.',s:[
+['Pon yogur natural en un vaso o un bol.','Pon el yogur en un vasito.'],
+['Añade los frutos rojos por encima.','Pon frutitas rojas encima. ¡Cuantas más, mejor!'],
+['Espolvorea las nueces troceadas.','Rompe las nueces en trocitos y espolvoréalas.'],
+['Termina con un hilo de miel.','Un hilito de miel para el final.']]}
+];
+const LOC=['Si no hay: las verduras y frutas de temporada de tu zona.','Si no hay: aceite de girasol alto oleico o de aguacate.','Si no hay: frijoles, porotos, habas, maíz o avena.','Si no hay: pescado local, o sardinas y atún en lata.','Si no hay: maní, almendras o semillas de girasol.','Mejor en porciones pequeñas y caseras.'];
+const TIP={adult:'En cada comida, incluye una fuente de proteína (pescado, legumbres o yogur), verduras y fibra. Cuida el calcio y la vitamina D, y toma agua durante el día aunque no tengas sed.',kid:'Prueba muchos colores y un alimento nuevo cada semana. Porciones pequeñas, agua como bebida principal y frutos secos siempre troceados.'};
+const PER={adult:['Aportan fibra, potasio y vitaminas. Procura varias porciones al día.','Mejor aceite de oliva virgen extra, en crudo o a fuego medio.','Dan proteína vegetal y fibra, y sacian.','Aporta proteína y omega-3; ayuda a mantener el músculo.','Un puñado pequeño al día; el yogur suma calcio y proteína.','Pocas veces, con poca sal y poco azúcar añadido.'],kid:['Ayudan a crecer y a tener energía. ¡Que haya varios colores!','Un chorrito en la comida es suficiente.','Dan energía para jugar y estudiar.','Ayuda a crecer; revisa que no tenga espinas.','Frutos secos siempre troceados; el yogur da calcio para los huesos.','Solo en ocasiones y en porciones pequeñas.']};
+const GEN='La dieta mediterránea se basa en verduras, frutas, legumbres, cereales integrales, pescado y aceite de oliva, y se puede adaptar a lo que se produce cerca de ti.';
+const TIP2={kid:'En niños y adolescentes la evidencia es más limitada que en adultos, pero ayuda a crear buenos hábitos: variedad de colores, agua como bebida principal y un alimento nuevo cada semana.',adult:'En adultos está la evidencia más sólida: se asocia con menos riesgo cardiovascular y de diabetes. Prioriza verduras, legumbres, pescado y aceite de oliva.',senior:'En mayores se asocia con un envejecimiento más saludable, aunque no demuestra causa y efecto. Cuida la proteína, el calcio, la vitamina D y la hidratación.'};
+const RN={med:'Mediterráneo y Europa',latam:'América Latina',nam:'Norteamérica',afr:'África',asia:'Asia',oce:'Oceanía'};
+const REG={
+med:['verduras y frutas de temporada de tu zona.','aceite de oliva; en el norte, también colza.','lentejas, garbanzos, habas, pan y pasta integral.','sardinas, caballa, boquerones y pescado local.','almendras, avellanas, nueces y yogur.','pocas veces y en porciones pequeñas.'],
+latam:['aguacate, papaya, tomate, calabaza, hojas verdes y frutas locales.','aguacate y aceites vegetales como oliva o canola.','frijoles, lentejas, maíz, quinua y plátano verde.','pescado local, sardinas o atún en lata.','maní y semillas de girasol o de calabaza.','pocas veces y en porciones pequeñas.'],
+nam:['verduras y frutas de temporada, frescas o congeladas.','aceite de oliva o de canola.','frijoles, lentejas, avena y granos integrales.','salmón, trucha, sardinas o atún en lata.','almendras, nueces, maní y yogur natural.','pocas veces y en porciones pequeñas.'],
+afr:['hojas verdes, tomate, calabaza, mango y frutas locales.','aceite de oliva donde haya; si no, de maní o de girasol.','frijoles, lentejas, garbanzos, mijo, sorgo y cereales integrales.','pescado fresco o seco local y sardinas.','maní, ajonjolí y otras semillas.','pocas veces y en porciones pequeñas.'],
+asia:['verduras de hoja, rábano, berenjena y frutas locales.','aceite de oliva, canola o ajonjolí.','lentejas, soja, tofu, garbanzos, arroz integral o mijo.','pescado y mariscos locales.','almendras, maní, ajonjolí y yogur.','pocas veces y en porciones pequeñas.'],
+oce:['verduras y frutas de temporada de tu zona.','aceite de oliva o de canola.','legumbres, avena y granos integrales.','pescado local de pesca sostenible, sardinas o atún en lata.','macadamia, almendras y yogur natural.','pocas veces y en porciones pequeñas.']};
+let mode='adult',age=null,region='med',tab='home',open=null,name='',ready=false;
+const PH=['verduras','aceite','legumbres','pescado','frutos-secos','dulces'];
+function tap(el){document.querySelectorAll('.tile.open').forEach(t=>t!==el&&t.classList.remove('open'));el.classList.toggle('open');buzz()}
+function eatView2(){const n=eaten.size,N=FOODS.length;let h=`<p class="prog">Hoy has comido ${n} de ${N} grupos</p><div class="bar"><i style="width:${n/N*100}%"></i></div><p class="sub">Pasa el cursor o toca una foto para ver más.</p><div class="grid">`;FOODS.forEach((f,i)=>{h+=`<div class="tile ${eaten.has(i)?'on':''}" style="--c:var(${f.c});--on:var(${f.c}-on)" role="button" tabindex="0" onclick="tap(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tap(this)}"><span class="big-e">${f.e}</span><img src="fotos/${PH[i]}.jpg" alt="${f.t}" loading="lazy" onerror="this.remove()"><span class="cap">${f.t}${eaten.has(i)?' ✓':''}</span><div class="ov"><div>${f.a}</div><div style="color:var(--olive);font-weight:700;margin-top:6px">${age?'Para ti: '+PER[age==='kid'?'kid':'adult'][i]:''}</div><div style="color:var(--sea);margin-top:6px">En tu región: ${REG[region][i]}</div><button class="opt" onclick="event.stopPropagation();eat(${i})">${eaten.has(i)?'Quitar de hoy':'Lo comí hoy'}</button></div></div>`});return h+'</div>'}
+function setProfile(){const n=parseInt(document.getElementById('ay').value,10);if(!(n>=3&&n<=110)){document.getElementById('ay').focus();return}age=n<18?'kid':n<65?'adult':'senior';region=document.getElementById('rg').value;buzz();render()}
+function profileCard(){if(age)return `<div class="ing" style="margin-top:0"><h3>Para ti, ${name}</h3>${TIP2[age]}<button class="back" onclick="age=null;render()">Cambiar mis datos</button></div>`;return `<div class="ing" style="margin-top:0"><h3>${GEN}</h3><label class="lbl" for="ay">¿Cuántos años tienes?</label><input id="ay" class="inp" type="number" inputmode="numeric" min="3" max="110"><label class="lbl" for="rg">¿En qué región vives?</label><select id="rg" class="inp">${Object.keys(RN).map(k=>`<option value="${k}"${k===region?' selected':''}>${RN[k]}</option>`).join('')}</select><button class="big" style="--c:var(--sea);margin-bottom:0" onclick="setProfile()">Personalizar mi ayuda</button></div>`}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eaten=new Set(),steps={};
+const kid=()=>false;
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+function setMode(m){mode=m;buzz();render()}
+function setTab(t){tab=t;open=null;buzz();render();window.scrollTo(0,0)}
+function eat(i){eaten.has(i)?eaten.delete(i):eaten.add(i);buzz();render()}
+function openR(i){open=i;steps[i]=steps[i]||[];buzz();render();window.scrollTo(0,0)}
+function step(r,j){const a=steps[r];a[j]=!a[j];buzz();render()}
+function eatView(){
+ const n=eaten.size,N=FOODS.length;
+ let h=`<p class="prog">${kid()?`¡Hoy has probado ${n} de ${N}!`:`Hoy has comido ${n} de ${N} grupos`}</p><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="grid">`;
+ FOODS.forEach((f,i)=>{h+=`<button class="card ${eaten.has(i)?'on':''}" style="--c:var(${f.c});--on:var(${f.c}-on)" aria-pressed="${eaten.has(i)}" onclick="eat(${i})"><span class="em">${f.e}</span><span style="flex:1"><b>${f.t}</b><span class="d">${kid()?f.k:f.a}</span><span class="loc" style="color:var(--olive)">${age?'Para ti: '+PER[age==='kid'?'kid':'adult'][i]:''}</span><span class="loc">En tu región: ${REG[region][i]}</span></span><span class="tick">${eaten.has(i)?'✓':''}</span></button>`});
+ return h+'</div>';
+}
+function cookView(){
+ if(open===null){
+  let h=`<p class="sub">${kid()?'¿Qué cocinamos hoy?':'Tres recetas sin fuego ni cuchillo, fáciles para todos.'}</p><div class="grid">`;
+  RECS.forEach((r,i)=>{h+=`<button class="card" style="--c:var(${r.c})" onclick="openR(${i})"><span class="em">${r.e}</span><span style="flex:1"><b>${r.t}</b><span class="d">${r.m} · ✋ sin fuego ni cuchillo</span></span><span aria-hidden="true">›</span></button>`});
+  return h+'</div>';
+ }
+ const r=RECS[open],d=steps[open],k=d.filter(Boolean).length,all=k===r.s.length;
+ let h=`<button class="back" onclick="open=null;render()">‹ Recetas</button><h2 style="margin:0">${r.e} ${r.t}</h2><div class="ing"><h3>${kid()?'Necesitamos':'Ingredientes'}</h3>${r.ing}</div><div class="bar"><i style="width:${k/r.s.length*100}%"></i></div><div class="grid">`;
+ r.s.forEach((s,j)=>{h+=`<button class="card ${d[j]?'done':''}" style="--c:var(${r.c});--on:var(${r.c}-on)" aria-pressed="${!!d[j]}" onclick="step(${open},${j})"><span class="num">${d[j]?'✓':j+1}</span><b style="margin:0">${kid()?s[1]:s[0]}</b></button>`});
+ h+='</div>';
+ if(all)h+=`<div class="fin">${kid()?'¡Lo lograste! 🎉 ¡A comer!':'¡Buen provecho! 🍽️'}</div>`;
+ return h;
+}
+function start(){const n=document.getElementById('nm').value.trim();if(!n){document.getElementById('nm').focus();return}nameRaw=n;name=esc(n);ready=true;tab='home';buzz();render()}
+function welcome(){return `<h1>🫒 Bienvenido</h1><p class="sub">Tu ayuda de alimentación, paso a paso.</p><label class="lbl" for="nm">¿Cómo te llamas?</label><input id="nm" class="inp" autocomplete="given-name" maxlength="20"><button class="big" style="--c:var(--olive)" onclick="start()">Empezar</button>`}
+function homeView(){return `<h2 style="margin:4px 0 18px">${kid()?`¡Hola, ${name}! ¿Qué hacemos hoy?`:`Hola, ${name}. ¿Qué quieres hacer hoy?`}</h2>${profileCard()}<button class="big" style="--c:var(--olive)" onclick="setTab('eat')"><span style="font-size:1.6em">🍅</span>${kid()?'Probar comidas':'Ver qué comer'}</button><button class="big" style="--c:var(--terra)" onclick="setTab('cook')"><span style="font-size:1.6em">🍳</span>${kid()?'Cocinar':'Preparar una receta'}</button>`}
+// Guarda tu nombre, tu perfil y lo que comiste hoy en este teléfono
+const K='mediterraneo.';let nameRaw='';
+const hoy=()=>new Date().toLocaleDateString('sv');
+let dia=hoy();
+function load(){try{const p=JSON.parse(localStorage.getItem(K+'perfil')||'null');if(p&&p.name){nameRaw=p.name;name=esc(p.name);ready=!!p.ready;age=p.age||null;if(p.region&&REG[p.region])region=p.region}
+const h=JSON.parse(localStorage.getItem(K+'hoy')||'null');if(h&&h.d===dia&&Array.isArray(h.e))h.e.forEach(i=>{if(i>=0&&i<FOODS.length)eaten.add(i)})}catch(e){}}
+function save(){try{localStorage.setItem(K+'perfil',JSON.stringify({name:nameRaw,ready,age,region}));localStorage.setItem(K+'hoy',JSON.stringify({d:dia,e:[...eaten]}))}catch(e){}}
+function render(){
+ if(hoy()!==dia){dia=hoy();eaten.clear()}
+ save();
+ document.documentElement.dataset.mode=mode;
+ if(!ready){document.getElementById('app').innerHTML=welcome();return}
+ document.getElementById('app').innerHTML=`
+ <h1>${kid()?'Comida del Mediterráneo 🌊':'Dieta mediterránea'}</h1>
+ <p class="sub">${kid()?'¡Vamos a probar y a cocinar!':'Comer bien, con sabor y sin complicaciones.'}</p>
+ 
+ ${tab==='home'?homeView():tab==='eat'?eatView2():cookView()}
+ <p class="note">Basado en revisiones científicas recientes; es información general y no sustituye el consejo de un profesional de la salud.</p>
+ <nav class="nav"><button aria-current="${tab==='home'?'page':'false'}" onclick="setTab('home')">${kid()?'🏠 Inicio':'Inicio'}</button><button aria-current="${tab==='eat'?'page':'false'}" onclick="setTab('eat')">${kid()?'🍅 Comer':'Qué comer'}</button><button aria-current="${tab==='cook'?'page':'false'}" onclick="setTab('cook')">${kid()?'🍳 Cocinar':'Recetas'}</button></nav>`;
+}
+load();
+render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoy()!==dia&&ready)render()});
+// Funciona sin internet: guarda la app en el teléfono
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const habia=!!navigator.serviceWorker.controller;let rec=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(habia&&!rec){rec=true;location.reload()}});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
