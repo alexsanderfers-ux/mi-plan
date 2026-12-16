@@ -1,6 +1,6 @@
 /* Service worker: guarda la app en el teléfono para que funcione sin internet.
    Cada vez que publiques cambios, sube el número de VERSION. */
-const VERSION = 'evolucion-v0.9.0';
+const VERSION = 'evolucion-v0.9.1';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js', 'js/mewing.js', 'js/cuerpo.js', 'js/revision.js',
