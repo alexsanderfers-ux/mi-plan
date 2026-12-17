@@ -23,7 +23,7 @@
   <main id="main"></main>
   <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
 
-  <script>window.APP_VERSION = '0.9.3';</script>
+  <script>window.APP_VERSION = '0.9.4';</script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
@@ -37,20 +37,28 @@
   <script src="js/revision.js"></script>
   <script>
     App.iniciar();
-    // Service worker: modo sin internet + aviso de nueva versión
+    // Service worker: modo sin internet + actualización automática
+    try { if (sessionStorage.getItem('evo-actualizada')) { sessionStorage.removeItem('evo-actualizada'); App.toast(`Evolución se actualizó a la v${window.APP_VERSION}`); } } catch (e) {}
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const habiaVersion = !!navigator.serviceWorker.controller;
+      const habiaVersion = !!navigator.serviceWorker.controller, abierta = Date.now();
       let recargado = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion && !recargado) { recargado = true; location.reload(); } });
-      const avisar = sw => App.toast('Hay una versión nueva', { texto: 'Actualizar', fn: () => sw.postMessage('activar') }, 60000);
+      const recargar = () => { if (recargado) return; recargado = true; try { sessionStorage.setItem('evo-actualizada', '1'); } catch (e) {} location.reload(); };
+      // La versión nueva ya se activó: recarga enseguida si acabas de abrir la app o no la estás viendo;
+      // si estás usándola, espera a que salgas para no interrumpirte
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!habiaVersion) return;
+        if (document.visibilityState === 'hidden' || Date.now() - abierta < 15000) recargar();
+        else document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') recargar(); });
+      });
+      const activar = sw => sw.postMessage('activar');
       navigator.serviceWorker.register('sw.js').then(reg => {
         App.swReg = reg;
-        // Versión descargada mientras la app estaba cerrada: avisar al abrir
-        if (reg.waiting && navigator.serviceWorker.controller) avisar(reg.waiting);
+        // Versión descargada mientras la app estaba cerrada: activarla al abrir
+        if (reg.waiting && navigator.serviceWorker.controller) activar(reg.waiting);
         reg.addEventListener('updatefound', () => {
           const nuevo = reg.installing;
           nuevo && nuevo.addEventListener('statechange', () => {
-            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) avisar(nuevo);
+            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) activar(nuevo);
           });
         });
         // Buscar actualizaciones al abrir y cada vez que vuelves a la app

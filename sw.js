@@ -2,7 +2,7 @@
    Cada vez que publiques cambios, sube el número de VERSION.
    Solo toca sus propias cachés (las que empiezan con "evolucion-"), para no borrar la de Mediterráneo. */
 const PREFIJO = 'evolucion-';
-const VERSION = PREFIJO + 'v0.9.3';
+const VERSION = PREFIJO + 'v0.9.4';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js', 'js/mewing.js', 'js/cuerpo.js', 'js/revision.js',
@@ -11,7 +11,8 @@ const ARCHIVOS = [
 
 self.addEventListener('install', e => {
   // cache: 'reload' evita que el navegador entregue archivos viejos guardados en su propia caché
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))));
+  // Al terminar de descargar, la versión nueva se activa sola (sin tocar "Actualizar"). Tus datos no se tocan.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('message', e => { if (e.data === 'activar') self.skipWaiting(); });
 self.addEventListener('activate', e => {
