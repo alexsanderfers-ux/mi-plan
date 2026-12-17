@@ -161,22 +161,42 @@
   }
   const rango = rep => { const m = String(rep || '').match(/(\d+)\s*[-–]\s*(\d+)/); return m ? [+m[1], +m[2]] : null; };
   const paso = () => App.unidadCarga() === 'lb' ? 5 : 2.5;
-  // Progresión de 8 a 12: si llegaste arriba en todas las series, sube el peso y vuelve abajo
+  // Sesiones hechas antes de hoy: con reps anotadas o marcadas con el visto aunque no se escribiera nada
+  function sesionesHechas(ids, antesDe) {
+    const all = registros(), out = [];
+    Object.keys(all).filter(f => f < antesDe).sort().forEach(f => ids.forEach(id => {
+      const r = all[f][id];
+      if (r && (r.hecho || (r.sets || []).some(s => repsDe(s)))) out.push({ fecha: f, id, sets: r.sets || [] });
+    }));
+    return out;
+  }
+  // Progresión de 8 a 12: cada sesión completada sube la meta 1 rep; al llegar arriba, sube el peso y vuelve abajo.
+  // Si anotaste reps, cuenta lo que hiciste; si solo marcaste el visto, cuenta como meta cumplida.
   function sugerencia(e, rep) {
     const rg = rango(rep);
     if (!rg) return null;
-    const [lo, hi] = rg, prev = sesiones(idsDe(e), fecha).pop();
-    if (!prev) return { kg: '', reps: lo, txt: `Primera vez: busca un peso con el que llegues a ${lo} reps a 1 o 2 del fallo.` };
-    const sets = prev.sets.filter(s => repsDe(s));
-    if (!sets.length) return null;
-    const top = Math.max(0, ...sets.map(s => num(s.kg))), arriba = sets.filter(s => num(s.kg) === top);
-    const minR = Math.min(...arriba.map(repsDe)), todas = arriba.every(s => repsDe(s) >= hi);
-    if (!top) return todas
-      ? { kg: '', reps: hi, txt: `Llegaste a ${hi} con tu peso: agrega lastre o baja más lento.` }
-      : { kg: '', reps: Math.min(hi, minR + 1), txt: `Busca ${Math.min(hi, minR + 1)} reps por serie.` };
-    if (todas) { const kg = +(top + paso()).toFixed(1); return { kg, reps: lo, sube: true, txt: `Llegaste a ${hi} en todas: sube a ${fmtKg(kg)} y vuelve a ${lo}.` }; }
-    const r = Math.min(hi, minR + 1);
-    return { kg: top, reps: r, txt: `Mismo peso: busca ${r} reps en cada serie.` };
+    const [lo, hi] = rg, hechas = sesionesHechas(idsDe(e), fecha);
+    if (!hechas.length) return { kg: '', reps: lo, txt: `Primera vez: busca un peso con el que llegues a ${lo} reps a 1 o 2 del fallo.` };
+    let meta = lo, kgMeta = 0, sube = false, conVisto = false;
+    hechas.forEach(ses => {
+      const sets = ses.sets.filter(s => repsDe(s));
+      const top = Math.max(0, ...ses.sets.map(s => num(s.kg))) || kgMeta;
+      conVisto = !sets.length;
+      // Reps logradas esa sesión: las anotadas (la peor serie con el peso más alto) o la meta si solo marcaste el visto
+      let logro = meta;
+      if (sets.length) {
+        const tk = Math.max(0, ...sets.map(s => num(s.kg))), arriba = sets.filter(s => num(s.kg) === tk);
+        logro = Math.min(...arriba.map(repsDe));
+      }
+      if (logro >= hi && top) { kgMeta = +(top + paso()).toFixed(1); meta = lo; sube = true; }
+      else if (logro >= hi) { kgMeta = 0; meta = hi; sube = false; }
+      else { kgMeta = top; meta = Math.min(hi, Math.max(lo, logro + 1)); sube = false; }
+    });
+    const kg = kgMeta || '';
+    if (sube) return { kg, reps: lo, sube: true, txt: `Llegaste a ${hi} en todas: sube a ${fmtKg(kg)} y vuelve a ${lo}.` };
+    if (meta >= hi && !kg) return { kg: '', reps: hi, txt: `Llegaste a ${hi}: sube el peso y vuelve a ${lo}, o agrega lastre.` };
+    const extra = conVisto ? ' La sesión pasada la marcaste hecha, así que subí 1.' : '';
+    return { kg, reps: meta, txt: `${kg ? 'Mismo peso: b' : 'B'}usca ${meta} reps en cada serie.${extra}` };
   }
   const fmtKg = v => `${App.fmt(v, v % 1 ? 1 : 0)} ${App.unidadCarga()}`;
   // Diferencia izquierdo − derecho en reps (negativo = el izquierdo hizo menos)
@@ -220,7 +240,7 @@
                : '<p class="small" style="margin:10px 0 0">Día de descanso. Caminar o estirar suma, pero no hace falta registrar nada.</p>'}`}
       </div>
 
-      ${!editando && d.ejercicios.some(e => parseSeries(e.series, sem).n) ? '<div class="small muted" style="margin:0 4px 10px">Al llenar las reps de todas las series, el ejercicio se marca solo. Si no escribes peso, se usa el de la serie de arriba.</div>' : ''}
+      ${!editando && d.ejercicios.some(e => parseSeries(e.series, sem).n) ? '<div class="small muted" style="margin:0 4px 10px">Cada sesión empieza con las reps vacías: el número gris es tu meta y sube 1 cada vez que completas el ejercicio, hasta 12. El peso se queda puesto de la vez pasada. Al llenar las reps de todas las series, el ejercicio se marca solo.</div>' : ''}
       ${!editando && d.ejercicios.some(esUni) ? '<div class="kind-note" style="margin-bottom:12px"><b>Simetría:</b> en los ejercicios a un lado, empieza por el izquierdo e iguala las repeticiones con el derecho. Anota las reps de cada lado.</div>' : ''}
       ${d.ejercicios.map((e, i) => editando ? tarjetaEditar(e, i, d.ejercicios.length) : tarjeta(e, sem)).join('')}
       ${editando ? `<button class="btn block" id="nuevo">＋ Agregar ejercicio</button>
@@ -263,7 +283,14 @@
 
     main.querySelectorAll('[data-hecho]').forEach(b => b.onclick = () => {
       const id = b.dataset.hecho, reg = registro(fecha, id);
-      reg.hecho = !reg.hecho; setRegistro(fecha, id, reg); App.ir('entreno');
+      reg.hecho = !reg.hecho;
+      // Al marcar hecho, guarda el peso que se ve en cada serie (las reps solo si las escribiste)
+      if (reg.hecho) main.querySelectorAll(`[data-set^="${id}:"][data-set$=":kg"]`).forEach(x => {
+        const k = +x.dataset.set.split(':')[1];
+        while (reg.sets.length <= k) reg.sets.push({ kg: '', reps: '' });
+        if (!reg.sets[k].kg && x.value.trim()) reg.sets[k].kg = x.value.trim();
+      });
+      setRegistro(fecha, id, reg); App.ir('entreno');
     });
     main.querySelectorAll('[data-set]').forEach(inp => inp.onchange = () => {
       const [id, k, campo] = inp.dataset.set.split(':');
@@ -274,7 +301,7 @@
       // Reps sin peso: toma el de la serie de arriba o, en la primera, el que muestra la casilla
       if (campo !== 'kg' && inp.value.trim() && !reg.sets[+k].kg) {
         const cas = main.querySelector(`[data-set="${id}:${k}:kg"]`);
-        const kg = +k > 0 ? reg.sets[+k - 1].kg : (cas && /^\d/.test(cas.placeholder) ? cas.placeholder : '');
+        const kg = (cas && cas.value.trim()) || (+k > 0 ? reg.sets[+k - 1].kg : '');
         if (kg) { reg.sets[+k].kg = kg; if (cas) cas.value = kg; }
       }
       // Un peso escrito se copia a las series siguientes que siguen vacías
@@ -401,12 +428,14 @@
         <div class="th mono"><span>#</span><span>META</span><span>PESO ${u}</span>${uni ? '<span>IZQ</span><span>DER</span>' : '<span>REPS</span>'}<span></span></div>
         ${reps.map((rep, k) => {
           const s = reg.sets[k] || {}, ps = prev && prev.sets[k] || {}, m = marcas[k];
+          // Sesión nueva: las reps empiezan vacías (con la meta en gris) y el peso se queda puesto
+          const kgSigue = (sug && sug.sube && sug.kg) || ps.kg || (sug && sug.kg) || (k > 0 && prev && prev.sets[0] && prev.sets[0].kg) || '';
           return `<div class="tr">
             <span class="sn mono">${m37 ? 'B' : ''}${k + 1}</span>
             <span class="meta mono">${base && k >= base ? 'extra' : h(String(rep).replace(/\s*c\/lado/i, ''))}</span>
-            <input type="number" inputmode="decimal" step="0.5" placeholder="${h(ps.kg || (sug && sug.kg) || '—')}" value="${h(s.kg || '')}" data-set="${e.id}:${k}:kg" aria-label="Peso serie ${k + 1} en ${u}">
-            <input type="number" inputmode="numeric" placeholder="${h(String(ps.reps || (sug && sug.reps) || parseInt(rep) || ''))}" value="${h(s.reps || '')}" data-set="${e.id}:${k}:reps" aria-label="Reps serie ${k + 1}${uni ? ' lado izquierdo' : ''}">
-            ${uni ? `<input type="number" inputmode="numeric" placeholder="${h(String(ps.der || (sug && sug.reps) || parseInt(rep) || ''))}" value="${h(s.der || '')}" data-set="${e.id}:${k}:der" aria-label="Reps serie ${k + 1} lado derecho">` : ''}
+            <input type="number" inputmode="decimal" step="0.5" placeholder="—" value="${h(s.kg || kgSigue)}" data-set="${e.id}:${k}:kg" aria-label="Peso serie ${k + 1} en ${u}">
+            <input type="number" inputmode="numeric" placeholder="${h(String((sug && sug.reps) || ps.reps || parseInt(rep) || ''))}" value="${h(s.reps || '')}" data-set="${e.id}:${k}:reps" aria-label="Reps serie ${k + 1}${uni ? ' lado izquierdo' : ''}">
+            ${uni ? `<input type="number" inputmode="numeric" placeholder="${h(String((sug && sug.reps) || ps.der || parseInt(rep) || ''))}" value="${h(s.der || '')}" data-set="${e.id}:${k}:der" aria-label="Reps serie ${k + 1} lado derecho">` : ''}
             <span class="rp mono" data-rp="${e.id}:${k}" title="${m ? 'Récord personal' : ''}">${m ? 'RP' : ''}</span>
           </div>`;
         }).join('')}

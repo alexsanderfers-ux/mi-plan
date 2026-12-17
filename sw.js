@@ -1,6 +1,8 @@
 /* Service worker: guarda la app en el teléfono para que funcione sin internet.
-   Cada vez que publiques cambios, sube el número de VERSION. */
-const VERSION = 'evolucion-v0.9.2';
+   Cada vez que publiques cambios, sube el número de VERSION.
+   Solo toca sus propias cachés (las que empiezan con "evolucion-"), para no borrar la de Mediterráneo. */
+const PREFIJO = 'evolucion-';
+const VERSION = PREFIJO + 'v0.9.3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js', 'js/mewing.js', 'js/cuerpo.js', 'js/revision.js',
@@ -13,7 +15,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('message', e => { if (e.data === 'activar') self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIJO) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Primero caché (rápido y sin internet); si no está, red.
 self.addEventListener('fetch', e => {
