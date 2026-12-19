@@ -47,7 +47,38 @@
       ['Jueves', 'v5-jue-triceps-sobre-cabeza-rodillas', 'v3-jue-triceps-polea'],
       ['Viernes', 'v5-vie-jalon-un-brazo', 'v3-vie-remo'],
     ].reduce((x, [dia, id, tras]) => insertarEj(x, dia, id, tras), r),
+    // v0.10: frecuencia 2 con jueves y domingo de descanso. Los ejercicios conservan su id, así que tus registros y la progresión siguen.
+    6: r => moverAFrecuencia2(r),
   };
+  // Pasa tu rutina editada a frecuencia 2 sin perder tus cambios: el jueves descansa y su trabajo va al viernes (torso)
+  function moverAFrecuencia2(r) {
+    const esCardio = e => /cardio/i.test(e.nombre);
+    const antesDelCardio = (dia, e, trasId) => {
+      if (!dia || dia.ejercicios.some(x => x.id === e.id)) return;
+      let i = dia.ejercicios.findIndex(x => x.id === trasId);
+      if (i < 0) { const c = dia.ejercicios.findIndex(esCardio); i = c >= 0 ? c - 1 : dia.ejercicios.length - 1; }
+      dia.ejercicios.splice(i + 1, 0, e);
+    };
+    r = r.map(x => ({ ...x, ejercicios: [...x.ejercicios] }));
+    const [L, M, X, J, V] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'].map(n => r.find(x => x.dia === n));
+    if (!J || !V || !J.ejercicios.length) return r;
+    const sacar = (dia, id) => { const i = dia.ejercicios.findIndex(e => e.id === id); return i >= 0 ? dia.ejercicios.splice(i, 1)[0] : null; };
+    // Tríceps sobre la cabeza pasa al lunes; jalón a un brazo pasa al martes
+    const tsc = sacar(J, 'v5-jue-triceps-sobre-cabeza-rodillas'); if (tsc) antesDelCardio(L, tsc, 'v5-lun-lateral-polea-un-brazo');
+    const jub = sacar(V, 'v5-vie-jalon-un-brazo'); if (jub) antesDelCardio(M, jub, 'v5-mar-pullover-maquina');
+    const fem = delPlan('v6-mie-curl-femoral-una-pierna');
+    if (fem && X && !X.ejercicios.some(e => norm(e.nombre) === norm(fem.nombre))) antesDelCardio(X, fem, 'v2-vie-extension-cuadriceps');
+    // Viernes torso: el orden del plan primero; lo que agregaste tú, después; un solo cardio al final
+    const juntos = J.ejercicios.concat(V.ejercicios);
+    const cardio = V.ejercicios.find(esCardio) || J.ejercicios.find(esCardio);
+    const orden = (window.DATA.rutina.find(x => x.dia === 'Viernes') || { ejercicios: [] }).ejercicios.map(e => e.id);
+    const delOrden = orden.map(id => juntos.find(e => e.id === id)).filter(e => e && !esCardio(e));
+    const tuyos = juntos.filter(e => !esCardio(e) && !orden.includes(e.id));
+    V.ejercicios = delOrden.concat(tuyos, cardio ? [cardio] : []);
+    V.grupo = 'Torso: pecho, espalda, hombro y brazos';
+    J.ejercicios = []; J.grupo = 'Descanso';
+    return r;
+  }
   // Versión de la rutina del plan de la que salió tu rutina editada.
   // Antes solo se guardaba la versión en que la editaste, y eso escondía el aviso de rutina nueva.
   function rutinaBase() {

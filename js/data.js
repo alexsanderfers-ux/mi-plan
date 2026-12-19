@@ -2794,6 +2794,13 @@ window.DATA = {
      "historial": []
     },
     {
+     "id": "v5-jue-triceps-sobre-cabeza-rodillas",
+     "nombre": "Extensión de tríceps sobre la cabeza en polea, de rodillas",
+     "series": "3×10-12",
+     "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos",
+     "historial": []
+    },
+    {
      "id": "v3-lun-cardio",
      "nombre": "Cardio: caminata inclinada o bici suave",
      "series": "20-30 min",
@@ -2830,6 +2837,13 @@ window.DATA = {
      "nombre": "Pullover en máquina (dorsal)",
      "series": "3×8-12",
      "clave": "Codos en las almohadillas; baja la barra en arco hasta los muslos y aprieta el dorsal 1 s",
+     "historial": []
+    },
+    {
+     "id": "v5-vie-jalon-un-brazo",
+     "nombre": "Jalón a un brazo en polea alta",
+     "series": "3×10-12 c/lado",
+     "clave": "Empieza por el izquierdo; deja subir el brazo para estirar y lleva el codo hacia la cadera",
      "historial": []
     },
     {
@@ -2901,18 +2915,44 @@ window.DATA = {
       90,
       65
      ]
+    },
+    {
+     "id": "v6-mie-curl-femoral-una-pierna",
+     "nombre": "Curl femoral a una pierna",
+     "series": "3×8-12 c/lado",
+     "clave": "Empieza por el izquierdo; baja lento y no levantes la cadera",
+     "historial": []
     }
    ]
   },
   {
    "dia": "Jueves",
-   "grupo": "Empuje",
+   "grupo": "Descanso",
+   "ejercicios": []
+  },
+  {
+   "dia": "Viernes",
+   "grupo": "Torso: pecho, espalda, hombro y brazos",
    "ejercicios": [
     {
      "id": "v3-jue-press-mancuernas-pesado",
      "nombre": "Press con mancuernas pesado",
      "series": "3×8-12",
      "clave": "El peso más alto que domines con buena técnica",
+     "historial": []
+    },
+    {
+     "id": "v3-vie-dominadas",
+     "nombre": "Dominadas",
+     "series": "3×8-12",
+     "clave": "Con tu peso: deja el peso vacío. Con lastre: anótalo",
+     "historial": []
+    },
+    {
+     "id": "v3-vie-remo",
+     "nombre": "Remo",
+     "series": "3×8-12",
+     "clave": "Pecho apoyado si la espalda baja se queja",
      "historial": []
     },
     {
@@ -2930,58 +2970,17 @@ window.DATA = {
      "historial": []
     },
     {
-     "id": "v3-jue-triceps-polea",
-     "nombre": "Extensión de tríceps en polea",
-     "series": "3×8-12",
-     "clave": "Codos pegados al cuerpo",
-     "historial": []
-    },
-    {
-     "id": "v5-jue-triceps-sobre-cabeza-rodillas",
-     "nombre": "Extensión de tríceps sobre la cabeza en polea, de rodillas",
-     "series": "3×10-12",
-     "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos",
-     "historial": []
-    },
-    {
-     "id": "v3-jue-cardio",
-     "nombre": "Cardio: caminata inclinada o bici suave",
-     "series": "20-30 min",
-     "clave": "Al final de la sesión, ritmo cómodo",
-     "historial": []
-    }
-   ]
-  },
-  {
-   "dia": "Viernes",
-   "grupo": "Tirón",
-   "ejercicios": [
-    {
-     "id": "v3-vie-dominadas",
-     "nombre": "Dominadas",
-     "series": "3×8-12",
-     "clave": "Con tu peso: deja el peso vacío. Con lastre: anótalo",
-     "historial": []
-    },
-    {
-     "id": "v3-vie-remo",
-     "nombre": "Remo",
-     "series": "3×8-12",
-     "clave": "Pecho apoyado si la espalda baja se queja",
-     "historial": []
-    },
-    {
-     "id": "v5-vie-jalon-un-brazo",
-     "nombre": "Jalón a un brazo en polea alta",
-     "series": "3×10-12 c/lado",
-     "clave": "Empieza por el izquierdo; deja subir el brazo para estirar y lleva el codo hacia la cadera",
-     "historial": []
-    },
-    {
      "id": "v3-pajaros-una-mano-vie",
      "nombre": "Pájaros a una mano",
      "series": "3×8-12 c/lado",
      "clave": "Hombro posterior; empieza por el izquierdo",
+     "historial": []
+    },
+    {
+     "id": "v3-jue-triceps-polea",
+     "nombre": "Extensión de tríceps en polea",
+     "series": "3×8-12",
+     "clave": "Codos pegados al cuerpo",
      "historial": []
     },
     {
@@ -3245,5 +3244,5 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 5
+ "rutinaVersion": 6
 };
