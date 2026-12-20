@@ -2878,7 +2878,7 @@ window.DATA = {
   },
   {
    "dia": "Miércoles",
-   "grupo": "Pierna y glúteo",
+   "grupo": "Pierna: cuádriceps y glúteo",
    "ejercicios": [
     {
      "id": "v2-vie-power-squat",
@@ -2891,6 +2891,13 @@ window.DATA = {
       null,
       null
      ]
+    },
+    {
+     "id": "v7-mie-prensa-pies-bajos",
+     "nombre": "Prensa de piernas con pies bajos",
+     "series": "3×8-12",
+     "clave": "Pies abajo y al ancho de la cadera para cargar el cuádriceps; baja hasta 90° sin despegar la cadera",
+     "historial": []
     },
     {
      "id": "v2-lun-hip-thrust-smith",
@@ -2921,6 +2928,13 @@ window.DATA = {
      "nombre": "Curl femoral a una pierna",
      "series": "3×8-12 c/lado",
      "clave": "Empieza por el izquierdo; baja lento y no levantes la cadera",
+     "historial": []
+    },
+    {
+     "id": "v7-mie-talones-de-pie",
+     "nombre": "Elevación de talones de pie",
+     "series": "4×10-15",
+     "clave": "Pantorrilla: pausa 2 s abajo estirando y 1 s arriba apretando; rodillas casi rectas",
      "historial": []
     }
    ]
@@ -3001,7 +3015,7 @@ window.DATA = {
   },
   {
    "dia": "Sábado",
-   "grupo": "Pierna y glúteo",
+   "grupo": "Pierna: cuádriceps, isquios y glúteo",
    "ejercicios": [
     {
      "id": "v3-sab-peso-muerto",
@@ -3018,10 +3032,31 @@ window.DATA = {
      "historial": []
     },
     {
+     "id": "v7-sab-bulgara",
+     "nombre": "Zancada búlgara con mancuernas",
+     "series": "3×8-12 c/lado",
+     "clave": "Empieza por el izquierdo; torso recto y rodilla hacia adelante para el cuádriceps",
+     "historial": []
+    },
+    {
+     "id": "v7-sab-extension-rodilla",
+     "nombre": "Extensión de rodilla en máquina",
+     "series": "3×8-12",
+     "clave": "Sube controlado, pausa arriba",
+     "historial": []
+    },
+    {
      "id": "v3-sab-elevacion-rodilla-polea",
      "nombre": "Elevación de rodilla en polea",
      "series": "3×8-12 c/lado",
      "clave": "Parte delantera de la cadera; empieza por el izquierdo",
+     "historial": []
+    },
+    {
+     "id": "v7-sab-talones-sentado",
+     "nombre": "Elevación de talones sentado",
+     "series": "4×12-15",
+     "clave": "Sóleo: rodillas a 90°, pausa 2 s abajo estirando",
      "historial": []
     }
    ]
@@ -3244,5 +3279,5 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 6
+ "rutinaVersion": 7
 };

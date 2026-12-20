@@ -49,6 +49,15 @@
     ].reduce((x, [dia, id, tras]) => insertarEj(x, dia, id, tras), r),
     // v0.10: frecuencia 2 con jueves y domingo de descanso. Los ejercicios conservan su id, así que tus registros y la progresión siguen.
     6: r => moverAFrecuencia2(r),
+    // v0.11: pierna más completa, con enfoque en cuádriceps y pantorrillas los dos días
+    7: r => [
+      ['Miércoles', 'v7-mie-prensa-pies-bajos', 'v2-vie-power-squat'],
+      ['Miércoles', 'v7-mie-talones-de-pie', 'v6-mie-curl-femoral-una-pierna'],
+      ['Sábado', 'v7-sab-bulgara', 'v3-sab-goblet-talones-elevados'],
+      ['Sábado', 'v7-sab-extension-rodilla', 'v7-sab-bulgara'],
+      ['Sábado', 'v7-sab-talones-sentado', 'v3-sab-elevacion-rodilla-polea'],
+    ].reduce((x, [dia, id, tras]) => insertarEj(x, dia, id, tras), r).map(d => d.grupo !== 'Pierna y glúteo' ? d
+      : { ...d, grupo: d.dia === 'Miércoles' ? 'Pierna: cuádriceps y glúteo' : d.dia === 'Sábado' ? 'Pierna: cuádriceps, isquios y glúteo' : d.grupo }),
   };
   // Pasa tu rutina editada a frecuencia 2 sin perder tus cambios: el jueves descansa y su trabajo va al viernes (torso)
   function moverAFrecuencia2(r) {
