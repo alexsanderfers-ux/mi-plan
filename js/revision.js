@@ -119,7 +119,7 @@
     // Entreno
     const ent = Store.get('entreno', {});
     const rut = App.rutinaActual ? App.rutinaActual() : [];
-    const nombres = {}; rut.forEach(d => d.ejercicios.forEach(e => { nombres[e.id] = e.nombre; }));
+    const nombres = {}; Object.assign(nombres, window.DATA.rutinaRetirados || {}); rut.forEach(d => d.ejercicios.forEach(e => { nombres[e.id] = e.nombre; }));
     const sesiones = dias.filter(f => ent[f] && Object.values(ent[f]).some(r2 => r2.hecho || r2.sets.some(x => x.kg || x.reps)));
     const cic = App.semanaCiclo ? App.semanaCiclo(ini) : null;
     L.push(`ENTRENO: ${sesiones.length} ${sesiones.length === 1 ? 'sesión' : 'sesiones'}${sesiones.length ? ` (${sesiones.map(f => DIAS[(parse(f).getDay() + 6) % 7]).join(', ')})` : ''}${cic ? `. Semana ${cic} del ciclo` : ''}.`);

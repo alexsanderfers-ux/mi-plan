@@ -2790,21 +2790,14 @@ window.DATA = {
      "id": "v5-lun-lateral-polea-un-brazo",
      "nombre": "Elevación lateral en polea a un brazo",
      "series": "3×12-15 c/lado",
-     "clave": "Empieza por el izquierdo; cable por detrás del cuerpo, sube hasta la altura del hombro",
+     "clave": "Empieza por el izquierdo; cable por detrás del cuerpo, sube hasta la altura del hombro. Alterna con el tríceps sobre la cabeza, sin descanso entre los dos",
      "historial": []
     },
     {
      "id": "v5-jue-triceps-sobre-cabeza-rodillas",
      "nombre": "Extensión de tríceps sobre la cabeza en polea, de rodillas",
      "series": "3×10-12",
-     "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos",
-     "historial": []
-    },
-    {
-     "id": "v3-lun-cardio",
-     "nombre": "Cardio: caminata inclinada o bici suave",
-     "series": "20-30 min",
-     "clave": "Al final de la sesión, ritmo cómodo",
+     "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos. Alterna con la elevación lateral en polea",
      "historial": []
     }
    ]
@@ -2840,10 +2833,10 @@ window.DATA = {
      "historial": []
     },
     {
-     "id": "v5-vie-jalon-un-brazo",
-     "nombre": "Jalón a un brazo en polea alta",
-     "series": "3×10-12 c/lado",
-     "clave": "Empieza por el izquierdo; deja subir el brazo para estirar y lleva el codo hacia la cadera",
+     "id": "v8-mar-remo-maquina",
+     "nombre": "Remo en máquina",
+     "series": "3×8-12",
+     "clave": "Pecho apoyado en la almohadilla; lleva los codos atrás y aprieta la espalda 1 s",
      "historial": []
     },
     {
@@ -2865,13 +2858,6 @@ window.DATA = {
      "nombre": "Curl araña con polea",
      "series": "3×8-12",
      "clave": "Codos fijos, sin balanceo",
-     "historial": []
-    },
-    {
-     "id": "v3-mar-cardio",
-     "nombre": "Cardio: caminata inclinada o bici suave",
-     "series": "20-30 min",
-     "clave": "Al final de la sesión, ritmo cómodo",
      "historial": []
     }
    ]
@@ -2936,6 +2922,20 @@ window.DATA = {
      "series": "4×10-15",
      "clave": "Pantorrilla: pausa 2 s abajo estirando y 1 s arriba apretando; rodillas casi rectas",
      "historial": []
+    },
+    {
+     "id": "v8-mie-crunch-polea",
+     "nombre": "Crunch en polea",
+     "series": "2×12-15",
+     "clave": "Nivel principiante, peso ligero. De rodillas frente a la polea alta con cuerda: enrolla la espalda llevando el pecho a la cadera, sin tirar con los brazos. Alterna con la elevación de rodillas, sin descanso entre las dos",
+     "historial": []
+    },
+    {
+     "id": "v8-mie-abdomen-bajo",
+     "nombre": "Elevación de rodillas en silla romana",
+     "series": "2×10-15",
+     "clave": "Abdomen bajo, nivel principiante: en la silla romana (el soporte en forma de burro, también llamado torre de fondos), antebrazos en los apoyos y espalda pegada al respaldo; sube las rodillas al pecho enrollando la pelvis y baja lento sin balancearte. Cuando 15 te sea fácil, sujeta una mancuerna ligera entre los pies. Alterna con el crunch en polea",
+     "historial": []
     }
    ]
   },
@@ -2964,23 +2964,23 @@ window.DATA = {
     },
     {
      "id": "v3-vie-remo",
-     "nombre": "Remo",
+     "nombre": "Remo en máquina",
      "series": "3×8-12",
-     "clave": "Pecho apoyado si la espalda baja se queja",
+     "clave": "Pecho apoyado en la almohadilla; lleva los codos atrás y aprieta la espalda 1 s",
      "historial": []
     },
     {
      "id": "v3-jue-elevacion-lateral",
      "nombre": "Elevación lateral",
      "series": "3×8-12",
-     "clave": "Hasta la altura del hombro, sin impulso",
+     "clave": "Hasta la altura del hombro, sin impulso. Alterna con la elevación en Y, sin descanso entre las dos",
      "historial": []
     },
     {
      "id": "v5-jue-y-inclinado",
      "nombre": "Elevación en Y en banco inclinado",
      "series": "3×12-15",
-     "clave": "Pecho apoyado y pulgares arriba; sube en Y sin encoger los hombros",
+     "clave": "Pecho apoyado y pulgares arriba; sube en Y sin encoger los hombros. Alterna con la elevación lateral",
      "historial": []
     },
     {
@@ -3002,13 +3002,6 @@ window.DATA = {
      "nombre": "Curl predicador máquina · método 3/7",
      "series": "2 bloques 3/7",
      "clave": "3·4·5·6·7 reps con 15 s de descanso; 2,5 min entre bloques. Peso ≈ el de 12 reps",
-     "historial": []
-    },
-    {
-     "id": "v3-vie-cardio",
-     "nombre": "Cardio: caminata inclinada o bici suave",
-     "series": "20-30 min",
-     "clave": "Al final de la sesión, ritmo cómodo",
      "historial": []
     }
    ]
@@ -3057,6 +3050,20 @@ window.DATA = {
      "nombre": "Elevación de talones sentado",
      "series": "4×12-15",
      "clave": "Sóleo: rodillas a 90°, pausa 2 s abajo estirando",
+     "historial": []
+    },
+    {
+     "id": "v8-sab-crunch-polea",
+     "nombre": "Crunch en polea",
+     "series": "2×12-15",
+     "clave": "Nivel principiante, peso ligero. De rodillas frente a la polea alta con cuerda: enrolla la espalda llevando el pecho a la cadera, sin tirar con los brazos. Alterna con la elevación de rodillas, sin descanso entre las dos",
+     "historial": []
+    },
+    {
+     "id": "v8-sab-abdomen-bajo",
+     "nombre": "Elevación de rodillas en silla romana",
+     "series": "2×10-15",
+     "clave": "Abdomen bajo, nivel principiante: en la silla romana (el soporte en forma de burro, también llamado torre de fondos), antebrazos en los apoyos y espalda pegada al respaldo; sube las rodillas al pecho enrollando la pelvis y baja lento sin balancearte. Cuando 15 te sea fácil, sujeta una mancuerna ligera entre los pies. Alterna con el crunch en polea",
      "historial": []
     }
    ]
@@ -3279,5 +3286,12 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 7
+ "rutinaVersion": 8,
+ "rutinaRetirados": {
+  "v3-lun-cardio": "Cardio: caminata inclinada o bici suave",
+  "v3-mar-cardio": "Cardio: caminata inclinada o bici suave",
+  "v3-vie-cardio": "Cardio: caminata inclinada o bici suave",
+  "v3-jue-cardio": "Cardio: caminata inclinada o bici suave",
+  "v5-vie-jalon-un-brazo": "Jalón a un brazo en polea alta"
+ }
 };

@@ -58,6 +58,27 @@
       ['Sábado', 'v7-sab-talones-sentado', 'v3-sab-elevacion-rodilla-polea'],
     ].reduce((x, [dia, id, tras]) => insertarEj(x, dia, id, tras), r).map(d => d.grupo !== 'Pierna y glúteo' ? d
       : { ...d, grupo: d.dia === 'Miércoles' ? 'Pierna: cuádriceps y glúteo' : d.dia === 'Sábado' ? 'Pierna: cuádriceps, isquios y glúteo' : d.grupo }),
+    // v0.12: sesiones de 1 h 5 min o menos: sin cardio, remo en máquina martes y viernes, ejercicios alternados lunes y viernes, crunch en polea y abdomen bajo miércoles y sábado
+    8: r => {
+      r = r.map(d => ({ ...d, ejercicios: d.ejercicios.filter(e => !/cardio/i.test(e.nombre)) }));
+      const tieneRemo = r.some(d => d.dia === 'Martes' && d.ejercicios.some(e => e.id === 'v8-mar-remo-maquina'));
+      if (!tieneRemo) {
+        const remo = delPlan('v8-mar-remo-maquina');
+        r = r.map(d => {
+          if (d.dia !== 'Martes') return d;
+          const i = d.ejercicios.findIndex(e => e.id === 'v5-vie-jalon-un-brazo');
+          return i >= 0 ? { ...d, ejercicios: d.ejercicios.map((e, k) => k === i ? remo : e) } : d;
+        });
+        r = insertarEj(r, 'Martes', 'v8-mar-remo-maquina', 'v5-mar-pullover-maquina');
+      }
+      // Abdomen para principiantes: crunch en polea al final de los dos días de pierna
+      r = insertarEj(r, 'Miércoles', 'v8-mie-crunch-polea', 'v7-mie-talones-de-pie');
+      r = insertarEj(r, 'Sábado', 'v8-sab-crunch-polea', 'v7-sab-talones-sentado');
+      r = insertarEj(r, 'Miércoles', 'v8-mie-abdomen-bajo', 'v8-mie-crunch-polea');
+      r = insertarEj(r, 'Sábado', 'v8-sab-abdomen-bajo', 'v8-sab-crunch-polea');
+      return ['v3-vie-remo', 'v3-jue-elevacion-lateral', 'v5-jue-y-inclinado', 'v5-lun-lateral-polea-un-brazo', 'v5-jue-triceps-sobre-cabeza-rodillas']
+        .reduce((x, id) => cambiarEj(x, id, id), r);
+    },
   };
   // Pasa tu rutina editada a frecuencia 2 sin perder tus cambios: el jueves descansa y su trabajo va al viernes (torso)
   function moverAFrecuencia2(r) {
@@ -570,7 +591,7 @@
     r.forEach(d => d.ejercicios.forEach(e => { idx[e.id] = { dia: d.dia, nombre: e.nombre }; }));
     const all = registros(), filas = [['Fecha', 'Semana ciclo', 'Día rutina', 'Ejercicio', 'Hecho', 'Serie', 'Peso ' + App.unidadCarga(), 'Reps (izq. si es a un lado)', 'Reps der.', 'Nota']];
     Object.keys(all).sort().forEach(f => Object.entries(all[f]).forEach(([id, reg]) => {
-      const info = idx[id] || { dia: '', nombre: id };
+      const info = idx[id] || { dia: '', nombre: (window.DATA.rutinaRetirados || {})[id] || id };
       const sets = (reg.sets || []).filter(conDatos);
       if (!sets.length) filas.push([f, reg.semana || '', info.dia, info.nombre, reg.hecho ? 'sí' : 'no', '', '', '', '', reg.nota || '']);
       sets.forEach((s, k) => filas.push([f, reg.semana || '', info.dia, info.nombre, reg.hecho ? 'sí' : 'no', k + 1, parseFloat(s.kg) || s.kg, parseFloat(s.reps) || s.reps, parseFloat(s.der) || s.der || '', k === 0 ? reg.nota || '' : '']));
