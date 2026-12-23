@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mediterráneo en casa</title>
-<meta name="claude:search" content="App sencilla sobre dieta mediterránea: qué comer cada día y tres recetas paso a paso. Tiene dos modos con el mismo contenido: Clásico, con letra grande para adultos de 55 años o más, y Peques, con textos y colores más juguetones para niños de 5 a 7 años. Estilo moderno, como una app de bienestar o de recetas.">
+<meta name="claude:search" content="App de dieta mediterránea adaptada a Ecuador: qué comer cada día, tres dietas (clásica, hipocalórica y de longevidad) con un día de ejemplo, una lista de sustitutos de ingredientes y trece recetas con calorías aproximadas y filtros. Diseño de app de bienestar en colores terrosos, con letra grande.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f110c" media="(prefers-color-scheme: dark)">
@@ -52,8 +52,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .done .num{background:var(--c);color:var(--on,#fff)}
 .done b{text-decoration:line-through;opacity:.6}
 .fin{text-align:center;font-size:1.2em;font-weight:700;color:var(--olive);padding:14px;animation:pop .5s}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-.nav button{flex:1;max-width:240px;border:0;border-radius:999px;padding:14px 8px;font-size:.8em;font-weight:700;background:var(--line);color:var(--muted);transition:transform .12s,background .2s}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.nav button{flex:1;max-width:240px;border:0;border-radius:999px;padding:14px 4px;font-size:.72em;font-weight:700;background:var(--line);color:var(--muted);transition:transform .12s,background .2s}
 .nav button:active{transform:scale(.96)}
 .nav button[aria-current="page"]{background:var(--olive);color:var(--olive-on);box-shadow:0 3px 0 color-mix(in srgb,var(--olive) 60%,#000)}
 .inp{width:100%;font:inherit;padding:16px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0 18px}
@@ -74,6 +74,17 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .opt{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:2px solid var(--c);background:transparent;font-weight:700;color:var(--ink)}
 .note{color:var(--muted);font-size:.85em;text-align:center;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.75em;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--sea-on)}
+.tg{display:inline-block;font-size:.7em;font-weight:700;padding:2px 9px;border-radius:999px;margin:4px 4px 0 0;background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--ink)}
+.ing ul{margin:6px 0 0;padding-left:1.1em}.ing li{margin:4px 0}
+.kc{color:var(--muted);font-size:.85em}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.sw:first-of-type{border-top:0}
+.sw .em{width:46px;height:46px;font-size:24px;--c:var(--sun)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row a{color:var(--sea);font-weight:700;text-decoration:none}
+h2.sec{font-size:1.1em;margin:22px 0 10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -88,37 +99,74 @@ const FOODS=[
 {e:'🥜',t:'Frutos secos y yogur',c:'--olive',a:'Un puñado de frutos secos al día y lácteos con moderación.',k:'Un puñadito de nueces y un yogur. ¡Crunch!'},
 {e:'🍰',t:'Dulces y carnes rojas',c:'--terra',a:'Solo de vez en cuando y en poca cantidad.',k:'Son de premio: de vez en cuando, no todos los días.'}
 ];
+// ---- v1.1: recetas con ingredientes de Ecuador, dietas y sustitutos ----
+const TAGN={hipo:'Hipocalórica',longe:'Longevidad',sinfuego:'Sin fuego'};
 const RECS=[
-{e:'🍅',t:'Caprese en vasitos',m:'10 min',c:'--terra',ing:'Tomates cherry, bolitas de mozzarella, albahaca fresca, aceite de oliva, una pizca de sal.',s:[
-['Pon los tomates cherry enteros en un vaso o un bol.','Pon los tomatitos en un vasito. ¡Enteros, así de fácil!'],
-['Añade las bolitas de mozzarella.','Agrega las bolitas blancas de queso.'],
-['Rompe unas hojas de albahaca con los dedos y espárcelas.','Rompe hojitas de albahaca con los dedos. ¡Huelen rico!'],
-['Termina con un chorrito de aceite de oliva y una pizca de sal.','Echa un chorrito de aceite de oliva y una pizca de sal.']]},
-{e:'🫘',t:'Hummus con verduras',m:'15 min',c:'--sun',ing:'Garbanzos cocidos de bote, zumo de 1 limón, aceite de oliva, sal, palitos de zanahoria y pepino ya cortados (o pan de pita).',s:[
-['Escurre los garbanzos en un colador y ponlos en un bol.','Escurre los garbanzos en un colador y ponlos en un bol.'],
-['Aplástalos con un tenedor o un prensapuré hasta hacer una pasta.','Aplasta los garbanzos con un tenedor. ¡Como si fuera plastilina!'],
-['Añade el zumo de limón, el aceite y la sal, y mezcla bien.','Echa el limón, un chorrito de aceite y sal. ¡Mezcla!'],
-['Sirve con palitos de verdura o pan de pita.','Moja palitos de zanahoria o pan. ¡A mojar!']]},
-{e:'🥣',t:'Yogur con frutas y nueces',m:'5 min',c:'--olive',ing:'Yogur natural, frutos rojos (frambuesas, arándanos o fresas pequeñas), nueces troceadas, miel.',s:[
-['Pon yogur natural en un vaso o un bol.','Pon el yogur en un vasito.'],
-['Añade los frutos rojos por encima.','Pon frutitas rojas encima. ¡Cuantas más, mejor!'],
-['Espolvorea las nueces troceadas.','Rompe las nueces en trocitos y espolvoréalas.'],
-['Termina con un hilo de miel.','Un hilito de miel para el final.']]}
+{e:'🍅',t:'Caprese en vasitos',m:'10 min',c:'--terra',k:230,p:1,tags:['hipo','sinfuego'],ing:'1 taza de tomates cherry, 60 g de queso fresco bajo en sal en cubitos (o mozzarella), hojas de albahaca, 1 cucharadita de aceite de oliva, una pizca de sal.',sus:'Mozzarella → queso fresco o quesillo, en poca cantidad porque son salados. Albahaca → culantro o perejil.',s:['Pon los tomates cherry enteros en un vaso o un bol.','Añade los cubitos de queso.','Rompe unas hojas de albahaca con los dedos y espárcelas.','Termina con el aceite y una pizca de sal.']},
+{e:'🫘',t:'Hummus de chochos',m:'15 min',c:'--sun',k:230,p:3,tags:['hipo','longe','sinfuego'],ing:'2 tazas de chochos desamargados (o garbanzos de bote), zumo de 1 limón, 1 cucharada de aceite de oliva, 2 cucharadas de agua, sal y comino. Para mojar: zanahoria, pepino o pan integral.',sus:'Garbanzos → chochos: tienen casi el doble de proteína y se consiguen en cualquier mercado. Pan de pita → pan integral o tortilla de maíz.',s:['Enjuaga los chochos y quítales la cáscara si quieres una pasta más suave.','Aplástalos con un tenedor o licúalos con el agua hasta hacer una pasta.','Añade el limón, el aceite, la sal y una pizca de comino, y mezcla bien.','Sirve con palitos de verdura o pan integral.']},
+{e:'🥣',t:'Yogur con mora y pepas de zambo',m:'5 min',c:'--olive',k:250,p:1,tags:['hipo','longe','sinfuego'],ing:'1 taza de yogur natural sin azúcar, ½ taza de mora, frutilla o uvilla, 1 cucharada de pepas de zambo o maní natural, 1 cucharadita de miel (opcional).',sus:'Frutos rojos → mora, uvilla, frutilla o mortiño. Nueces → pepas de zambo o maní natural sin sal. Yogur griego → yogur natural sin azúcar.',s:['Pon el yogur en un vaso o un bol.','Añade la fruta por encima.','Espolvorea las pepas de zambo o el maní.','Si quieres, termina con un hilo de miel.']},
+{e:'🥗',t:'Ceviche de chochos',m:'15 min',c:'--terra',k:270,p:2,tags:['hipo','longe','sinfuego'],ing:'2 tazas de chochos desamargados, 2 tomates riñón, ½ cebolla colorada, jugo de 4 limones y 1 naranja, culantro, 1 cucharadita de aceite, sal.',sus:'Plato ecuatoriano que ya es mediterráneo de espíritu: legumbre, verdura, cítricos y poco aceite. Sirve con canguil sin mantequilla en lugar de chifles o tostado frito.',s:['Pica la cebolla en pluma fina y déjala 5 minutos en agua con sal; luego escúrrela.','Licúa un tomate con el jugo de naranja y pica el otro tomate en cubitos.','Mezcla los chochos con la cebolla, el tomate, el jugo de limón y el licuado.','Añade el culantro picado, el aceite y sal al gusto. Deja reposar 10 minutos.']},
+{e:'🥑',t:'Ensalada de quinua y aguacate',m:'25 min',c:'--olive',k:260,p:2,tags:['hipo','longe'],ing:'½ taza de quinua cruda, 1 pepino, 1 tomate riñón, ¼ de cebolla colorada, ½ aguacate, jugo de 2 limones, perejil o culantro, 1 cucharadita de aceite, sal.',sus:'Es la versión andina del tabulé: bulgur → quinua. Aceite de oliva → parte de la grasa viene del aguacate.',s:['Lava bien la quinua y cocínala en 1 taza de agua unos 15 minutos. Déjala enfriar.','Pica en cubitos el pepino, el tomate y la cebolla.','Mezcla la quinua con las verduras, el limón, el aceite y la sal.','Añade el aguacate en cubos y las hierbas al servir.']},
+{e:'🍲',t:'Sopa de quinua con verduras',m:'35 min',c:'--sun',k:240,p:4,tags:['hipo','longe'],ing:'½ taza de quinua, 2 papas pequeñas, 1 zanahoria, 1 taza de vainitas y arveja, ½ cebolla, 1 diente de ajo, 1 cucharada de aceite, ½ taza de leche descremada, 80 g de queso fresco, culantro, comino, sal.',sus:'Sopa de casa que ya cumple: cereal integral, verduras y poca grasa. Para bajar calorías, usa una sola papa y más verdura.',s:['Sofríe la cebolla y el ajo picados en el aceite a fuego medio.','Añade 6 tazas de agua, la quinua lavada, la papa y la zanahoria en cubos. Cocina 15 minutos.','Agrega las vainitas y la arveja, y cocina 8 minutos más.','Apaga, añade la leche y el queso en cubitos, y termina con culantro.']},
+{e:'🎃',t:'Locro de zambo ligero',m:'35 min',c:'--terra',k:240,p:4,tags:['hipo'],ing:'800 g de zambo tierno, 3 papas, 1 cebolla blanca, 1 diente de ajo, 1 cucharada de aceite, 1 taza de leche descremada, 100 g de queso fresco, culantro, sal.',sus:'Calabacín → zambo o zapallo. Para que sea más ligero: leche descremada y menos queso que el locro de siempre. Acompaña con ¼ de aguacate.',s:['Sofríe la cebolla y el ajo en el aceite a fuego medio.','Añade el zambo y la papa en cubos y 4 tazas de agua. Cocina 20 minutos.','Aplasta un poco la papa para espesar.','Añade la leche y el queso, calienta sin hervir y termina con culantro.']},
+{e:'🐟',t:'Menestra de lenteja con pescado',m:'40 min',c:'--sea',k:460,p:4,tags:['longe'],ing:'1 taza de lenteja, 1 cebolla, 1 pimiento, 2 tomates, 2 dientes de ajo, comino, 2 cucharaditas de aceite, 4 filetes de corvina, dorado o albacora, limón, ½ taza de arroz integral cocido por persona, ensalada.',sus:'Legumbre y pescado en el mismo plato, como en el Mediterráneo. Fréjol en lugar de lenteja también sirve. Si buscas bajar de peso, deja el arroz y sirve más ensalada.',s:['Cocina la lenteja en agua unos 25 minutos, hasta que esté suave.','Haz un refrito con cebolla, pimiento, tomate, ajo, comino y 1 cucharadita de aceite, y mézclalo con la lenteja.','Sazona el pescado con limón, ajo y sal, y cocínalo a la plancha con 1 cucharadita de aceite, 3 o 4 minutos por lado.','Sirve la menestra con el pescado, el arroz integral y la ensalada.']},
+{e:'🍜',t:'Encebollado casero ligero',m:'45 min',c:'--sea',k:360,p:4,tags:['longe'],ing:'500 g de albacora, 400 g de yuca, 2 tomates, 1 pimiento, 1 cebolla colorada, limón, culantro, comino, 2 cucharaditas de aceite, sal.',sus:'Pescado azul en versión costeña. Para que sea más ligero: sin chifles ni pan, más cebolla y la yuca medida.',s:['Cocina la albacora en 8 tazas de agua con tomate, pimiento y comino unos 15 minutos. Saca el pescado y desmenúzalo.','En ese caldo, cocina la yuca en trozos hasta que esté suave.','Pica la cebolla en pluma y cúrtela con limón y sal.','Sirve el caldo con la yuca y el pescado, y pon encima la cebolla, el culantro y unas gotas de aceite.']},
+{e:'🥫',t:'Sardinas con ensalada criolla',m:'10 min',c:'--sea',k:250,p:1,tags:['hipo','longe','sinfuego'],ing:'½ lata de sardinas en tomate o en agua, 1 tomate, ½ pepino, ¼ de cebolla colorada, limón, culantro, 1 tostada de pan integral.',sus:'Pescado azul barato y fácil de encontrar: sardina, macarela o pinchagua. Pescado mediterráneo → sardina o macarela en lata.',s:['Pica el tomate, el pepino y la cebolla, y mézclalos con limón, culantro y sal.','Escurre las sardinas y ponlas sobre la ensalada.','Acompaña con la tostada de pan integral.','Si quieres, añade unas rodajas de aguacate.']},
+{e:'🥚',t:'Tortilla de acelga al horno',m:'30 min',c:'--olive',k:250,p:2,tags:['hipo'],ing:'4 huevos, 2 tazas de acelga picada, ½ cebolla, 1 cucharadita de aceite, 40 g de queso fresco, sal y pimienta.',sus:'Espinaca → acelga o hoja de nabo, que se consiguen todo el año. Al horno en lugar de frita.',s:['Calienta el horno a 180 °C y engrasa un molde con el aceite.','Saltea la cebolla y la acelga 3 minutos en una sartén sin aceite, con un poco de agua.','Bate los huevos con sal y pimienta, y mezcla con la acelga y el queso desmenuzado.','Hornea 15 a 20 minutos, hasta que cuaje.']},
+{e:'🐠',t:'Corvina al vapor con mote',m:'30 min',c:'--sea',k:290,p:2,tags:['hipo','longe'],ing:'2 filetes de corvina o pescado blanco, 1 taza de mote cocido, 2 tazas de brócoli y zanahoria, limón, ajo, culantro, 2 cucharaditas de aceite, sal.',sus:'Cuscús → mote o quinua. Pescado a la plancha o al vapor en lugar de apanado o frito.',s:['Sazona el pescado con limón, ajo y sal.','Cocina al vapor el brócoli y la zanahoria unos 6 minutos, y luego el pescado 8 a 10 minutos.','Calienta el mote.','Sirve todo y termina con el aceite, culantro y limón.']},
+{e:'🌾',t:'Avena con babaco y canela',m:'10 min',c:'--sun',k:260,p:1,tags:['hipo','longe'],ing:'⅓ de taza de avena en hojuelas, 1 taza de leche descremada o agua, canela, ½ taza de babaco o mora, 1 cucharada de pepas de zambo o maní.',sus:'Desayuno andino: cereal integral, fruta local y semillas. Sin azúcar: la fruta y la canela dan el sabor.',s:['Cocina la avena con la leche o el agua y la canela unos 5 minutos, removiendo.','Sírvela en un bol.','Añade la fruta picada por encima.','Termina con las pepas de zambo o el maní.']}
 ];
-const LOC=['Si no hay: las verduras y frutas de temporada de tu zona.','Si no hay: aceite de girasol alto oleico o de aguacate.','Si no hay: frijoles, porotos, habas, maíz o avena.','Si no hay: pescado local, o sardinas y atún en lata.','Si no hay: maní, almendras o semillas de girasol.','Mejor en porciones pequeñas y caseras.'];
+const DIETS=[
+{id:'clasica',e:'🫒',t:'Mediterránea clásica',c:'--olive',d:'Para comer sano todos los días, con lo que se consigue en Ecuador.',
+plato:'Medio plato de verduras, un cuarto de proteína (pescado, legumbre, huevo o pollo) y un cuarto de cereal integral o tubérculo (quinua, arroz integral, mote, papa o verde). Grasa buena en cada comida: aguacate, maní o un chorrito de aceite.',
+pri:['Legumbres (chochos, fréjol, lenteja) 3 o más veces por semana.','Pescado 2 o más veces por semana, mejor sardina, macarela, pinchagua o albacora.','Frutas y verduras de varios colores todos los días.','Un puñado de maní o pepas de zambo al día.'],
+lim:['Carne roja: 1 vez por semana o menos.','Embutidos (salchicha, mortadela), frituras y dulces: pocas veces.','Colas y jugos con azúcar: mejor agua.'],
+dia:[['Desayuno','Yogur con mora y pepas de zambo','yogur'],['Almuerzo','Ensalada de quinua y aguacate con pescado a la plancha','quinua'],['Merienda','Sardinas con ensalada criolla','sardinas']],
+ev:'Es el patrón con más evidencia en adultos: el estudio PREDIMED encontró menos infartos e ictus en quienes la siguieron con aceite de oliva o frutos secos.'},
+{id:'hipo',e:'⚖️',t:'Hipocalórica',c:'--terra',d:'Para bajar de peso de forma gradual, sin pasar hambre y cuidando el músculo.',
+plato:'Medio plato de verduras, un cuarto de proteína y solo un cuarto de harinas. Un solo carbohidrato por comida: arroz o papa o verde o yuca, no dos juntos. Aceite medido: 1 cucharadita por comida.',
+pri:['Proteína en cada comida (pescado, chochos, huevo, pollo sin piel, yogur): da saciedad y cuida el músculo.','Verduras primero: sopa de verduras o ensalada al empezar.','Cocinar al horno, al vapor, a la plancha o en sopa.','Fruta entera en lugar de jugo.','Grasa medida: ¼ de aguacate o 1 cucharada de maní por comida.'],
+lim:['El doble carbohidrato: arroz con papa, verde o yuca en el mismo plato.','Frituras: bolón frito, patacones, chifles, fritada.','Bebidas con azúcar, incluidos los jugos naturales con azúcar.','Picar entre comidas sin hambre real.'],
+dia:[['Desayuno','Avena con babaco y canela, y café sin azúcar','avena'],['Media mañana','Una fruta: mandarina, babaco o papaya',null],['Almuerzo','Corvina al vapor con mote y verduras','corvina'],['Media tarde','Yogur natural sin azúcar',null],['Merienda','Sopa de quinua con verduras o tortilla de acelga al horno','sopa']],
+ev:'Bajar de peso depende de comer algo menos de lo que gastas. El estudio PREDIMED-Plus mostró que la dieta mediterránea con menos calorías y más actividad física ayuda a bajar peso y cintura. Un ritmo de medio kilo por semana es razonable; si tienes una enfermedad o tomas medicación, consúltalo con un profesional.'},
+{id:'longe',e:'🌱',t:'Longevidad',c:'--sea',d:'Hábitos de las personas que viven más y mejor, adaptados a Ecuador.',
+plato:'Mayoría de plantas: verduras, frutas, legumbres, cereales integrales y semillas. Pescado varias veces por semana y poca carne. Comer hasta sentirte satisfecho, no lleno.',
+pri:['Una taza de legumbres al día (chochos, fréjol, lenteja, haba).','Un puñado de maní, pepas de zambo o sacha inchi al día.','Hojas verdes (acelga, nabo, espinaca) y frutas andinas a diario.','Pescado 2 o 3 veces por semana.','Proteína suficiente si tienes más de 65 años, para cuidar el músculo.'],
+lim:['Carnes procesadas y carne roja frecuente.','Ultraprocesados: snacks de funda, galletas, colas.','Sal en exceso: el queso fresco y los enlatados ya traen sal.','Comer solo y deprisa: mejor en compañía y sin pantalla.'],
+dia:[['Desayuno','Avena con babaco y pepas de zambo','avena'],['Almuerzo','Menestra de lenteja con pescado y ensalada','menestra'],['Media tarde','Fruta y un puñado de maní',null],['Merienda','Ceviche de chochos con canguil sin mantequilla','ceviche']],
+ev:'Se basa en las llamadas zonas azules (Cerdeña, Icaria, Okinawa, Nicoya) y en la dieta mediterránea. La evidencia es sobre todo observacional: estos hábitos se asocian a vivir más, pero no lo garantizan. Se suman la actividad diaria, dormir bien y la vida social.'}
+];
+const RECIDX={yogur:2,ceviche:3,quinua:4,sopa:5,menestra:7,sardinas:9,corvina:11,avena:12};
+const SWAPS=[
+['🫒','Aceite de oliva','Sigue siendo la mejor opción y se consigue en supermercados. Para ahorrar: canola para cocinar y aguacate como grasa del día. Evita freír con manteca o aceite de palma.'],
+['🫘','Garbanzos','Chochos (casi el doble de proteína), fréjol, lenteja, arveja o haba.'],
+['🐟','Caballa, boquerón, sardina fresca','Sardina o macarela en lata (en agua o tomate), pinchagua y albacora. Corvina y dorado como pescado blanco.'],
+['🌾','Bulgur, cuscús, pasta integral','Quinua, mote, arroz de cebada, avena, arroz integral o fideo integral.'],
+['🥖','Pan integral mediterráneo','Pan integral o tortilla de maíz. El verde y la yuca cuentan como harina: cocinados o asados, no fritos.'],
+['🌰','Almendras y nueces','Maní natural sin sal, pepas de zambo o sacha inchi.'],
+['🧀','Queso feta, mozzarella','Queso fresco o quesillo, en poca cantidad porque son salados.'],
+['🥛','Yogur griego','Yogur natural sin azúcar (revisa que la etiqueta no diga azúcar añadida).'],
+['🫐','Frutos rojos','Mora, uvilla, frutilla, mortiño. Además: babaco, papaya, naranjilla y tomate de árbol.'],
+['🥬','Berenjena, calabacín, espinaca','Zambo, zapallo, zuquini, vainita, acelga y hoja de nabo.'],
+['🌿','Albahaca y orégano','Culantro, perejil, orégano y ajo. Achiote casero para dar color, sin manteca.'],
+['🍷','Vino tinto','No hace falta. Si no bebes, no empieces por la dieta: mejor agua o aguas aromáticas sin azúcar.']
+];
+
+const LOC0=['Si no hay: las verduras y frutas de temporada de tu zona.','Si no hay: aceite de girasol alto oleico o de aguacate.','Si no hay: frijoles, porotos, habas, maíz o avena.','Si no hay: pescado local, o sardinas y atún en lata.','Si no hay: maní, almendras o semillas de girasol.','Mejor en porciones pequeñas y caseras.'];
 const TIP={adult:'En cada comida, incluye una fuente de proteína (pescado, legumbres o yogur), verduras y fibra. Cuida el calcio y la vitamina D, y toma agua durante el día aunque no tengas sed.',kid:'Prueba muchos colores y un alimento nuevo cada semana. Porciones pequeñas, agua como bebida principal y frutos secos siempre troceados.'};
 const PER={adult:['Aportan fibra, potasio y vitaminas. Procura varias porciones al día.','Mejor aceite de oliva virgen extra, en crudo o a fuego medio.','Dan proteína vegetal y fibra, y sacian.','Aporta proteína y omega-3; ayuda a mantener el músculo.','Un puñado pequeño al día; el yogur suma calcio y proteína.','Pocas veces, con poca sal y poco azúcar añadido.'],kid:['Ayudan a crecer y a tener energía. ¡Que haya varios colores!','Un chorrito en la comida es suficiente.','Dan energía para jugar y estudiar.','Ayuda a crecer; revisa que no tenga espinas.','Frutos secos siempre troceados; el yogur da calcio para los huesos.','Solo en ocasiones y en porciones pequeñas.']};
 const GEN='La dieta mediterránea se basa en verduras, frutas, legumbres, cereales integrales, pescado y aceite de oliva, y se puede adaptar a lo que se produce cerca de ti.';
 const TIP2={kid:'En niños y adolescentes la evidencia es más limitada que en adultos, pero ayuda a crear buenos hábitos: variedad de colores, agua como bebida principal y un alimento nuevo cada semana.',adult:'En adultos está la evidencia más sólida: se asocia con menos riesgo cardiovascular y de diabetes. Prioriza verduras, legumbres, pescado y aceite de oliva.',senior:'En mayores se asocia con un envejecimiento más saludable, aunque no demuestra causa y efecto. Cuida la proteína, el calcio, la vitamina D y la hidratación.'};
-const RN={med:'Mediterráneo y Europa',latam:'América Latina',nam:'Norteamérica',afr:'África',asia:'Asia',oce:'Oceanía'};
+const RN={ecu:'Ecuador',med:'Mediterráneo y Europa',latam:'América Latina',nam:'Norteamérica',afr:'África',asia:'Asia',oce:'Oceanía'};
 const REG={
+ecu:['zambo, zapallo, acelga, vainita, brócoli, tomate riñón y frutas como babaco, mora, papaya y naranjilla.','aguacate a diario; aceite de oliva o canola para cocinar, sin manteca ni aceite de palma para freír.','chochos, fréjol, lenteja, arveja, haba, quinua, mote y avena.','sardina o macarela en lata, pinchagua, albacora y corvina.','maní natural, pepas de zambo, sacha inchi y yogur natural sin azúcar.','fritada, embutidos, colas y dulces: pocas veces.'],
 med:['verduras y frutas de temporada de tu zona.','aceite de oliva; en el norte, también colza.','lentejas, garbanzos, habas, pan y pasta integral.','sardinas, caballa, boquerones y pescado local.','almendras, avellanas, nueces y yogur.','pocas veces y en porciones pequeñas.'],
 latam:['aguacate, papaya, tomate, calabaza, hojas verdes y frutas locales.','aguacate y aceites vegetales como oliva o canola.','frijoles, lentejas, maíz, quinua y plátano verde.','pescado local, sardinas o atún en lata.','maní y semillas de girasol o de calabaza.','pocas veces y en porciones pequeñas.'],
 nam:['verduras y frutas de temporada, frescas o congeladas.','aceite de oliva o de canola.','frijoles, lentejas, avena y granos integrales.','salmón, trucha, sardinas o atún en lata.','almendras, nueces, maní y yogur natural.','pocas veces y en porciones pequeñas.'],
 afr:['hojas verdes, tomate, calabaza, mango y frutas locales.','aceite de oliva donde haya; si no, de maní o de girasol.','frijoles, lentejas, garbanzos, mijo, sorgo y cereales integrales.','pescado fresco o seco local y sardinas.','maní, ajonjolí y otras semillas.','pocas veces y en porciones pequeñas.'],
 asia:['verduras de hoja, rábano, berenjena y frutas locales.','aceite de oliva, canola o ajonjolí.','lentejas, soja, tofu, garbanzos, arroz integral o mijo.','pescado y mariscos locales.','almendras, maní, ajonjolí y yogur.','pocas veces y en porciones pequeñas.'],
 oce:['verduras y frutas de temporada de tu zona.','aceite de oliva o de canola.','legumbres, avena y granos integrales.','pescado local de pesca sostenible, sardinas o atún en lata.','macadamia, almendras y yogur natural.','pocas veces y en porciones pequeñas.']};
-let mode='adult',age=null,region='med',tab='home',open=null,name='',ready=false;
+let mode='adult',age=null,region='ecu',tab='home',open=null,name='',ready=false,diet=null,ftag='all',dopen=null;
 const PH=['verduras','aceite','legumbres','pescado','frutos-secos','dulces'];
 function tap(el){document.querySelectorAll('.tile.open').forEach(t=>t!==el&&t.classList.remove('open'));el.classList.toggle('open');buzz()}
 function eatView2(){const n=eaten.size,N=FOODS.length;let h=`<p class="prog">Hoy has comido ${n} de ${N} grupos</p><div class="bar"><i style="width:${n/N*100}%"></i></div><p class="sub">Pasa el cursor o toca una foto para ver más.</p><div class="grid">`;FOODS.forEach((f,i)=>{h+=`<div class="tile ${eaten.has(i)?'on':''}" style="--c:var(${f.c});--on:var(${f.c}-on)" role="button" tabindex="0" onclick="tap(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tap(this)}"><span class="big-e">${f.e}</span><img src="fotos/${PH[i]}.jpg" alt="${f.t}" loading="lazy" onerror="this.remove()"><span class="cap">${f.t}${eaten.has(i)?' ✓':''}</span><div class="ov"><div>${f.a}</div><div style="color:var(--olive);font-weight:700;margin-top:6px">${age?'Para ti: '+PER[age==='kid'?'kid':'adult'][i]:''}</div><div style="color:var(--sea);margin-top:6px">En tu región: ${REG[region][i]}</div><button class="opt" onclick="event.stopPropagation();eat(${i})">${eaten.has(i)?'Quitar de hoy':'Lo comí hoy'}</button></div></div>`});return h+'</div>'}
@@ -129,7 +177,7 @@ const eaten=new Set(),steps={};
 const kid=()=>false;
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 function setMode(m){mode=m;buzz();render()}
-function setTab(t){tab=t;open=null;buzz();render();window.scrollTo(0,0)}
+function setTab(t){tab=t;open=null;dopen=null;buzz();render();window.scrollTo(0,0)}
 function eat(i){eaten.has(i)?eaten.delete(i):eaten.add(i);buzz();render()}
 function openR(i){open=i;steps[i]=steps[i]||[];buzz();render();window.scrollTo(0,0)}
 function step(r,j){const a=steps[r];a[j]=!a[j];buzz();render()}
@@ -139,29 +187,49 @@ function eatView(){
  FOODS.forEach((f,i)=>{h+=`<button class="card ${eaten.has(i)?'on':''}" style="--c:var(${f.c});--on:var(${f.c}-on)" aria-pressed="${eaten.has(i)}" onclick="eat(${i})"><span class="em">${f.e}</span><span style="flex:1"><b>${f.t}</b><span class="d">${kid()?f.k:f.a}</span><span class="loc" style="color:var(--olive)">${age?'Para ti: '+PER[age==='kid'?'kid':'adult'][i]:''}</span><span class="loc">En tu región: ${REG[region][i]}</span></span><span class="tick">${eaten.has(i)?'✓':''}</span></button>`});
  return h+'</div>';
 }
+function tags(r){return r.tags.map(t=>`<span class="tg" style="--c:var(${t==='hipo'?'--terra':t==='longe'?'--sea':'--sun'})">${TAGN[t]}</span>`).join('')}
+function setF(t){ftag=t;buzz();render()}
 function cookView(){
  if(open===null){
-  let h=`<p class="sub">${kid()?'¿Qué cocinamos hoy?':'Tres recetas sin fuego ni cuchillo, fáciles para todos.'}</p><div class="grid">`;
-  RECS.forEach((r,i)=>{h+=`<button class="card" style="--c:var(${r.c})" onclick="openR(${i})"><span class="em">${r.e}</span><span style="flex:1"><b>${r.t}</b><span class="d">${r.m} · ✋ sin fuego ni cuchillo</span></span><span aria-hidden="true">›</span></button>`});
+  const list=RECS.map((r,i)=>[r,i]).filter(([r])=>ftag==='all'||r.tags.includes(ftag));
+  let h=`<p class="sub">${RECS.length} recetas con ingredientes que se consiguen en Ecuador. Las calorías son aproximadas, por porción.</p><div class="chips">${[['all','Todas'],['hipo','Hipocalóricas'],['longe','Longevidad'],['sinfuego','Sin fuego']].map(([k,l])=>`<button class="chip" aria-pressed="${ftag===k}" onclick="setF('${k}')">${l}</button>`).join('')}</div><div class="grid">`;
+  list.forEach(([r,i])=>{h+=`<button class="card" style="--c:var(${r.c})" onclick="openR(${i})"><span class="em">${r.e}</span><span style="flex:1"><b>${r.t}</b><span class="d">${r.m} · ~${r.k} kcal</span><br>${tags(r)}</span><span aria-hidden="true">›</span></button>`});
   return h+'</div>';
  }
  const r=RECS[open],d=steps[open],k=d.filter(Boolean).length,all=k===r.s.length;
- let h=`<button class="back" onclick="open=null;render()">‹ Recetas</button><h2 style="margin:0">${r.e} ${r.t}</h2><div class="ing"><h3>${kid()?'Necesitamos':'Ingredientes'}</h3>${r.ing}</div><div class="bar"><i style="width:${k/r.s.length*100}%"></i></div><div class="grid">`;
- r.s.forEach((s,j)=>{h+=`<button class="card ${d[j]?'done':''}" style="--c:var(${r.c});--on:var(${r.c}-on)" aria-pressed="${!!d[j]}" onclick="step(${open},${j})"><span class="num">${d[j]?'✓':j+1}</span><b style="margin:0">${kid()?s[1]:s[0]}</b></button>`});
+ let h=`<button class="back" onclick="open=null;render()">‹ Recetas</button><h2 style="margin:0">${r.e} ${r.t}</h2><p class="kc">${r.m} · ${r.p} ${r.p>1?'porciones':'porción'} · ~${r.k} kcal por porción</p><div style="--c:var(${r.c})">${tags(r)}</div><div class="ing"><h3>Ingredientes</h3>${r.ing}</div><div class="ing" style="border-color:var(--sun)"><h3>🇪🇨 Sustitutos y consejos</h3>${r.sus}</div><div class="bar"><i style="width:${k/r.s.length*100}%"></i></div><div class="grid">`;
+ r.s.forEach((s,j)=>{h+=`<button class="card ${d[j]?'done':''}" style="--c:var(${r.c});--on:var(${r.c}-on)" aria-pressed="${!!d[j]}" onclick="step(${open},${j})"><span class="num">${d[j]?'✓':j+1}</span><b style="margin:0">${s}</b></button>`});
  h+='</div>';
- if(all)h+=`<div class="fin">${kid()?'¡Lo lograste! 🎉 ¡A comer!':'¡Buen provecho! 🍽️'}</div>`;
+ if(all)h+=`<div class="fin">¡Buen provecho! 🍽️</div>`;
+ return h;
+}
+function goR(i){tab='cook';openR(i)}
+function pickD(id){diet=diet===id?null:id;buzz();render()}
+function dietView(){
+ if(dopen==='swaps'){let h=`<button class="back" onclick="dopen=null;render()">‹ Dietas</button><h2 style="margin:0 0 6px">🇪🇨 Ingredientes de aquí</h2><p class="sub">Lo mediterráneo que cuesta encontrar, y qué usar en Ecuador.</p><div class="ing">`;
+  SWAPS.forEach(([e,a,b])=>{h+=`<div class="sw"><span class="em">${e}</span><span><b>${a}</b><br><span class="d">${b}</span></span></div>`});return h+'</div>'}
+ if(dopen!==null){const D=DIETS.find(x=>x.id===dopen);let h=`<button class="back" onclick="dopen=null;render()">‹ Dietas</button><h2 style="margin:0">${D.e} ${D.t}</h2><p class="sub">${D.d}</p>
+  <button class="big" style="--c:var(${D.c})" onclick="pickD('${D.id}')">${diet===D.id?'✓ Es tu dieta (toca para quitarla)':'Elegir como mi dieta'}</button>
+  <div class="ing"><h3>🍽️ Tu plato</h3>${D.plato}</div>
+  <div class="ing"><h3>✅ Prioriza</h3><ul>${D.pri.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="ing"><h3>✋ Limita</h3><ul>${D.lim.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="ing"><h3>📅 Un día de ejemplo</h3>${D.dia.map(([m,t,r])=>`<div class="row"><span><b>${m}</b><br><span class="d">${t}</span></span>${r!==null?`<a href="#" onclick="event.preventDefault();goR(${RECIDX[r]})">Receta ›</a>`:''}</div>`).join('')}</div>
+  <div class="ing"><h3>🔬 Qué dice la evidencia</h3><span class="d">${D.ev}</span></div>`;return h}
+ let h=`<p class="sub">Tres formas de comer mediterráneo con ingredientes de Ecuador.</p><div class="grid">`;
+ DIETS.forEach(D=>{h+=`<button class="card ${diet===D.id?'on':''}" style="--c:var(${D.c});--on:var(${D.c}-on)" onclick="dopen='${D.id}';buzz();render();window.scrollTo(0,0)"><span class="em">${D.e}</span><span style="flex:1"><b>${D.t}</b><span class="d">${D.d}</span></span><span class="tick">${diet===D.id?'✓':''}</span></button>`});
+ h+=`<button class="card" style="--c:var(--sun)" onclick="dopen='swaps';buzz();render();window.scrollTo(0,0)"><span class="em">🇪🇨</span><span style="flex:1"><b>Ingredientes de aquí</b><span class="d">Qué usar en lugar de lo mediterráneo difícil de encontrar.</span></span><span aria-hidden="true">›</span></button></div>`;
  return h;
 }
 function start(){const n=document.getElementById('nm').value.trim();if(!n){document.getElementById('nm').focus();return}nameRaw=n;name=esc(n);ready=true;tab='home';buzz();render()}
 function welcome(){return `<h1>🫒 Bienvenido</h1><p class="sub">Tu ayuda de alimentación, paso a paso.</p><label class="lbl" for="nm">¿Cómo te llamas?</label><input id="nm" class="inp" autocomplete="given-name" maxlength="20"><button class="big" style="--c:var(--olive)" onclick="start()">Empezar</button>`}
-function homeView(){return `<h2 style="margin:4px 0 18px">${kid()?`¡Hola, ${name}! ¿Qué hacemos hoy?`:`Hola, ${name}. ¿Qué quieres hacer hoy?`}</h2>${profileCard()}<button class="big" style="--c:var(--olive)" onclick="setTab('eat')"><span style="font-size:1.6em">🍅</span>${kid()?'Probar comidas':'Ver qué comer'}</button><button class="big" style="--c:var(--terra)" onclick="setTab('cook')"><span style="font-size:1.6em">🍳</span>${kid()?'Cocinar':'Preparar una receta'}</button>`}
+function homeView(){return `<h2 style="margin:4px 0 18px">${kid()?`¡Hola, ${name}! ¿Qué hacemos hoy?`:`Hola, ${name}. ¿Qué quieres hacer hoy?`}</h2>${profileCard()}<button class="big" style="--c:var(--olive)" onclick="setTab('eat')"><span style="font-size:1.6em">🍅</span>${kid()?'Probar comidas':'Ver qué comer'}</button><button class="big" style="--c:var(--terra)" onclick="setTab('cook')"><span style="font-size:1.6em">🍳</span>${kid()?'Cocinar':'Preparar una receta'}</button><button class="big" style="--c:var(--sea)" onclick="setTab('diet')"><span style="font-size:1.6em">${diet?DIETS.find(x=>x.id===diet).e:'📋'}</span>${diet?'Mi dieta: '+DIETS.find(x=>x.id===diet).t:'Ver dietas'}</button>`}
 // Guarda tu nombre, tu perfil y lo que comiste hoy en este teléfono
 const K='mediterraneo.';let nameRaw='';
 const hoy=()=>new Date().toLocaleDateString('sv');
 let dia=hoy();
-function load(){try{const p=JSON.parse(localStorage.getItem(K+'perfil')||'null');if(p&&p.name){nameRaw=p.name;name=esc(p.name);ready=!!p.ready;age=p.age||null;if(p.region&&REG[p.region])region=p.region}
+function load(){try{const p=JSON.parse(localStorage.getItem(K+'perfil')||'null');if(p&&p.name){nameRaw=p.name;name=esc(p.name);ready=!!p.ready;age=p.age||null;if(p.region&&REG[p.region])region=p.region;if(p.diet&&DIETS.some(x=>x.id===p.diet))diet=p.diet}
 const h=JSON.parse(localStorage.getItem(K+'hoy')||'null');if(h&&h.d===dia&&Array.isArray(h.e))h.e.forEach(i=>{if(i>=0&&i<FOODS.length)eaten.add(i)})}catch(e){}}
-function save(){try{localStorage.setItem(K+'perfil',JSON.stringify({name:nameRaw,ready,age,region}));localStorage.setItem(K+'hoy',JSON.stringify({d:dia,e:[...eaten]}))}catch(e){}}
+function save(){try{localStorage.setItem(K+'perfil',JSON.stringify({name:nameRaw,ready,age,region,diet}));localStorage.setItem(K+'hoy',JSON.stringify({d:dia,e:[...eaten]}))}catch(e){}}
 function render(){
  if(hoy()!==dia){dia=hoy();eaten.clear()}
  save();
@@ -171,9 +239,9 @@ function render(){
  <h1>${kid()?'Comida del Mediterráneo 🌊':'Dieta mediterránea'}</h1>
  <p class="sub">${kid()?'¡Vamos a probar y a cocinar!':'Comer bien, con sabor y sin complicaciones.'}</p>
  
- ${tab==='home'?homeView():tab==='eat'?eatView2():cookView()}
+ ${tab==='home'?homeView():tab==='eat'?eatView2():tab==='diet'?dietView():cookView()}
  <p class="note">Basado en revisiones científicas recientes; es información general y no sustituye el consejo de un profesional de la salud.</p>
- <nav class="nav"><button aria-current="${tab==='home'?'page':'false'}" onclick="setTab('home')">${kid()?'🏠 Inicio':'Inicio'}</button><button aria-current="${tab==='eat'?'page':'false'}" onclick="setTab('eat')">${kid()?'🍅 Comer':'Qué comer'}</button><button aria-current="${tab==='cook'?'page':'false'}" onclick="setTab('cook')">${kid()?'🍳 Cocinar':'Recetas'}</button></nav>`;
+ <nav class="nav"><button aria-current="${tab==='home'?'page':'false'}" onclick="setTab('home')">${kid()?'🏠 Inicio':'Inicio'}</button><button aria-current="${tab==='eat'?'page':'false'}" onclick="setTab('eat')">${kid()?'🍅 Comer':'Qué comer'}</button><button aria-current="${tab==='diet'?'page':'false'}" onclick="setTab('diet')">Dietas</button><button aria-current="${tab==='cook'?'page':'false'}" onclick="setTab('cook')">${kid()?'🍳 Cocinar':'Recetas'}</button></nav>`;
 }
 load();
 render();
