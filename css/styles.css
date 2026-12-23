@@ -359,3 +359,93 @@ main { padding-top: 14px; }
 .prog.baja { color: var(--warn); }
 .graf { background: var(--surface-2); border-radius: 16px; padding: 12px 12px 10px; margin: 4px 0 14px; }
 .graf svg { width: 100%; height: auto; display: block; margin: 6px 0; }
+
+/* ===== Sobrio en fondo blanco (v0.14) =====
+   Misma paleta (café #33150F, dorado #EEB031, petróleo #104756, óxido #9E550D, verde grisáceo #64766C),
+   pero con fondo blanco, líneas finas en lugar de sombras y el color reservado para lo que se toca o importa.
+   Zonas táctiles de 44 px o más. El modo oscuro conserva sus colores. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f4f1;
+  --line: #ebe6e0;
+  --muted: #6e625c;
+  --accent-soft: #edf3f4;
+  --ok: #64766c;
+  --ok-soft: #f1f4f2;
+  --shadow: none;
+  --radius: 18px;
+}
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar h1 { font-family: inherit; font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
+.topbar h1::after { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--accent-2); margin-top: 6px; }
+.card { box-shadow: none; border: 1px solid var(--line); padding: 18px; }
+.card h2, .sec-sub, .card h3, .sheet h3, .meal-head h3 { font-family: inherit; font-weight: 700; letter-spacing: -.01em; }
+.card h2 { font-size: 18px; }
+.stat .value, .stat.hero .value { font-family: inherit; font-weight: 700; }
+.stat.hero { background: var(--accent-soft); }
+.meal-head { background: transparent; border-bottom: 1px solid var(--line); }
+.kind-note, .aviso, .sug, .marca { background: var(--accent-soft); box-shadow: none; }
+.marca { border-color: transparent; }
+.btn { min-height: 52px; border-radius: 14px; font-weight: 650; letter-spacing: .01em; }
+.btn:active, .chip:active, .seg button:active, .tabbar button:active { transform: scale(.97); }
+.btn.small, .ej-pie .btn.small, .sug .btn { min-height: 44px; }
+.btn.ghost { border: 1px solid var(--line); background: var(--surface); }
+.chip { min-height: 44px; padding: 0 16px; background: var(--surface); }
+.chip.on, .seg button.on { box-shadow: inset 0 -3px 0 var(--accent-2); }
+.seg button { min-height: 44px; }
+.del { width: 44px; height: 44px; }
+.icon-btn { border: 1px solid var(--line); background: var(--surface); }
+.tset { border-radius: 14px; }
+.tset .th { background: var(--surface); border-bottom: 1px solid var(--line); }
+.tset input { min-height: 48px; background: var(--surface); }
+.tset input:focus { background: var(--surface); }
+.ant, .graf { background: var(--surface-2); }
+.check { width: 46px; height: 46px; }
+.bru .card.hecho { background: var(--surface); border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); box-shadow: inset 4px 0 0 var(--ok); }
+.tabbar { background: color-mix(in srgb, var(--surface) 96%, transparent); }
+.tabbar button.on::before { background: var(--accent-soft); }
+.tabbar button.on { color: var(--accent); }
+.tabbar button.on span { font-weight: 700; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tset input { background: var(--surface-2); } }
+:root[data-theme="dark"] .tset input { background: var(--surface-2); }
+@media (prefers-reduced-motion: reduce) { .btn:active, .chip:active, .seg button:active, .tabbar button:active { transform: none; } }
+
+/* ===== Más color sobre blanco (v0.14) =====
+   Cada sección tiene su color de la paleta en la cabecera y en los detalles:
+   Peso y Ajustes azul petróleo, Comida y Revisión óxido, Planes y Mewing verde grisáceo, Entreno café suave (#8F6E5E)
+   y Yoga celeste intenso (#1A7F94, el de la hoja turquesa de la paleta), cada color en uno o dos lugares.
+   La barra de abajo marca la sección con dorado. Solo en modo claro. */
+body { --sec: #104756; --sec-soft: #eaf1f3; }
+body[data-sec="comida"], body[data-sec="revision"] { --sec: #9e550d; --sec-soft: #fcefe3; }
+body[data-sec="planes"], body[data-sec="mewing"] { --sec: #64766c; --sec-soft: #eef2ef; }
+body[data-sec="entreno"] { --sec: #8f6e5e; --sec-soft: #f7f2ef; }
+body[data-sec="yoga"] { --sec: #1a7f94; --sec-soft: #e8f4f6; }
+:root[data-theme="light"] .topbar { background: var(--sec); border-bottom: 0; color: #ffffff; padding-bottom: 14px; }
+:root[data-theme="light"] .topbar .sub { color: rgba(255, 255, 255, .82); }
+:root[data-theme="light"] .topbar .sub b { color: #eeb031; }
+:root[data-theme="light"] .topbar h1::after { background: #eeb031; }
+:root[data-theme="light"] .topbar .icon-btn { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .35); color: #ffffff; }
+:root[data-theme="light"] .card h2 { color: var(--sec); }
+:root[data-theme="light"] .card { border-top: 3px solid var(--sec); }
+:root[data-theme="light"] .stat.hero { background: var(--sec); color: #ffffff; }
+:root[data-theme="light"] .stat.hero .value, :root[data-theme="light"] .stat.hero .label, :root[data-theme="light"] .stat.hero small { color: #ffffff; }
+:root[data-theme="light"] .stat { background: var(--sec-soft); }
+:root[data-theme="light"] .chip { border-color: color-mix(in srgb, var(--sec) 30%, var(--line)); color: var(--sec); }
+:root[data-theme="light"] .chip.on { background: var(--sec); color: #ffffff; border-color: var(--sec); box-shadow: inset 0 -3px 0 #eeb031; }
+:root[data-theme="light"] .btn.ghost { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+:root[data-theme="light"] .sug { background: #fcf1d6; border-left: 4px solid #eeb031; }
+:root[data-theme="light"] .sug-k { color: #9e550d; }
+:root[data-theme="light"] .kind-note, :root[data-theme="light"] .aviso { background: var(--sec-soft); border-left: 4px solid var(--sec); }
+:root[data-theme="light"] .tset .th { background: var(--sec); color: #ffffff; border-bottom: 0; }
+:root[data-theme="light"] .tset .sn { color: #9e550d; }
+:root[data-theme="light"] .bru .ej-meta { color: #9e550d; }
+:root[data-theme="light"] .bru .card.hecho { border-top-color: var(--ok); }
+:root[data-theme="light"] .meal-head { background: var(--sec-soft); }
+:root[data-theme="light"] .ant { background: #eef2ef; }
+:root[data-theme="light"] .tabbar button.on { color: #4a3129; }
+:root[data-theme="light"] .tabbar button.on::before { background: #eeb031; }
+
+/* Texto café más suave en modo claro (sigue con contraste alto) */
+:root[data-theme="light"] { --text: #4a3129; }
