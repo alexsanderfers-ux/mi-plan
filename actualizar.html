@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actualizar Evolución</title>
+  <meta name="theme-color" content="#104756">
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #ffffff; color: #4a3129;
+      font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .caja { max-width: 420px; padding: 28px 22px; text-align: center; }
+    h1 { font-size: 24px; margin: 0 0 6px; color: #104756; }
+    .raya { width: 28px; height: 3px; border-radius: 2px; background: #eeb031; margin: 0 auto 16px; }
+    a { display: inline-block; margin-top: 18px; min-height: 48px; line-height: 48px; padding: 0 22px; border-radius: 14px;
+      background: #104756; color: #ffffff; text-decoration: none; font-weight: 650; }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Actualizando Evolución</h1>
+    <div class="raya"></div>
+    <p id="msg">Borrando la copia vieja guardada en el teléfono. Tus registros no se tocan.</p>
+    <a href="./" id="ir">Abrir Evolución</a>
+  </div>
+  <script>
+    /* Borra solo el service worker y las cachés de Evolución (las de Mediterráneo no se tocan)
+       y vuelve a abrir la app desde internet. Los datos viven en localStorage y no se borran. */
+    (async () => {
+      const msg = document.getElementById('msg');
+      try {
+        if ('serviceWorker' in navigator) {
+          const base = new URL('./', location.href).href;
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.filter(r => r.scope === base).map(r => r.unregister()));
+        }
+        if (window.caches) {
+          const ks = await caches.keys();
+          await Promise.all(ks.filter(k => k.startsWith('evolucion-')).map(k => caches.delete(k)));
+        }
+        msg.textContent = 'Listo. Abriendo la versión nueva…';
+        setTimeout(() => location.replace('./?v=' + Date.now()), 800);
+      } catch (e) {
+        msg.textContent = 'No se pudo borrar la copia vieja. Toca el botón para abrir la app.';
+      }
+    })();
+  </script>
+</body>
+</html>
