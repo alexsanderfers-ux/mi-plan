@@ -126,6 +126,41 @@
     main.innerHTML = `<div class="card soon"><div class="em">🛠️</div><h3>Siguiente fase</h3><p class="muted">${h(txt)}</p><p class="small muted">Los datos ya están cargados desde tus Excel.</p></div>`;
   }
 
+  async function buscarActualizacion() {
+    const reg = App.swReg;
+    if (!reg) return toast('Abre la app desde internet para buscar actualizaciones');
+    toast('Buscando…');
+    try { await reg.update(); } catch (e) { return toast('Sin conexión. Inténtalo con internet.'); }
+    setTimeout(() => {
+      const sw = reg.waiting || reg.installing;
+      if (sw) { App.recargarYa = true; toast('Instalando la versión nueva…'); const go = () => sw.postMessage('activar'); if (sw.state === 'installed') go(); else sw.addEventListener('statechange', () => { if (sw.state === 'installed') go(); }); }
+      else toast('Ya tienes la última versión');
+    }, 1500);
+  }
+
+  /* ---------- Engranaje: menú de opciones rápido ---------- */
+  function opciones() {
+    const tema = Store.get('tema', 'light');
+    hoja(`<h3 style="margin:4px 0 2px">Opciones</h3>
+      <p class="small muted" style="margin:0 0 14px">Versión instalada: <b>v${window.APP_VERSION || ''}</b></p>
+      <button class="btn block" id="o-update">Buscar actualización</button>
+      <div style="height:10px"></div>
+      <div class="small muted" style="margin:0 0 6px">Tema</div>
+      <div class="seg" id="o-tema">${['light', 'auto', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ auto: 'Automático', light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
+      <div style="height:14px"></div>
+      <button class="btn ghost block" id="o-todos">Todos los ajustes</button>
+      <div style="height:8px"></div>
+      <a class="btn ghost block" href="actualizar.html" style="display:grid;place-items:center;text-decoration:none">Forzar la versión nueva</a>
+      <p class="small muted" style="margin:8px 2px 0">Si la app no se actualiza sola: borra la copia vieja y la vuelve a abrir. Tus registros no se tocan.</p>`, sh => {
+      sh.querySelector('#o-update').onclick = buscarActualizacion;
+      sh.querySelector('#o-todos').onclick = () => { cerrarHoja(); ir('ajustes'); };
+      sh.querySelectorAll('#o-tema button').forEach(b => b.onclick = () => {
+        Store.set('tema', b.dataset.t); aplicarTema();
+        sh.querySelectorAll('#o-tema button').forEach(x => x.classList.toggle('on', x === b));
+      });
+    });
+  }
+
   /* ---------- Vista de ajustes ---------- */
   registrar('ajustes', main => {
     const a = ajustes();
@@ -218,17 +253,7 @@
       toast('Ajustes guardados');
     };
     $('#reset', main).onclick = () => { Store.set('ajustes', {}); ir('ajustes'); toast('Valores del Excel restaurados'); };
-    $('#b-update', main).onclick = async () => {
-      const reg = App.swReg;
-      if (!reg) return toast('Abre la app desde internet para buscar actualizaciones');
-      toast('Buscando…');
-      try { await reg.update(); } catch (e) { return toast('Sin conexión. Inténtalo con internet.'); }
-      setTimeout(() => {
-        const sw = reg.waiting || reg.installing;
-        if (sw) { toast('Instalando la versión nueva…'); const go = () => sw.postMessage('activar'); if (sw.state === 'installed') go(); else sw.addEventListener('statechange', () => { if (sw.state === 'installed') go(); }); }
-        else toast('Ya tienes la última versión');
-      }, 1500);
-    };
+    $('#b-update', main).onclick = buscarActualizacion;
     $('#b-xlsx', main).onclick = () => Store.exportarExcel();
     $('#b-json', main).onclick = () => { Store.exportarRespaldo(); ir('ajustes'); };
     $('#b-imp', main).onchange = async e => {
@@ -267,7 +292,7 @@
     nav.innerHTML = SECCIONES.map(s => `<button data-id="${s.id}" aria-label="${s.titulo}">${icono(s.id)}<span>${s.titulo}</span></button>`).join('');
     nav.onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.id); };
     $('#btn-ajustes').innerHTML = icono('ajustes');
-    $('#btn-ajustes').onclick = () => ir('ajustes');
+    $('#btn-ajustes').onclick = opciones;
     ir(location.hash.slice(1) || Store.get('ultimaSeccion', 'peso'));
     recordarRespaldo();
   }
