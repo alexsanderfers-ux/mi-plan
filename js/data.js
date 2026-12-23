@@ -2739,7 +2739,7 @@ window.DATA = {
  "rutina": [
   {
    "dia": "Lunes",
-   "grupo": "Empuje: pecho, hombro, tríceps",
+   "grupo": "Empuje: pecho, hombro, tríceps y bíceps",
    "ejercicios": [
     {
      "id": "v2-sab-press-plano-con-mancuernas",
@@ -2764,13 +2764,6 @@ window.DATA = {
       null,
       null
      ]
-    },
-    {
-     "id": "v3-lun-press-declinado-mancuernas",
-     "nombre": "Press declinado con mancuernas",
-     "series": "3×8-12",
-     "clave": "Bajada lenta, codos a 45°",
-     "historial": []
     },
     {
      "id": "v3-lun-fondos-inclinados",
@@ -2798,6 +2791,13 @@ window.DATA = {
      "nombre": "Extensión de tríceps sobre la cabeza en polea, de rodillas",
      "series": "3×10-12",
      "clave": "Codos apoyados en el banco y cadera atrás; baja la cuerda detrás de la cabeza hasta estirar y extiende sin mover los codos. Alterna con la elevación lateral en polea",
+     "historial": []
+    },
+    {
+     "id": "v9-lun-curl-inclinado",
+     "nombre": "Curl inclinado con mancuernas",
+     "series": "3×8-12",
+     "clave": "Banco a 45° y brazos colgando detrás del cuerpo; sube sin adelantar los codos y baja lento hasta estirar el bíceps",
      "historial": []
     }
    ]
@@ -2833,17 +2833,17 @@ window.DATA = {
      "historial": []
     },
     {
-     "id": "v8-mar-remo-maquina",
-     "nombre": "Remo en máquina",
+     "id": "v9-mar-remo-lineal-inclinado",
+     "nombre": "Remo lineal inclinado en máquina",
      "series": "3×8-12",
-     "clave": "Pecho apoyado en la almohadilla; lleva los codos atrás y aprieta la espalda 1 s",
+     "clave": "Pecho apoyado en la almohadilla y pies firmes en la plataforma; tira de las asas llevando los codos atrás, aprieta la espalda 1 s y baja lento",
      "historial": []
     },
     {
      "id": "v3-pajaros-una-mano",
      "nombre": "Pájaros a una mano",
      "series": "3×8-12 c/lado",
-     "clave": "Hombro posterior; empieza por el izquierdo",
+     "clave": "Hombro posterior. Sentado al borde del banco e inclinado al frente, abre el brazo hacia el lado con el codo un poco flexionado, sin girar el torso; empieza por el izquierdo",
      "historial": []
     },
     {
@@ -2951,8 +2951,8 @@ window.DATA = {
     {
      "id": "v3-jue-press-mancuernas-pesado",
      "nombre": "Press con mancuernas pesado",
-     "series": "3×8-12",
-     "clave": "El peso más alto que domines con buena técnica",
+     "series": "3×6-8",
+     "clave": "Para fuerza: el peso más alto que domines con buena técnica. Descansa 3 min entre series",
      "historial": []
     },
     {
@@ -2966,7 +2966,7 @@ window.DATA = {
      "id": "v3-vie-remo",
      "nombre": "Remo en máquina",
      "series": "3×8-12",
-     "clave": "Pecho apoyado en la almohadilla; lleva los codos atrás y aprieta la espalda 1 s",
+     "clave": "Sentado, pecho apoyado en la almohadilla; lleva los codos atrás y aprieta la espalda 1 s",
      "historial": []
     },
     {
@@ -2987,14 +2987,14 @@ window.DATA = {
      "id": "v3-pajaros-una-mano-vie",
      "nombre": "Pájaros a una mano",
      "series": "3×8-12 c/lado",
-     "clave": "Hombro posterior; empieza por el izquierdo",
+     "clave": "Hombro posterior. Sentado al borde del banco e inclinado al frente, abre el brazo hacia el lado con el codo un poco flexionado, sin girar el torso; empieza por el izquierdo. Alterna con la extensión de tríceps a un brazo, sin descanso entre los dos",
      "historial": []
     },
     {
-     "id": "v3-jue-triceps-polea",
-     "nombre": "Extensión de tríceps en polea",
-     "series": "3×8-12",
-     "clave": "Codos pegados al cuerpo",
+     "id": "v9-vie-triceps-un-brazo-polea-alta",
+     "nombre": "Extensión de tríceps a un brazo en polea alta",
+     "series": "3×10-12 c/lado",
+     "clave": "De pie e inclinado al frente, toma la polea alta con una mano y deja el codo arriba junto a la cabeza; extiende el brazo hacia abajo y atrás hasta dejarlo recto al costado, sin mover el codo. Empieza por el izquierdo. Alterna con los pájaros a una mano",
      "historial": []
     },
     {
@@ -3013,8 +3013,8 @@ window.DATA = {
     {
      "id": "v3-sab-peso-muerto",
      "nombre": "Peso muerto",
-     "series": "3×8-12",
-     "clave": "Espalda neutra; siente estirar los isquios",
+     "series": "3×6-8",
+     "clave": "Para fuerza: espalda neutra y siente estirar los isquios. Descansa 3 min entre series",
      "historial": []
     },
     {
@@ -3286,12 +3286,15 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 8,
+ "rutinaVersion": 9,
  "rutinaRetirados": {
   "v3-lun-cardio": "Cardio: caminata inclinada o bici suave",
   "v3-mar-cardio": "Cardio: caminata inclinada o bici suave",
   "v3-vie-cardio": "Cardio: caminata inclinada o bici suave",
   "v3-jue-cardio": "Cardio: caminata inclinada o bici suave",
-  "v5-vie-jalon-un-brazo": "Jalón a un brazo en polea alta"
+  "v5-vie-jalon-un-brazo": "Jalón a un brazo en polea alta",
+  "v8-mar-remo-maquina": "Remo en máquina",
+  "v3-jue-triceps-polea": "Extensión de tríceps en polea",
+  "v3-lun-press-declinado-mancuernas": "Press declinado con mancuernas"
  }
 };

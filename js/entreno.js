@@ -79,6 +79,30 @@
       return ['v3-vie-remo', 'v3-jue-elevacion-lateral', 'v5-jue-y-inclinado', 'v5-lun-lateral-polea-un-brazo', 'v5-jue-triceps-sobre-cabeza-rodillas']
         .reduce((x, id) => cambiarEj(x, id, id), r);
     },
+    // v0.13: remo lineal inclinado el martes (el remo en máquina queda el viernes), pájaros sentado inclinado tríceps a un brazo en polea alta el viernes, curl inclinado el lunes y press pesado y peso muerto a 6-8
+    9: r => {
+      const hay = r.some(d => d.ejercicios.some(e => e.id === 'v9-mar-remo-lineal-inclinado'));
+      if (!hay) {
+        const nuevo = delPlan('v9-mar-remo-lineal-inclinado');
+        const conMaquina = r.some(d => d.dia === 'Martes' && d.ejercicios.some(e => e.id === 'v8-mar-remo-maquina'));
+        r = conMaquina ? r.map(d => d.dia !== 'Martes' ? d : { ...d, ejercicios: d.ejercicios.map(e => e.id === 'v8-mar-remo-maquina' ? nuevo : e) })
+          : insertarEj(r, 'Martes', 'v9-mar-remo-lineal-inclinado', 'v5-mar-pullover-maquina');
+      }
+      // Viernes: extensión de tríceps a un brazo en polea alta en lugar de la extensión en polea, alternada con los pájaros
+      if (!r.some(d => d.ejercicios.some(e => e.id === 'v9-vie-triceps-un-brazo-polea-alta'))) {
+        r = r.some(d => d.ejercicios.some(e => e.id === 'v3-jue-triceps-polea'))
+          ? cambiarEj(r, 'v3-jue-triceps-polea', 'v9-vie-triceps-un-brazo-polea-alta')
+          : insertarEj(r, 'Viernes', 'v9-vie-triceps-un-brazo-polea-alta', 'v3-pajaros-una-mano-vie');
+      }
+      // Lunes: curl inclinado con mancuernas en lugar del press declinado (más bíceps)
+      if (!r.some(d => d.ejercicios.some(e => e.id === 'v9-lun-curl-inclinado'))) {
+        r = r.map(d => d.dia !== 'Lunes' ? d : { ...d, ejercicios: d.ejercicios.filter(e => e.id !== 'v3-lun-press-declinado-mancuernas'),
+          grupo: d.grupo === 'Empuje: pecho, hombro, tríceps' ? 'Empuje: pecho, hombro, tríceps y bíceps' : d.grupo });
+        r = insertarEj(r, 'Lunes', 'v9-lun-curl-inclinado', 'v5-jue-triceps-sobre-cabeza-rodillas');
+      }
+      // Fuerza: press pesado del viernes y peso muerto del sábado a 6-8 reps
+      return ['v3-vie-remo', 'v3-pajaros-una-mano', 'v3-pajaros-una-mano-vie', 'v3-jue-press-mancuernas-pesado', 'v3-sab-peso-muerto'].reduce((x, id) => cambiarEj(x, id, id), r);
+    },
   };
   // Pasa tu rutina editada a frecuencia 2 sin perder tus cambios: el jueves descansa y su trabajo va al viernes (torso)
   function moverAFrecuencia2(r) {
