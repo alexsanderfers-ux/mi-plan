@@ -43,7 +43,7 @@
     const guardado = Store.get('ajustes', {});
     return Object.assign(base, guardado, { rangos: Object.assign(base.rangos, guardado.rangos || {}), macros: Object.assign(base.macros, guardado.macros || {}) });
   }
-  const COLOR_SEC = { peso: '#104756', comida: '#9e550d', planes: '#64766c', entreno: '#8f6e5e', yoga: '#1a7f94', mewing: '#64766c', revision: '#9e550d', ajustes: '#104756' };
+  const COLOR_SEC = {}; // un solo color de cabecera: café suave
   function aplicarTema() {
     const t = Store.get('tema', 'light');
     const efectivo = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
@@ -51,7 +51,7 @@
     const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     const meta = document.querySelector('meta[name=theme-color]');
     // En modo claro la barra del teléfono toma el color de la sección (misma paleta que la cabecera)
-    if (meta) meta.content = dark ? '#22120d' : (COLOR_SEC[document.body && document.body.dataset.sec] || '#104756');
+    if (meta) meta.content = dark ? '#22120d' : (COLOR_SEC[document.body && document.body.dataset.sec] || '#8f6e5e');
   }
 
   /* ---------- UI: toast y hoja inferior ---------- */

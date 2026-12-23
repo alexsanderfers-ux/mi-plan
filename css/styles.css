@@ -413,15 +413,10 @@ main { padding-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .btn:active, .chip:active, .seg button:active, .tabbar button:active { transform: none; } }
 
 /* ===== Más color sobre blanco (v0.14) =====
-   Cada sección tiene su color de la paleta en la cabecera y en los detalles:
-   Peso y Ajustes azul petróleo, Comida y Revisión óxido, Planes y Mewing verde grisáceo, Entreno café suave (#8F6E5E)
-   y Yoga celeste intenso (#1A7F94, el de la hoja turquesa de la paleta), cada color en uno o dos lugares.
+   Un solo color principal en todas las secciones: café suave (#8F6E5E) en la cabecera y los detalles,
+   con dorado en la pestaña activa, azul petróleo en los botones y verde grisáceo para lo hecho.
    La barra de abajo marca la sección con dorado. Solo en modo claro. */
-body { --sec: #104756; --sec-soft: #eaf1f3; }
-body[data-sec="comida"], body[data-sec="revision"] { --sec: #9e550d; --sec-soft: #fcefe3; }
-body[data-sec="planes"], body[data-sec="mewing"] { --sec: #64766c; --sec-soft: #eef2ef; }
-body[data-sec="entreno"] { --sec: #8f6e5e; --sec-soft: #f7f2ef; }
-body[data-sec="yoga"] { --sec: #1a7f94; --sec-soft: #e8f4f6; }
+body { --sec: #8f6e5e; --sec-soft: #f7f2ef; }
 :root[data-theme="light"] .topbar { background: var(--sec); border-bottom: 0; color: #ffffff; padding-bottom: 14px; }
 :root[data-theme="light"] .topbar .sub { color: rgba(255, 255, 255, .82); }
 :root[data-theme="light"] .topbar .sub b { color: #eeb031; }
@@ -439,8 +434,8 @@ body[data-sec="yoga"] { --sec: #1a7f94; --sec-soft: #e8f4f6; }
 :root[data-theme="light"] .sug-k { color: #9e550d; }
 :root[data-theme="light"] .kind-note, :root[data-theme="light"] .aviso { background: var(--sec-soft); border-left: 4px solid var(--sec); }
 :root[data-theme="light"] .tset .th { background: var(--sec); color: #ffffff; border-bottom: 0; }
-:root[data-theme="light"] .tset .sn { color: #9e550d; }
-:root[data-theme="light"] .bru .ej-meta { color: #9e550d; }
+:root[data-theme="light"] .tset .sn { color: var(--sec); }
+:root[data-theme="light"] .bru .ej-meta { color: var(--sec); }
 :root[data-theme="light"] .bru .card.hecho { border-top-color: var(--ok); }
 :root[data-theme="light"] .meal-head { background: var(--sec-soft); }
 :root[data-theme="light"] .ant { background: #eef2ef; }
