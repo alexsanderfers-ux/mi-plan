@@ -2,7 +2,7 @@
    Cada vez que publiques cambios, sube el número de VERSION.
    Solo toca sus propias cachés (las que empiezan con "mediterraneo-"), para no afectar a Evolución. */
 const PREFIJO = 'mediterraneo-';
-const VERSION = PREFIJO + 'v1.2.0';
+const VERSION = PREFIJO + 'v1.3.0';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
