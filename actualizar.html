@@ -21,25 +21,31 @@
     <h1>Actualizando Evolución</h1>
     <div class="raya"></div>
     <p id="msg">Borrando la copia vieja guardada en el teléfono. Tus registros no se tocan.</p>
+    <p id="lista" style="font-size:14px;color:#7a6a62;word-break:break-all"></p>
     <a href="./" id="ir">Abrir Evolución</a>
   </div>
   <script>
-    /* Borra solo el service worker y las cachés de Evolución (las de Mediterráneo no se tocan)
-       y vuelve a abrir la app desde internet. Los datos viven en localStorage y no se borran. */
+    /* Borra todos los service workers y cachés guardados de este sitio, menos los de Mediterráneo,
+       incluida cualquier copia vieja de "Mi Plan" en otra dirección. Los registros (localStorage) no se tocan.
+       Muestra qué direcciones encontró, para saber de dónde venía la copia vieja. */
     (async () => {
       const msg = document.getElementById('msg');
+      const lista = document.getElementById('lista');
+      const esMed = s => s.indexOf('/mediterraneo') !== -1 || s.startsWith('mediterraneo-');
       try {
+        const quitados = [];
         if ('serviceWorker' in navigator) {
-          const base = new URL('./', location.href).href;
           const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.filter(r => r.scope === base).map(r => r.unregister()));
+          for (const r of regs) { if (!esMed(r.scope)) { await r.unregister(); quitados.push(r.scope.replace(location.origin, '')); } }
         }
+        let n = 0;
         if (window.caches) {
           const ks = await caches.keys();
-          await Promise.all(ks.filter(k => k.startsWith('evolucion-')).map(k => caches.delete(k)));
+          for (const k of ks) { if (!esMed(k)) { await caches.delete(k); n++; } }
         }
+        lista.textContent = quitados.length ? 'Copias quitadas: ' + quitados.join(', ') : 'No había copias guardadas en este navegador.';
         msg.textContent = 'Listo. Abriendo la versión nueva…';
-        setTimeout(() => location.replace('./?v=' + Date.now()), 800);
+        setTimeout(() => location.replace('./?v=' + Date.now()), 5000);
       } catch (e) {
         msg.textContent = 'No se pudo borrar la copia vieja. Toca el botón para abrir la app.';
       }

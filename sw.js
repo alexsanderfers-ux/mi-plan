@@ -2,7 +2,7 @@
    Cada vez que publiques cambios, sube el número de VERSION.
    Solo toca sus propias cachés (las que empiezan con "evolucion-"), para no borrar la de Mediterráneo. */
 const PREFIJO = 'evolucion-';
-const VERSION = PREFIJO + 'v0.16.2';
+const VERSION = PREFIJO + 'v0.16.3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/data.js', 'js/store.js', 'js/app.js', 'js/peso.js', 'js/comida.js', 'js/planes.js', 'js/entreno.js', 'js/yoga.js', 'js/mewing.js', 'js/cuerpo.js', 'js/revision.js',
@@ -20,7 +20,10 @@ self.addEventListener('activate', e => {
 });
 // Primero caché (rápido y sin internet); si no está, red.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // La página de actualizar siempre viene de internet (nunca de la copia guardada)
+  if (url.pathname.endsWith('/actualizar.html')) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
       if (res.ok) { const copia = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
