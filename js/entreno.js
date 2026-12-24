@@ -103,6 +103,11 @@
       // Fuerza: press pesado del viernes y peso muerto del sábado a 6-8 reps
       return ['v3-vie-remo', 'v3-pajaros-una-mano', 'v3-pajaros-una-mano-vie', 'v3-jue-press-mancuernas-pesado', 'v3-sab-peso-muerto'].reduce((x, id) => cambiarEj(x, id, id), r);
     },
+    // v0.16: básicos pesados a 4-6 reps (press plano, remo lineal inclinado, Power Squat, press pesado, peso muerto) y face pull + curl araña alternados
+    10: r => ['v2-sab-press-plano-con-mancuernas', 'v9-mar-remo-lineal-inclinado', 'v2-vie-power-squat', 'v3-jue-press-mancuernas-pesado', 'v3-sab-peso-muerto', 'v3-mar-face-pull', 'v3-mar-curl-arana-polea']
+      .reduce((x, id) => cambiarEj(x, id, id), r)
+      // el pesado va primero el martes, con energía fresca
+      .map(d => { if (d.dia !== 'Martes') return d; const ej = [...d.ejercicios], i = ej.findIndex(e => e.id === 'v9-mar-remo-lineal-inclinado'); if (i > 0) ej.unshift(ej.splice(i, 1)[0]); return { ...d, ejercicios: ej }; }),
   };
   // Pasa tu rutina editada a frecuencia 2 sin perder tus cambios: el jueves descansa y su trabajo va al viernes (torso)
   function moverAFrecuencia2(r) {
@@ -175,9 +180,28 @@
     const rep = partes[Math.min(semana || 1, partes.length) - 1] || partes[0];
     return { n, reps: Array(n).fill(rep), porSemana: partes };
   }
+  /* ---------- Semana de descarga ----------
+     Desde que empieza tu plan, la semana 8 es más ligera y luego una de cada 7 (semanas 15, 22, 29…):
+     6 semanas fuertes y 1 suave para recuperar articulaciones y seguir subiendo. */
+  function numSemanaPlan(f) {
+    const d = Math.floor((parse(f) - parse(App.planInicio())) / (7 * 864e5));
+    return d < 0 ? 0 : d + 1;
+  }
+  function esDescargaPlan(f) { const n = numSemanaPlan(f); return n >= 8 && (n - 8) % 7 === 0; }
+  const saltadas = () => Store.get('descargaSaltada', {});
+  function esDescarga(f) { return esDescargaPlan(f) && !saltadas()[App.lunesDe(f)]; }
+  App.esDescarga = esDescarga;
+  function proximaDescarga(f) {
+    let n = numSemanaPlan(f); if (!n) return null;
+    let k = n <= 8 ? 8 : 8 + Math.ceil((n - 8) / 7) * 7;
+    return App.sumarDias(App.planInicio(), (k - 1) * 7);
+  }
   // Series del día: las del plan más las que agregues con "+ Serie"
   function seriesDia(e, reg, sem) {
-    const p = parseSeries(e.series, sem), extra = Math.max(0, +(reg && reg.extra) || 0);
+    let p = parseSeries(e.series, sem);
+    // Semana de descarga: una serie menos (3 → 2, 2 bloques 3/7 → 1)
+    if (esDescarga(fecha) && p.n > 1) p = { ...p, n: p.n - 1, reps: p.reps.slice(0, p.n - 1) };
+    const extra = Math.max(0, +(reg && reg.extra) || 0);
     if (!p.n || !extra) return p;
     const ult = p.reps[p.reps.length - 1];
     return { ...p, n: p.n + extra, reps: p.reps.concat(Array(extra).fill(ult)), base: p.n };
@@ -249,7 +273,8 @@
   // Sesiones hechas antes de hoy: con reps anotadas o marcadas con el visto aunque no se escribiera nada
   function sesionesHechas(ids, antesDe) {
     const all = registros(), out = [];
-    Object.keys(all).filter(f => f < antesDe).sort().forEach(f => ids.forEach(id => {
+    // Las sesiones de una semana de descarga no cuentan para subir la meta
+    Object.keys(all).filter(f => f < antesDe && !esDescarga(f)).sort().forEach(f => ids.forEach(id => {
       const r = all[f][id];
       if (r && (r.hecho || (r.sets || []).some(s => repsDe(s)))) out.push({ fecha: f, id, sets: r.sets || [] });
     }));
@@ -258,6 +283,13 @@
   // Progresión de 8 a 12: cada sesión completada sube la meta 1 rep; al llegar arriba, sube el peso y vuelve abajo.
   // Si anotaste reps, cuenta lo que hiciste; si solo marcaste el visto, cuenta como meta cumplida.
   function sugerencia(e, rep) {
+    const base = sugerenciaNormal(e, rep);
+    if (!base || !esDescarga(fecha)) return base;
+    const kgD = base.kg ? Math.max(paso(), Math.round(base.kg * 0.6 / paso()) * paso()) : '';
+    const lo = (rango(rep) || [base.reps])[0];
+    return { kg: kgD, reps: lo, txt: `Semana de descarga: ${kgD ? 'usa ' + fmtKg(kgD) + ' (cerca del 60%) y ' : ''}haz ${lo} reps cómodas, sin llegar al fallo. La próxima semana vuelves a tu peso.` };
+  }
+  function sugerenciaNormal(e, rep) {
     const rg = rango(rep);
     if (!rg) return null;
     const [lo, hi] = rg, hechas = sesionesHechas(idsDe(e), fecha);
@@ -320,12 +352,17 @@
              ${conCiclo ? `<div class="row between" style="margin-top:12px"><span class="small muted">Semana del ciclo</span>
                <div class="seg" style="width:200px">${[1, 2, 3, 4].map(w => `<button data-sem="${w}" class="${w === sem ? 'on' : ''}">${w}</button>`).join('')}</div></div>
              ${sem === 4 ? '<div class="small muted" style="margin-top:6px">Semana 4 = descarga: menos peso, más reps.</div>' : ''}` : ''}
+             ${d.ejercicios.length && esDescargaPlan(fecha) ? (esDescarga(fecha)
+               ? `<div class="kind-note" style="margin-top:12px"><b>Semana de descarga.</b> Hoy haces una serie menos con cerca del 60% del peso y sin llegar al fallo. Tu progresión no baja: la próxima semana vuelves a tu peso.
+                  <div style="margin-top:8px"><button class="btn ghost small" id="saltar-descarga">Esta semana entreno normal</button></div></div>`
+               : `<div class="small muted" style="margin-top:10px">Esta semana tocaba descarga y elegiste entrenar normal. <button class="btn ghost small" id="volver-descarga">Hacer la descarga</button></div>`) : ''}
+             ${d.ejercicios.length && !esDescargaPlan(fecha) && proximaDescarga(fecha) ? `<div class="small muted" style="margin-top:8px">Próxima semana de descarga: desde el ${fechaCorta(proximaDescarga(fecha))}.</div>` : ''}
              ${d.ejercicios.length ? `<div class="bar" style="margin-top:10px"><div class="fill" style="width:${hechos / d.ejercicios.length * 100}%;background:var(--ok)"></div></div>
                <div class="resumen-dia" id="resumen-dia">${resumenDia(d)}</div>`
                : '<p class="small" style="margin:10px 0 0">Día de descanso. Caminar o estirar suma, pero no hace falta registrar nada.</p>'}`}
       </div>
 
-      ${!editando && d.ejercicios.some(e => parseSeries(e.series, sem).n) ? '<div class="small muted" style="margin:0 4px 10px">Cada sesión empieza con las reps vacías: el número gris es tu meta y sube 1 cada vez que completas el ejercicio, hasta 12. El peso se queda puesto de la vez pasada. Al llenar las reps de todas las series, el ejercicio se marca solo.</div>' : ''}
+      ${!editando && d.ejercicios.some(e => parseSeries(e.series, sem).n) ? '<div class="small muted" style="margin:0 4px 10px">Cada sesión empieza con las reps vacías: el número gris es tu meta y sube 1 cada vez que completas el ejercicio, hasta el tope de su rango (12, o 6 en los pesados). El peso se queda puesto de la vez pasada. Al llenar las reps de todas las series, el ejercicio se marca solo.</div>' : ''}
       ${!editando && d.ejercicios.some(esUni) ? '<div class="kind-note" style="margin-bottom:12px"><b>Simetría:</b> en los ejercicios a un lado, empieza por el izquierdo e iguala las repeticiones con el derecho. Anota las reps de cada lado.</div>' : ''}
       ${d.ejercicios.map((e, i) => editando ? tarjetaEditar(e, i, d.ejercicios.length) : tarjeta(e, sem)).join('')}
       ${editando ? `<button class="btn block" id="nuevo">＋ Agregar ejercicio</button>
@@ -337,6 +374,8 @@
     const un = $('#usar-nueva', main); if (un) un.onclick = () => usarRutinaPlan('Rutina nueva activada');
     const mt = $('#mantener', main); if (mt) mt.onclick = () => { Store.set('rutinaMantener', VERSION_PLAN()); App.ir('entreno'); };
     $('#editar', main).onclick = () => { editando = !editando; App.ir('entreno'); };
+    const sd = $('#saltar-descarga', main); if (sd) sd.onclick = () => { const x = saltadas(); x[App.lunesDe(fecha)] = true; Store.set('descargaSaltada', x); App.ir('entreno'); App.toast('Esta semana entrenas normal'); };
+    const vd = $('#volver-descarga', main); if (vd) vd.onclick = () => { const x = saltadas(); delete x[App.lunesDe(fecha)]; Store.set('descargaSaltada', x); App.ir('entreno'); };
     main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dia = +b.dataset.d; App.ir('entreno'); });
     main.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fijarSemana(fecha, +b.dataset.sem); App.ir('entreno'); App.toast(`Ciclo ajustado: esta es la semana ${b.dataset.sem}`); });
 

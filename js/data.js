@@ -3084,8 +3084,8 @@ window.DATA = {
     {
      "id": "v2-sab-press-plano-con-mancuernas",
      "nombre": "Press plano con mancuernas",
-     "series": "3×8-12",
-     "clave": "Bajada controlada, codos a 45°",
+     "series": "3×4-6",
+     "clave": "Bajada controlada, codos a 45°. Para fuerza: un peso con el que llegues a 4-6 reps con buena técnica (más del que usas para 8-12). Descansa 3 min entre series",
      "historial": [
       null,
       null,
@@ -3147,6 +3147,13 @@ window.DATA = {
    "grupo": "Tirón: espalda, bíceps, hombro posterior",
    "ejercicios": [
     {
+     "id": "v9-mar-remo-lineal-inclinado",
+     "nombre": "Remo lineal inclinado en máquina",
+     "series": "3×4-6",
+     "clave": "Pecho apoyado y pies firmes; tira llevando los codos atrás y aprieta 1 s. Para fuerza: un peso con el que llegues a 4-6 reps con buena técnica (más del que usas para 8-12). Descansa 3 min entre series",
+     "historial": []
+    },
+    {
      "id": "v3-mar-remo-una-mano",
      "nombre": "Remo a una mano",
      "series": "3×8-12 c/lado",
@@ -3173,13 +3180,6 @@ window.DATA = {
      "historial": []
     },
     {
-     "id": "v9-mar-remo-lineal-inclinado",
-     "nombre": "Remo lineal inclinado en máquina",
-     "series": "3×8-12",
-     "clave": "Pecho apoyado en la almohadilla y pies firmes en la plataforma; tira de las asas llevando los codos atrás, aprieta la espalda 1 s y baja lento",
-     "historial": []
-    },
-    {
      "id": "v3-pajaros-una-mano",
      "nombre": "Pájaros a una mano",
      "series": "3×8-12 c/lado",
@@ -3190,14 +3190,14 @@ window.DATA = {
      "id": "v3-mar-face-pull",
      "nombre": "Face pull",
      "series": "3×8-12",
-     "clave": "Codos altos, tira hacia la frente",
+     "clave": "Codos altos, tira hacia la frente. Alterna con el curl araña, sin descanso entre los dos",
      "historial": []
     },
     {
      "id": "v3-mar-curl-arana-polea",
      "nombre": "Curl araña con polea",
      "series": "3×8-12",
-     "clave": "Codos fijos, sin balanceo",
+     "clave": "Codos fijos, sin balanceo. Alterna con el face pull",
      "historial": []
     }
    ]
@@ -3209,8 +3209,8 @@ window.DATA = {
     {
      "id": "v2-vie-power-squat",
      "nombre": "Power Squat",
-     "series": "3×8-12",
-     "clave": "Muslos paralelos o más abajo; torso firme",
+     "series": "3×4-6",
+     "clave": "Muslos paralelos o más abajo; torso firme. Para fuerza: un peso con el que llegues a 4-6 reps con buena técnica (más del que usas para 8-12). Descansa 3 min entre series",
      "historial": [
       null,
       null,
@@ -3291,8 +3291,8 @@ window.DATA = {
     {
      "id": "v3-jue-press-mancuernas-pesado",
      "nombre": "Press con mancuernas pesado",
-     "series": "3×6-8",
-     "clave": "Para fuerza: el peso más alto que domines con buena técnica. Descansa 3 min entre series",
+     "series": "3×4-6",
+     "clave": "Para fuerza: un peso con el que llegues a 4-6 reps con buena técnica (más del que usas para 8-12). Descansa 3 min entre series",
      "historial": []
     },
     {
@@ -3353,8 +3353,8 @@ window.DATA = {
     {
      "id": "v3-sab-peso-muerto",
      "nombre": "Peso muerto",
-     "series": "3×6-8",
-     "clave": "Para fuerza: espalda neutra y siente estirar los isquios. Descansa 3 min entre series",
+     "series": "3×4-6",
+     "clave": "Espalda neutra y siente estirar los isquios. Para fuerza: un peso con el que llegues a 4-6 reps con buena técnica (más del que usas para 8-12). Descansa 3 min entre series",
      "historial": []
     },
     {
@@ -3626,7 +3626,7 @@ window.DATA = {
    "min_total": 18
   }
  ],
- "rutinaVersion": 9,
+ "rutinaVersion": 10,
  "rutinaRetirados": {
   "v3-lun-cardio": "Cardio: caminata inclinada o bici suave",
   "v3-mar-cardio": "Cardio: caminata inclinada o bici suave",
