@@ -39,9 +39,9 @@ window.DATA = {
    "id": "f1",
    "nombre": "Pechuga de pollo",
    "estado": "cocida",
-   "kcal": 165.0,
-   "p": 31.0,
-   "c": 0.0,
+   "kcal": 165,
+   "p": 31,
+   "c": 0,
    "g": 3.6,
    "cat": "🥩 Proteína"
   },
@@ -49,9 +49,9 @@ window.DATA = {
    "id": "f2",
    "nombre": "Pechuga de pollo",
    "estado": "cruda",
-   "kcal": 120.0,
-   "p": 22.0,
-   "c": 0.0,
+   "kcal": 120,
+   "p": 22,
+   "c": 0,
    "g": 2.6,
    "cat": "🥩 Proteína"
   },
@@ -59,19 +59,19 @@ window.DATA = {
    "id": "f3",
    "nombre": "Atún en agua (lata)",
    "estado": "escurrido",
-   "kcal": 116.0,
-   "p": 26.0,
-   "c": 0.0,
-   "g": 1.0,
+   "kcal": 116,
+   "p": 26,
+   "c": 0,
+   "g": 1,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f4",
    "nombre": "Pescado tilapia",
    "estado": "cocido",
-   "kcal": 128.0,
-   "p": 26.0,
-   "c": 0.0,
+   "kcal": 128,
+   "p": 26,
+   "c": 0,
    "g": 2.7,
    "cat": "🥩 Proteína"
   },
@@ -79,48 +79,48 @@ window.DATA = {
    "id": "f5",
    "nombre": "Pescado corvina",
    "estado": "cocida",
-   "kcal": 105.0,
-   "p": 22.0,
-   "c": 0.0,
-   "g": 2.0,
+   "kcal": 105,
+   "p": 22,
+   "c": 0,
+   "g": 2,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f6",
    "nombre": "Bistec de res magro",
    "estado": "cocido",
-   "kcal": 215.0,
-   "p": 28.0,
-   "c": 0.0,
-   "g": 11.0,
+   "kcal": 215,
+   "p": 28,
+   "c": 0,
+   "g": 11,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f7",
    "nombre": "Carne molida magra (90%)",
    "estado": "cocida",
-   "kcal": 218.0,
-   "p": 26.0,
-   "c": 0.0,
-   "g": 12.0,
+   "kcal": 218,
+   "p": 26,
+   "c": 0,
+   "g": 12,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f8",
    "nombre": "Huevo entero",
    "estado": "cocido",
-   "kcal": 155.0,
-   "p": 13.0,
+   "kcal": 155,
+   "p": 13,
    "c": 1.1,
-   "g": 11.0,
+   "g": 11,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f9",
    "nombre": "Clara de huevo",
    "estado": "cocida",
-   "kcal": 52.0,
-   "p": 11.0,
+   "kcal": 52,
+   "p": 11,
    "c": 0.7,
    "g": 0.2,
    "cat": "🥩 Proteína"
@@ -129,17 +129,17 @@ window.DATA = {
    "id": "f10",
    "nombre": "Queso fresco bajo grasa",
    "estado": null,
-   "kcal": 98.0,
-   "p": 12.0,
-   "c": 2.0,
-   "g": 4.0,
+   "kcal": 98,
+   "p": 12,
+   "c": 2,
+   "g": 4,
    "cat": "🥩 Proteína"
   },
   {
    "id": "f11",
    "nombre": "Yogur natural sin azúcar",
    "estado": null,
-   "kcal": 61.0,
+   "kcal": 61,
    "p": 3.5,
    "c": 4.7,
    "g": 3.3,
@@ -149,7 +149,7 @@ window.DATA = {
    "id": "f12",
    "nombre": "Kéfir de leche",
    "estado": null,
-   "kcal": 52.0,
+   "kcal": 52,
    "p": 3.5,
    "c": 4.8,
    "g": 1.5,
@@ -159,7 +159,7 @@ window.DATA = {
    "id": "f13",
    "nombre": "Leche entera",
    "estado": null,
-   "kcal": 61.0,
+   "kcal": 61,
    "p": 3.2,
    "c": 4.8,
    "g": 3.3,
@@ -169,9 +169,9 @@ window.DATA = {
    "id": "f14",
    "nombre": "Lentejas",
    "estado": "cocidas",
-   "kcal": 116.0,
-   "p": 9.0,
-   "c": 20.0,
+   "kcal": 116,
+   "p": 9,
+   "c": 20,
    "g": 0.4,
    "cat": "🫘 Leguminosa"
   },
@@ -179,9 +179,9 @@ window.DATA = {
    "id": "f15",
    "nombre": "Frejol negro",
    "estado": "cocido",
-   "kcal": 132.0,
+   "kcal": 132,
    "p": 8.9,
-   "c": 24.0,
+   "c": 24,
    "g": 0.5,
    "cat": "🫘 Leguminosa"
   },
@@ -189,9 +189,9 @@ window.DATA = {
    "id": "f16",
    "nombre": "Garbanzos",
    "estado": "cocidos",
-   "kcal": 164.0,
+   "kcal": 164,
    "p": 8.9,
-   "c": 27.0,
+   "c": 27,
    "g": 2.6,
    "cat": "🫘 Leguminosa"
   },
@@ -199,9 +199,9 @@ window.DATA = {
    "id": "f17",
    "nombre": "Chocho (tarwi)",
    "estado": "cocido",
-   "kcal": 151.0,
-   "p": 16.0,
-   "c": 9.0,
+   "kcal": 151,
+   "p": 16,
+   "c": 9,
    "g": 7.9,
    "cat": "🫘 Leguminosa"
   },
@@ -209,9 +209,9 @@ window.DATA = {
    "id": "f18",
    "nombre": "Quinoa",
    "estado": "cocida",
-   "kcal": 120.0,
+   "kcal": 120,
    "p": 4.4,
-   "c": 21.0,
+   "c": 21,
    "g": 1.9,
    "cat": "🍚 Carbo"
   },
@@ -219,19 +219,19 @@ window.DATA = {
    "id": "f19",
    "nombre": "Avena",
    "estado": "cruda (seca)",
-   "kcal": 389.0,
-   "p": 17.0,
-   "c": 66.0,
-   "g": 7.0,
+   "kcal": 389,
+   "p": 17,
+   "c": 66,
+   "g": 7,
    "cat": "🍚 Carbo"
   },
   {
    "id": "f20",
    "nombre": "Camote",
    "estado": "cocido",
-   "kcal": 86.0,
+   "kcal": 86,
    "p": 1.6,
-   "c": 20.0,
+   "c": 20,
    "g": 0.1,
    "cat": "🍚 Carbo"
   },
@@ -239,9 +239,9 @@ window.DATA = {
    "id": "f21",
    "nombre": "Yuca",
    "estado": "cocida",
-   "kcal": 160.0,
+   "kcal": 160,
    "p": 1.4,
-   "c": 38.0,
+   "c": 38,
    "g": 0.3,
    "cat": "🍚 Carbo"
   },
@@ -249,9 +249,9 @@ window.DATA = {
    "id": "f22",
    "nombre": "Verde (plátano verde)",
    "estado": "cocido",
-   "kcal": 122.0,
+   "kcal": 122,
    "p": 1.3,
-   "c": 29.0,
+   "c": 29,
    "g": 0.4,
    "cat": "🍚 Carbo"
   },
@@ -259,9 +259,9 @@ window.DATA = {
    "id": "f23",
    "nombre": "Arroz blanco",
    "estado": "cocido",
-   "kcal": 130.0,
+   "kcal": 130,
    "p": 2.7,
-   "c": 28.0,
+   "c": 28,
    "g": 0.3,
    "cat": "🍚 Carbo"
   },
@@ -269,9 +269,9 @@ window.DATA = {
    "id": "f24",
    "nombre": "Papa",
    "estado": "cocida sin cáscara",
-   "kcal": 77.0,
-   "p": 2.0,
-   "c": 17.0,
+   "kcal": 77,
+   "p": 2,
+   "c": 17,
    "g": 0.1,
    "cat": "🍚 Carbo"
   },
@@ -279,9 +279,9 @@ window.DATA = {
    "id": "f25",
    "nombre": "Pan integral",
    "estado": null,
-   "kcal": 247.0,
-   "p": 9.0,
-   "c": 41.0,
+   "kcal": 247,
+   "p": 9,
+   "c": 41,
    "g": 3.4,
    "cat": "🍚 Carbo"
   },
@@ -289,9 +289,9 @@ window.DATA = {
    "id": "f26",
    "nombre": "Máchica (harina cebada)",
    "estado": null,
-   "kcal": 366.0,
-   "p": 12.0,
-   "c": 73.0,
+   "kcal": 366,
+   "p": 12,
+   "c": 73,
    "g": 2.1,
    "cat": "🍚 Carbo"
   },
@@ -299,9 +299,9 @@ window.DATA = {
    "id": "f27",
    "nombre": "Banano maduro",
    "estado": null,
-   "kcal": 89.0,
+   "kcal": 89,
    "p": 1.1,
-   "c": 23.0,
+   "c": 23,
    "g": 0.3,
    "cat": "🍎 Fruta"
   },
@@ -309,9 +309,9 @@ window.DATA = {
    "id": "f28",
    "nombre": "Manzana",
    "estado": null,
-   "kcal": 52.0,
+   "kcal": 52,
    "p": 0.3,
-   "c": 14.0,
+   "c": 14,
    "g": 0.2,
    "cat": "🍎 Fruta"
   },
@@ -319,9 +319,9 @@ window.DATA = {
    "id": "f29",
    "nombre": "Papaya",
    "estado": null,
-   "kcal": 43.0,
+   "kcal": 43,
    "p": 0.5,
-   "c": 11.0,
+   "c": 11,
    "g": 0.3,
    "cat": "🍎 Fruta"
   },
@@ -329,9 +329,9 @@ window.DATA = {
    "id": "f30",
    "nombre": "Mandarina",
    "estado": null,
-   "kcal": 53.0,
+   "kcal": 53,
    "p": 0.8,
-   "c": 13.0,
+   "c": 13,
    "g": 0.3,
    "cat": "🍎 Fruta"
   },
@@ -339,9 +339,9 @@ window.DATA = {
    "id": "f31",
    "nombre": "Mango",
    "estado": null,
-   "kcal": 60.0,
+   "kcal": 60,
    "p": 0.8,
-   "c": 15.0,
+   "c": 15,
    "g": 0.4,
    "cat": "🍎 Fruta"
   },
@@ -349,9 +349,9 @@ window.DATA = {
    "id": "f32",
    "nombre": "Naranja",
    "estado": null,
-   "kcal": 47.0,
+   "kcal": 47,
    "p": 0.9,
-   "c": 12.0,
+   "c": 12,
    "g": 0.1,
    "cat": "🍎 Fruta"
   },
@@ -359,19 +359,19 @@ window.DATA = {
    "id": "f33",
    "nombre": "Guayaba",
    "estado": null,
-   "kcal": 68.0,
+   "kcal": 68,
    "p": 2.6,
-   "c": 14.0,
-   "g": 1.0,
+   "c": 14,
+   "g": 1,
    "cat": "🍎 Fruta"
   },
   {
    "id": "f34",
    "nombre": "Pepino dulce",
    "estado": null,
-   "kcal": 36.0,
+   "kcal": 36,
    "p": 0.6,
-   "c": 8.0,
+   "c": 8,
    "g": 0.1,
    "cat": "🍎 Fruta"
   },
@@ -379,9 +379,9 @@ window.DATA = {
    "id": "f35",
    "nombre": "Piña",
    "estado": null,
-   "kcal": 50.0,
+   "kcal": 50,
    "p": 0.5,
-   "c": 13.0,
+   "c": 13,
    "g": 0.1,
    "cat": "🍎 Fruta"
   },
@@ -389,9 +389,9 @@ window.DATA = {
    "id": "f36",
    "nombre": "Brócoli",
    "estado": "cocido",
-   "kcal": 35.0,
+   "kcal": 35,
    "p": 2.4,
-   "c": 7.0,
+   "c": 7,
    "g": 0.4,
    "cat": "🥦 Verdura"
   },
@@ -399,9 +399,9 @@ window.DATA = {
    "id": "f37",
    "nombre": "Zanahoria",
    "estado": "cocida",
-   "kcal": 35.0,
+   "kcal": 35,
    "p": 0.8,
-   "c": 8.0,
+   "c": 8,
    "g": 0.2,
    "cat": "🥦 Verdura"
   },
@@ -409,7 +409,7 @@ window.DATA = {
    "id": "f38",
    "nombre": "Espinaca",
    "estado": "cocida",
-   "kcal": 23.0,
+   "kcal": 23,
    "p": 2.9,
    "c": 3.6,
    "g": 0.3,
@@ -419,7 +419,7 @@ window.DATA = {
    "id": "f39",
    "nombre": "Tomate",
    "estado": "crudo",
-   "kcal": 18.0,
+   "kcal": 18,
    "p": 0.9,
    "c": 3.9,
    "g": 0.2,
@@ -429,7 +429,7 @@ window.DATA = {
    "id": "f40",
    "nombre": "Pepino",
    "estado": "crudo",
-   "kcal": 16.0,
+   "kcal": 16,
    "p": 0.7,
    "c": 3.6,
    "g": 0.1,
@@ -439,7 +439,7 @@ window.DATA = {
    "id": "f41",
    "nombre": "Lechuga",
    "estado": "cruda",
-   "kcal": 15.0,
+   "kcal": 15,
    "p": 1.4,
    "c": 2.9,
    "g": 0.2,
@@ -449,9 +449,9 @@ window.DATA = {
    "id": "f42",
    "nombre": "Cebolla",
    "estado": "cruda",
-   "kcal": 40.0,
+   "kcal": 40,
    "p": 1.1,
-   "c": 9.0,
+   "c": 9,
    "g": 0.1,
    "cat": "🥦 Verdura"
   },
@@ -459,7 +459,7 @@ window.DATA = {
    "id": "f43",
    "nombre": "Zucchini",
    "estado": "cocido",
-   "kcal": 17.0,
+   "kcal": 17,
    "p": 1.2,
    "c": 3.1,
    "g": 0.3,
@@ -469,8 +469,8 @@ window.DATA = {
    "id": "f44",
    "nombre": "Zapallo/Sambo",
    "estado": "cocido",
-   "kcal": 26.0,
-   "p": 1.0,
+   "kcal": 26,
+   "p": 1,
    "c": 6.5,
    "g": 0.1,
    "cat": "🥦 Verdura"
@@ -479,7 +479,7 @@ window.DATA = {
    "id": "f45",
    "nombre": "Coliflor",
    "estado": "cocida",
-   "kcal": 23.0,
+   "kcal": 23,
    "p": 1.8,
    "c": 4.5,
    "g": 0.3,
@@ -489,7 +489,7 @@ window.DATA = {
    "id": "f46",
    "nombre": "Achochas",
    "estado": "cocidas",
-   "kcal": 18.0,
+   "kcal": 18,
    "p": 1.2,
    "c": 3.8,
    "g": 0.1,
@@ -499,87 +499,87 @@ window.DATA = {
    "id": "f47",
    "nombre": "Aguacate",
    "estado": null,
-   "kcal": 160.0,
-   "p": 2.0,
-   "c": 9.0,
-   "g": 15.0,
+   "kcal": 160,
+   "p": 2,
+   "c": 9,
+   "g": 15,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f48",
    "nombre": "Maní sin sal",
    "estado": null,
-   "kcal": 567.0,
-   "p": 26.0,
-   "c": 16.0,
-   "g": 49.0,
+   "kcal": 567,
+   "p": 26,
+   "c": 16,
+   "g": 49,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f49",
    "nombre": "Mantequilla de maní nat.",
    "estado": null,
-   "kcal": 588.0,
-   "p": 25.0,
-   "c": 20.0,
-   "g": 50.0,
+   "kcal": 588,
+   "p": 25,
+   "c": 20,
+   "g": 50,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f50",
    "nombre": "Aceite de oliva",
    "estado": null,
-   "kcal": 884.0,
-   "p": 0.0,
-   "c": 0.0,
-   "g": 100.0,
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "g": 100,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f51",
    "nombre": "Nueces",
    "estado": null,
-   "kcal": 654.0,
-   "p": 15.0,
-   "c": 14.0,
-   "g": 65.0,
+   "kcal": 654,
+   "p": 15,
+   "c": 14,
+   "g": 65,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f52",
    "nombre": "Chía",
    "estado": null,
-   "kcal": 486.0,
-   "p": 17.0,
-   "c": 42.0,
-   "g": 31.0,
+   "kcal": 486,
+   "p": 17,
+   "c": 42,
+   "g": 31,
    "cat": "🥑 Grasa"
   },
   {
    "id": "f53",
    "nombre": "Gelatina sin sabor (polvo)",
    "estado": "seca",
-   "kcal": 335.0,
-   "p": 86.0,
-   "c": 0.0,
-   "g": 0.0,
+   "kcal": 335,
+   "p": 86,
+   "c": 0,
+   "g": 0,
    "cat": "💊 Suplemento"
   },
   {
    "id": "f54",
    "nombre": "Chocolate oscuro 70%+",
    "estado": null,
-   "kcal": 600.0,
+   "kcal": 600,
    "p": 7.8,
-   "c": 46.0,
-   "g": 43.0,
+   "c": 46,
+   "g": 43,
    "cat": "🍫 Ocasional"
   },
   {
    "id": "f55",
    "nombre": "Agua de coco natural",
    "estado": null,
-   "kcal": 19.0,
+   "kcal": 19,
    "p": 0.7,
    "c": 3.7,
    "g": 0.2,
@@ -589,9 +589,9 @@ window.DATA = {
    "id": "f56",
    "nombre": "Plátano maduro",
    "estado": "asado sin aceite",
-   "kcal": 170.0,
+   "kcal": 170,
    "p": 1.5,
-   "c": 40.0,
+   "c": 40,
    "g": 0.3,
    "cat": "🍎 Fruta"
   },
@@ -599,41 +599,381 @@ window.DATA = {
    "id": "f57",
    "nombre": "Patacón (tostón)",
    "estado": "frito doble en aceite",
-   "kcal": 252.0,
+   "kcal": 252,
    "p": 1.2,
-   "c": 38.0,
-   "g": 10.0,
+   "c": 38,
+   "g": 10,
    "cat": "🍚 Carbo"
   },
   {
    "id": "f58",
    "nombre": "Chifle",
    "estado": "frito (plátano verde fino)",
-   "kcal": 530.0,
-   "p": 3.0,
-   "c": 60.0,
-   "g": 30.0,
+   "kcal": 530,
+   "p": 3,
+   "c": 60,
+   "g": 30,
    "cat": "🍫 Ocasional"
   },
   {
    "id": "f59",
    "nombre": "Avena Quaker instantánea",
    "estado": "seca en polvo (sin sabor)",
-   "kcal": 374.0,
-   "p": 11.0,
-   "c": 60.0,
-   "g": 8.0,
+   "kcal": 374,
+   "p": 11,
+   "c": 60,
+   "g": 8,
    "cat": "🍚 Carbo"
   },
   {
    "id": "f60",
    "nombre": "Avena Quaker instantánea",
    "estado": "preparada con agua (30g polvo)",
-   "kcal": 121.0,
+   "kcal": 121,
    "p": 3.3,
-   "c": 18.0,
+   "c": 18,
    "g": 2.4,
    "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f61",
+   "nombre": "Salmón",
+   "estado": "cocido",
+   "kcal": 206,
+   "p": 22,
+   "c": 0,
+   "g": 12,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f62",
+   "nombre": "Trucha",
+   "estado": "cocida",
+   "kcal": 150,
+   "p": 21,
+   "c": 0,
+   "g": 6.6,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f63",
+   "nombre": "Sardinas en lata",
+   "estado": "en aceite, escurridas",
+   "kcal": 208,
+   "p": 24.6,
+   "c": 0,
+   "g": 11.5,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f64",
+   "nombre": "Atún en aceite (lata)",
+   "estado": "escurrido",
+   "kcal": 198,
+   "p": 29,
+   "c": 0,
+   "g": 8.2,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f65",
+   "nombre": "Camarón",
+   "estado": "cocido",
+   "kcal": 99,
+   "p": 24,
+   "c": 0.2,
+   "g": 0.3,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f66",
+   "nombre": "Pechuga de pavo",
+   "estado": "cocida",
+   "kcal": 135,
+   "p": 30,
+   "c": 0,
+   "g": 1,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f67",
+   "nombre": "Muslo de pollo sin piel",
+   "estado": "cocido",
+   "kcal": 177,
+   "p": 24,
+   "c": 0,
+   "g": 8.2,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f68",
+   "nombre": "Lomo de cerdo magro",
+   "estado": "cocido",
+   "kcal": 143,
+   "p": 26,
+   "c": 0,
+   "g": 3.5,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f69",
+   "nombre": "Tofu firme",
+   "estado": null,
+   "kcal": 144,
+   "p": 17,
+   "c": 2.8,
+   "g": 8.7,
+   "cat": "🥩 Proteína"
+  },
+  {
+   "id": "f70",
+   "nombre": "Proteína whey",
+   "estado": "en polvo",
+   "kcal": 400,
+   "p": 80,
+   "c": 8,
+   "g": 6,
+   "cat": "💊 Suplemento"
+  },
+  {
+   "id": "f71",
+   "nombre": "Yogur griego natural sin azúcar",
+   "estado": null,
+   "kcal": 97,
+   "p": 9,
+   "c": 3.9,
+   "g": 5,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f72",
+   "nombre": "Queso cottage",
+   "estado": null,
+   "kcal": 98,
+   "p": 11,
+   "c": 3.4,
+   "g": 4.3,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f73",
+   "nombre": "Leche descremada",
+   "estado": null,
+   "kcal": 34,
+   "p": 3.4,
+   "c": 5,
+   "g": 0.1,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f74",
+   "nombre": "Queso mozzarella",
+   "estado": null,
+   "kcal": 280,
+   "p": 28,
+   "c": 3,
+   "g": 17,
+   "cat": "🥛 Lácteo"
+  },
+  {
+   "id": "f75",
+   "nombre": "Frejol rojo",
+   "estado": "cocido",
+   "kcal": 127,
+   "p": 8.7,
+   "c": 22.8,
+   "g": 0.5,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f76",
+   "nombre": "Arveja",
+   "estado": "cocida",
+   "kcal": 84,
+   "p": 5.4,
+   "c": 15.6,
+   "g": 0.2,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f77",
+   "nombre": "Haba",
+   "estado": "cocida",
+   "kcal": 110,
+   "p": 7.6,
+   "c": 19.6,
+   "g": 0.4,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f78",
+   "nombre": "Hummus (garbanzo)",
+   "estado": null,
+   "kcal": 166,
+   "p": 7.9,
+   "c": 14.3,
+   "g": 9.6,
+   "cat": "🫘 Leguminosa"
+  },
+  {
+   "id": "f79",
+   "nombre": "Arroz integral",
+   "estado": "cocido",
+   "kcal": 123,
+   "p": 2.7,
+   "c": 25.6,
+   "g": 1,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f80",
+   "nombre": "Pasta integral",
+   "estado": "cocida",
+   "kcal": 149,
+   "p": 6,
+   "c": 30,
+   "g": 1.7,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f81",
+   "nombre": "Mote (maíz pelado)",
+   "estado": "cocido",
+   "kcal": 72,
+   "p": 1.5,
+   "c": 14.3,
+   "g": 0.9,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f82",
+   "nombre": "Pan pita integral",
+   "estado": null,
+   "kcal": 266,
+   "p": 9.8,
+   "c": 55,
+   "g": 2.6,
+   "cat": "🍚 Carbo"
+  },
+  {
+   "id": "f83",
+   "nombre": "Frutilla",
+   "estado": null,
+   "kcal": 32,
+   "p": 0.7,
+   "c": 7.7,
+   "g": 0.3,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f84",
+   "nombre": "Mora",
+   "estado": null,
+   "kcal": 43,
+   "p": 1.4,
+   "c": 9.6,
+   "g": 0.5,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f85",
+   "nombre": "Uvas",
+   "estado": null,
+   "kcal": 69,
+   "p": 0.7,
+   "c": 18,
+   "g": 0.2,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f86",
+   "nombre": "Pera",
+   "estado": null,
+   "kcal": 57,
+   "p": 0.4,
+   "c": 15,
+   "g": 0.1,
+   "cat": "🍎 Fruta"
+  },
+  {
+   "id": "f87",
+   "nombre": "Berenjena",
+   "estado": "cocida",
+   "kcal": 35,
+   "p": 0.8,
+   "c": 8.7,
+   "g": 0.2,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f88",
+   "nombre": "Pimiento",
+   "estado": "crudo",
+   "kcal": 26,
+   "p": 1,
+   "c": 6,
+   "g": 0.3,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f89",
+   "nombre": "Champiñones",
+   "estado": "cocidos",
+   "kcal": 28,
+   "p": 2.2,
+   "c": 5.3,
+   "g": 0.5,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f90",
+   "nombre": "Vainita",
+   "estado": "cocida",
+   "kcal": 35,
+   "p": 1.9,
+   "c": 7.9,
+   "g": 0.3,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f91",
+   "nombre": "Remolacha",
+   "estado": "cocida",
+   "kcal": 44,
+   "p": 1.7,
+   "c": 10,
+   "g": 0.2,
+   "cat": "🥦 Verdura"
+  },
+  {
+   "id": "f92",
+   "nombre": "Almendras",
+   "estado": null,
+   "kcal": 579,
+   "p": 21,
+   "c": 22,
+   "g": 50,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f93",
+   "nombre": "Aceitunas",
+   "estado": null,
+   "kcal": 115,
+   "p": 0.8,
+   "c": 6,
+   "g": 10.7,
+   "cat": "🥑 Grasa"
+  },
+  {
+   "id": "f94",
+   "nombre": "Linaza molida",
+   "estado": null,
+   "kcal": 534,
+   "p": 18,
+   "c": 29,
+   "g": 42,
+   "cat": "🥑 Grasa"
   }
  ],
  "planes": {
@@ -3296,5 +3636,107 @@ window.DATA = {
   "v8-mar-remo-maquina": "Remo en máquina",
   "v3-jue-triceps-polea": "Extensión de tríceps en polea",
   "v3-lun-press-declinado-mancuernas": "Press declinado con mancuernas"
+ },
+ "sugerencias": {
+  "desayuno": [
+   [
+    "f19",
+    50
+   ],
+   [
+    "f8",
+    100
+   ],
+   [
+    "f71",
+    170
+   ],
+   [
+    "f83",
+    100
+   ],
+   [
+    "f51",
+    15
+   ],
+   [
+    "f52",
+    10
+   ]
+  ],
+  "almuerzo": [
+   [
+    "f61",
+    150
+   ],
+   [
+    "f16",
+    150
+   ],
+   [
+    "f18",
+    150
+   ],
+   [
+    "f39",
+    100
+   ],
+   [
+    "f50",
+    10
+   ],
+   [
+    "f47",
+    50
+   ]
+  ],
+  "merienda": [
+   [
+    "f71",
+    170
+   ],
+   [
+    "f28",
+    150
+   ],
+   [
+    "f92",
+    25
+   ],
+   [
+    "f78",
+    60
+   ],
+   [
+    "f72",
+    100
+   ]
+  ],
+  "cena": [
+   [
+    "f62",
+    150
+   ],
+   [
+    "f63",
+    100
+   ],
+   [
+    "f36",
+    150
+   ],
+   [
+    "f87",
+    150
+   ],
+   [
+    "f17",
+    100
+   ],
+   [
+    "f50",
+    10
+   ]
+  ]
  }
 };

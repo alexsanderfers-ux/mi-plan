@@ -2,6 +2,14 @@
 (function () {
   const { $, h, hoy, fechaLarga, fmt, macros, totalDia, sumarDias } = App;
   const COMIDAS = [['desayuno', 'Desayuno'], ['almuerzo', 'Almuerzo'], ['merienda', 'Merienda'], ['cena', 'Cena']];
+  // Cada tiempo de comida tiene su hora sugerida y su color de la paleta
+  const TIEMPO = {
+    desayuno: { hora: '7:00 a 9:00', color: '#eeb031', suave: '#fcf1d6' },
+    almuerzo: { hora: '12:30 a 14:00', color: '#9e550d', suave: '#fcefe3' },
+    merienda: { hora: '16:30 a 17:30', color: '#64766c', suave: '#eef2ef' },
+    cena: { hora: '19:30 a 20:30', color: '#104756', suave: '#eaf1f3' },
+  };
+  const sugeridos = comida => ((window.DATA.sugerencias || {})[comida] || []).map(([id, gr]) => ({ f: window.DATA.alimentos.find(x => x.id === id), gr })).filter(x => x.f);
   let fecha = hoy();
 
   const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -66,6 +74,12 @@
 
     main.querySelectorAll('[data-add]').forEach(b => b.onclick = () => abrirBuscador(b.dataset.add));
     main.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => describir(b.dataset.desc));
+    main.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => {
+      const [comida, fid, g] = b.dataset.sug.split(':'), f = window.DATA.alimentos.find(x => x.id === fid), gr = +g, f0 = fecha;
+      const item = { id: uid(), comida, foodId: f.id, nombre: f.nombre, estado: f.estado, gr, kcal100: f.kcal, p100: f.p, c100: f.c, g100: f.g };
+      setDia(f0, getDia(f0).concat(item)); App.ir('comida');
+      App.toast(`${f.nombre} · ${gr} g agregado`, { texto: 'Deshacer', fn: () => { setDia(f0, getDia(f0).filter(i => i.id !== item.id)); App.ir('comida'); } });
+    });
     main.querySelectorAll('[data-desc-editar]').forEach(b => b.onclick = () => { const it = getDia(fecha).find(i => i.id === b.dataset.descEditar); if (it) describir(it.comida, it); });
     main.querySelectorAll('[data-repetir]').forEach(b => b.onclick = () => {
       const c = b.dataset.repetir;
@@ -91,8 +105,10 @@
   function tarjetaComida(id, nombre, items) {
     const t = totalDia(items);
     const ayer = getDia(sumarDias(fecha, -1)).filter(i => i.comida === id);
-    return `<section class="card meal">
-      <div class="meal-head"><h3>${nombre}</h3><span class="kc num">${items.length ? fmt(t.kcal) + ' kcal · P ' + fmt(t.p) + ' g' : ''}</span></div>
+    const tc = TIEMPO[id];
+    const sug = sugeridos(id).filter(x => !items.some(i => i.foodId === x.f.id));
+    return `<section class="card meal tiempo" style="--tc:${tc.color};--tc-suave:${tc.suave}">
+      <div class="meal-head"><div><h3>${nombre}</h3><div class="hora">${tc.hora}</div></div><span class="kc num">${items.length ? fmt(t.kcal) + ' kcal · P ' + fmt(t.p) + ' g' : ''}</span></div>
       ${items.length ? `<ul>${items.map(i => {
         if (i.tipo === 'texto') return `<li><div class="info"><div class="name desc">${h(i.texto)}</div><div class="macros">Descrito, sin gramos</div></div>
           <button class="btn ghost small" data-desc-editar="${i.id}">Editar</button>
@@ -104,6 +120,8 @@
           <button class="del" data-quitar="${i.id}" aria-label="Quitar">×</button></li>`;
       }).join('')}</ul>` : ''}
       ${!items.length && ayer.length ? `<button class="add" data-repetir="${id}" style="color:var(--muted);border-top:1px solid var(--line)">↻ Repetir ${nombre.toLowerCase()} de ayer (${ayer.length})</button>` : ''}
+      ${sug.length ? `<div class="sugeridos"><div class="small muted">Sugeridos (dieta mediterránea): toca para agregar</div>
+        <div class="chips">${sug.map(x => `<button class="chip sug-chip" data-sug="${id}:${x.f.id}:${x.gr}">${h(x.f.nombre)} · ${x.gr} g</button>`).join('')}</div></div>` : ''}
       <button class="add" data-add="${id}">＋ Agregar alimento</button>
       <button class="add" data-desc="${id}" style="border-top:1px solid var(--line)">✎ Describir lo que comí (sin gramos)</button>
     </section>`;
@@ -135,7 +153,7 @@
   /* ---------- Buscador de alimentos ---------- */
   function abrirBuscador(comida, destino) {
     const nombreComida = COMIDAS.find(c => c[0] === comida)[1];
-    let cat = 'todos', q = '';
+    let cat = sugeridos(comida).length ? 'sugeridos' : 'todos', q = '';
     const sh = App.hoja(`
       <h3>Agregar a ${nombreComida}</h3>
       <input type="search" id="q" placeholder="Buscar alimento…" autocomplete="off" enterkeyhint="search">
@@ -146,13 +164,15 @@
     const cats = () => {
       const base = [...new Set(alimentos().map(f => f.cat))];
       const rec = Store.get('recientes', []).length ? [['recientes', 'Recientes']] : [];
-      return [['todos', 'Todos'], ...rec, ...base.map(c => [c, c])];
+      return [['sugeridos', 'Sugeridos'], ['todos', 'Todos'], ...rec, ...base.map(c => [c, c])];
     };
     function pintar() {
       $('#cats', sh).innerHTML = cats().map(([v, l]) => `<button class="chip ${v === cat ? 'on' : ''}" data-cat="${h(v)}">${h(l)}</button>`).join('');
       sh.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat; pintar(); });
       let lista = alimentos();
-      if (cat === 'recientes') { const r = Store.get('recientes', []); lista = r.map(x => lista.find(f => f.id === x.id)).filter(Boolean); }
+      if (cat === 'sugeridos' && !q) lista = sugeridos(comida).map(x => x.f);
+      else if (cat === 'sugeridos') { /* al buscar, busca en todos */ }
+      else if (cat === 'recientes') { const r = Store.get('recientes', []); lista = r.map(x => lista.find(f => f.id === x.id)).filter(Boolean); }
       else if (cat !== 'todos') lista = lista.filter(f => f.cat === cat);
       if (q) lista = lista.filter(f => norm(nombreCompleto(f) + ' ' + f.cat).includes(norm(q)));
       $('#lista', sh).innerHTML = lista.length ? lista.map(f => `<li><button data-f="${f.id}">

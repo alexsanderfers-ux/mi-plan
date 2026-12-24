@@ -104,20 +104,39 @@
   const vistas = {};
   function registrar(id, fn) { vistas[id] = fn; }
 
+  // Pestañas de abajo: 5 en lugar de 7. Comida junta Registro y Planes; Cara junta Yoga facial y Mewing.
+  const PESTANAS = [
+    { id: 'peso', titulo: 'Peso' }, { id: 'comida', titulo: 'Comida' }, { id: 'entreno', titulo: 'Entreno' },
+    { id: 'cara', titulo: 'Cara' }, { id: 'revision', titulo: 'Revisión' },
+  ];
+  const GRUPOS = { comida: [['comida', 'Registro'], ['planes', 'Planes']], cara: [['yoga', 'Yoga facial'], ['mewing', 'Mewing']] };
+  const GRUPO_DE = { comida: 'comida', planes: 'comida', yoga: 'cara', mewing: 'cara' };
+  const subVista = g => Store.get('vista_' + g, GRUPOS[g][0][0]);
+
   function ir(id) {
+    if (id === 'cara') id = subVista('cara');
     if (!SECCIONES.find(s => s.id === id) && id !== 'ajustes') id = 'peso';
+    const pest = GRUPO_DE[id] || id;
+    if (GRUPOS[pest]) Store.set('vista_' + pest, id);
     Store.set('ultimaSeccion', id);
     document.body.dataset.sec = id;
     aplicarTema();
     // Algunas vistas previas (iframes) no permiten cambiar la URL: se ignora sin romper la app
     try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) {}
-    document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
-    const titulo = id === 'ajustes' ? 'Ajustes' : SECCIONES.find(s => s.id === id).titulo;
+    document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.id === pest));
+    const titulo = id === 'ajustes' ? 'Ajustes' : (PESTANAS.find(s => s.id === pest) || SECCIONES.find(s => s.id === id)).titulo;
     $('#titulo').textContent = titulo;
     pintarSubtitulo();
     const main = $('#main');
     main.innerHTML = '';
-    (vistas[id] || proximamente)(main);
+    let destino = main;
+    if (GRUPOS[pest]) {
+      // Selector arriba para cambiar entre las dos partes de la pestaña
+      main.innerHTML = `<div class="seg subvista" id="subvista">${GRUPOS[pest].map(([v, l]) => `<button data-v="${v}" class="${v === id ? 'on' : ''}">${l}</button>`).join('')}</div><div id="subcont"></div>`;
+      main.querySelectorAll('#subvista [data-v]').forEach(b => b.onclick = () => ir(b.dataset.v));
+      destino = $('#subcont', main);
+    }
+    (vistas[id] || proximamente)(destino);
     scrollTo(0, 0);
   }
   function proximamente(main) {
@@ -148,17 +167,44 @@
       <div class="small muted" style="margin:0 0 6px">Tema</div>
       <div class="seg" id="o-tema">${['light', 'auto', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ auto: 'Automático', light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
       <div style="height:14px"></div>
+      <button class="btn ghost block" id="o-coment">Comentarios para Claude</button>
+      <div style="height:8px"></div>
       <button class="btn ghost block" id="o-todos">Todos los ajustes</button>
       <div style="height:8px"></div>
       <a class="btn ghost block" href="actualizar.html" style="display:grid;place-items:center;text-decoration:none">Forzar la versión nueva</a>
       <p class="small muted" style="margin:8px 2px 0">Si la app no se actualiza sola: borra la copia vieja y la vuelve a abrir. Tus registros no se tocan.</p>`, sh => {
       sh.querySelector('#o-update').onclick = buscarActualizacion;
       sh.querySelector('#o-todos').onclick = () => { cerrarHoja(); ir('ajustes'); };
+      sh.querySelector('#o-coment').onclick = comentarios;
       sh.querySelectorAll('#o-tema button').forEach(b => b.onclick = () => {
         Store.set('tema', b.dataset.t); aplicarTema();
         sh.querySelectorAll('#o-tema button').forEach(x => x.classList.toggle('on', x === b));
       });
     });
+  }
+
+  /* ---------- Comentarios: armar el mensaje y pegarlo en el chat con Claude ---------- */
+  function comentarios() {
+    const sec = Store.get('ultimaSeccion', 'peso');
+    const nombreSec = (SECCIONES.find(x => x.id === sec) || { titulo: sec }).titulo;
+    const sh = hoja(`<h3 style="margin:4px 0 2px">Comentarios para Claude</h3>
+      <p class="small muted" style="margin:0 0 10px">Escribe qué te gusta, qué falla o qué quieres cambiar. Luego cópialo o compártelo y pégalo en tu chat con Claude.</p>
+      <textarea id="c-txt" rows="6" style="width:100%" placeholder="Ej.: en Entreno el botón de series se ve pequeño; quiero más ejercicios de hombro…">${h(Store.get('comentarioBorrador', ''))}</textarea>
+      <p class="small muted" style="margin:8px 2px 12px">Se agrega solo: Evolución v${window.APP_VERSION || ''}, sección ${h(nombreSec)}.</p>
+      <div class="row"><button class="btn grow" id="c-copiar">Copiar</button><button class="btn ghost grow" id="c-compartir">Compartir</button></div>`);
+    const ta = sh.querySelector('#c-txt');
+    ta.oninput = () => Store.set('comentarioBorrador', ta.value);
+    const texto = () => `Comentario sobre Evolución v${window.APP_VERSION || ''} (sección ${nombreSec}, ${fechaLarga(hoy())}):\n${ta.value.trim()}`;
+    sh.querySelector('#c-copiar').onclick = async () => {
+      if (!ta.value.trim()) return toast('Escribe tu comentario primero');
+      try { await navigator.clipboard.writeText(texto()); toast('Copiado. Pégalo en tu chat con Claude'); Store.set('comentarioBorrador', ''); }
+      catch (e) { ta.select(); toast('Mantén presionado el texto y elige Copiar'); }
+    };
+    sh.querySelector('#c-compartir').onclick = async () => {
+      if (!ta.value.trim()) return toast('Escribe tu comentario primero');
+      if (!navigator.share) return toast('Tu navegador no permite compartir; usa Copiar');
+      try { await navigator.share({ text: texto() }); Store.set('comentarioBorrador', ''); } catch (e) { /* lo cerraste */ }
+    };
   }
 
   /* ---------- Vista de ajustes ---------- */
@@ -289,8 +335,8 @@
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', aplicarTema);
     Store.pedirPersistencia();
     const nav = $('#tabbar');
-    nav.innerHTML = SECCIONES.map(s => `<button data-id="${s.id}" aria-label="${s.titulo}">${icono(s.id)}<span>${s.titulo}</span></button>`).join('');
-    nav.onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.id); };
+    nav.innerHTML = PESTANAS.map(s => `<button data-id="${s.id}" aria-label="${s.titulo}">${icono(s.id === 'cara' ? 'yoga' : s.id)}<span>${s.titulo}</span></button>`).join('');
+    nav.onclick = e => { const b = e.target.closest('button'); if (b) ir(GRUPOS[b.dataset.id] ? subVista(b.dataset.id) : b.dataset.id); };
     $('#btn-ajustes').innerHTML = icono('ajustes');
     $('#btn-ajustes').onclick = opciones;
     ir(location.hash.slice(1) || Store.get('ultimaSeccion', 'peso'));

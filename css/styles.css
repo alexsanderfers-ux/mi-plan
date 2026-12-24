@@ -444,3 +444,18 @@ body { --sec: #8f6e5e; --sec-soft: #f7f2ef; }
 
 /* Texto café más suave en modo claro (sigue con contraste alto) */
 :root[data-theme="light"] { --text: #4a3129; }
+
+/* ===== 5 pestañas y selector de parte (v0.15) ===== */
+.tabbar { grid-template-columns: repeat(5, 1fr); }
+.tabbar button { font-size: 11.5px; }
+.subvista { margin: 0 0 14px; }
+.subvista button { min-height: 44px; font-size: 15px; }
+/* Tiempos de comida con color propio (v0.15) */
+.meal.tiempo { border-left: 5px solid var(--tc); }
+:root[data-theme="light"] .meal.tiempo { border-top: 1px solid var(--line); }
+:root[data-theme="light"] .meal.tiempo .meal-head { background: var(--tc-suave); }
+.meal.tiempo .meal-head h3 { margin: 0; }
+.meal .hora { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.sugeridos { padding: 10px 16px 4px; border-top: 1px solid var(--line); }
+.sugeridos .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }
+.sug-chip { font-size: 14px; }
