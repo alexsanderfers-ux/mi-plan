@@ -49,6 +49,9 @@
     const efectivo = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
     document.documentElement.setAttribute('data-theme', efectivo);
     const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    // Claro: 'only light' evita que el modo nocturno del navegador (Brave, Chrome) oscurezca la app
+    const cs = document.querySelector('meta[name=color-scheme]');
+    if (cs) cs.content = efectivo === 'dark' ? 'dark' : 'only light';
     const meta = document.querySelector('meta[name=theme-color]');
     // En modo claro la barra del teléfono toma el color de la sección (misma paleta que la cabecera)
     if (meta) meta.content = dark ? '#22120d' : (COLOR_SEC[document.body && document.body.dataset.sec] || '#8f6e5e');

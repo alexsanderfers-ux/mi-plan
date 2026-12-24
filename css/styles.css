@@ -23,7 +23,7 @@
   --shadow: 0 2px 6px rgba(51, 21, 15, .07), 0 8px 24px rgba(51, 21, 15, .07);
   --nav-h: 66px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  color-scheme: light;
+  color-scheme: only light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
