@@ -45,10 +45,13 @@
   }
   const COLOR_SEC = {}; // un solo color de cabecera: café suave
   function aplicarTema() {
-    const t = Store.get('tema', 'light');
-    const efectivo = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+    // Solo Claro u Oscuro: "Automático" se quitó porque con el modo nocturno de Brave quedaba siempre oscuro.
+    // Quien lo tenía guardado pasa a Claro.
+    let t = Store.get('tema', 'light');
+    if (t !== 'light' && t !== 'dark') { t = 'light'; Store.set('tema', t); }
+    const efectivo = t;
     document.documentElement.setAttribute('data-theme', efectivo);
-    const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const dark = t === 'dark';
     // Claro: 'only light' evita que el modo nocturno del navegador (Brave, Chrome) oscurezca la app
     const cs = document.querySelector('meta[name=color-scheme]');
     if (cs) cs.content = efectivo === 'dark' ? 'dark' : 'only light';
@@ -168,7 +171,7 @@
       <button class="btn block" id="o-update">Buscar actualización</button>
       <div style="height:10px"></div>
       <div class="small muted" style="margin:0 0 6px">Tema</div>
-      <div class="seg" id="o-tema">${['light', 'auto', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ auto: 'Automático', light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
+      <div class="seg" id="o-tema">${['light', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
       <div style="height:14px"></div>
       <button class="btn ghost block" id="o-coment">Comentarios para Claude</button>
       <div style="height:8px"></div>
@@ -217,7 +220,7 @@
     const ult = Store.get('ultimoRespaldo', null);
     main.innerHTML = `
       <div class="card"><h2>Apariencia</h2>
-        <div class="seg" id="tema">${['auto', 'light', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ auto: 'Automático', light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
+        <div class="seg" id="tema">${['light', 'dark'].map(t => `<button data-t="${t}" class="${t === tema ? 'on' : ''}">${{ light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join('')}</div>
       </div>
       <div class="card"><h2>Unidades</h2>
         <div class="row between" style="margin-bottom:10px"><span>Peso corporal</span>
